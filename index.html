@@ -454,7 +454,7 @@ claude-header{padding-top:calc(4px + env(safe-area-inset-top,0px))}
     const u = location.origin + location.pathname;
     try { await navigator.clipboard.writeText(u); b.textContent = 'Đã chép' } catch { prompt('Chép link này:', u) }
   } };
-  const soBan = noi => { const e = document.createElement('p'); e.className = 'ban'; e.textContent = 'Ví tiền bản 9'; noi.append(e) };
+  const soBan = noi => { const e = document.createElement('p'); e.className = 'ban'; e.textContent = 'Ví tiền bản 10'; noi.append(e) };
   const man = (html, xong) => { // màn hình thay cho app, cho tới khi mở khóa
     document.documentElement.classList.add('guide');
     document.addEventListener('DOMContentLoaded', () => { const m = document.createElement('main'); m.id = 'setup'; m.innerHTML = `<img src="icon-180.png" width="96" height="96" alt=""><h1>Ví tiền</h1>` + html; document.body.prepend(m); soBan(m); xong(m) });
@@ -732,8 +732,13 @@ function flow(id,at){ // thu chi của một ví kể từ lần khai gần nh�
   }
   return {t,c,buy,vao,ra,net:t-c+vao-ra};
 }
+function tuSo(id){ // ví chưa đếm, tài khoản chưa khai: tính từ 0, thu vào là cộng. Chi quá số đó là tiêu tiền có sẵn chưa khai nên không trừ xuống âm
+  let s=0,co=false;
+  for(let i=E.length;i--;){const e=E[i],vao=e.k==='t'?src(e)===id:e.to===id;s=Math.max(0,s+(vao?e.a:0)-(e.k!=='t'&&src(e)===id?e.a:0));co||=vao}
+  return co?s:null;
+}
 function cash(){
-  const w=D.wallet;if(!w)return null;
+  const w=D.wallet;if(!w){const s=tuSo('cash');return s==null?null:{auto:true,t:0,c:0,vao:0,ra:0,net:0,buy:[],sum:s}}
   const f=flow('cash',w.at);
   return {...f,sum:w.total+f.net};
 }
@@ -763,10 +768,11 @@ function accounts(){
     if(a.v!=null){const f=flow(i,a.at),net=f.net;a.cash=a.u==='usd'?a.v+(a.r?net/a.r:0):a.v+net;
       if(a.u==='usd')for(const [c,q,m] of f.buy){let x=a.coins.find(x=>x.s===c);if(!x)a.coins.push(x={s:c,q:0,p:0});x.q+=q;x.p||=a.r?m/a.r/q:0}
       a.coins=a.coins.filter(x=>x.q>0);a.now=a.coins.reduce((s,x)=>s+x.q*x.p,a.cash);a.dong=Math.round(a.u==='usd'?a.now*a.r:a.now)}
+    else if(a.u==='d'){const s=tuSo(i);if(s!=null){a.auto=true;a.v=0;a.cash=a.now=a.dong=s}}
     return a;
   }).sort((x,y)=>(x.id in ACC?0:1)-(y.id in ACC?0:1)||(x.at0||0)-(y.at0||0));
 }
-const accOp=(id,a)=>({t:'e',doc:'accounts',v:{[id]:a&&{name:a.name,u:a.u,v:a.v??null,r:a.r||0,at:a.at||0,at0:a.at0||0,h:a.u==='usd'&&coins(a.h).length?flat(coins(a.h)):null,pt:a.pt||0}}});
+const accOp=(id,a)=>({t:'e',doc:'accounts',v:{[id]:a&&{name:a.name,u:a.u,v:a.auto?null:a.v??null,r:a.r||0,at:a.at||0,at0:a.at0||0,h:a.u==='usd'&&coins(a.h).length?flat(coins(a.h)):null,pt:a.pt||0}}});
 const debtOp=(id,a)=>({t:'e',doc:'debts',v:{[id]:a&&{name:a.name,v:a.v,g:a.g||0,l:a.l||0,at:a.at||0,at0:a.at0||0,m:a.m||''}}});
 const counted=(e,at)=>{const wd=iso(new Date(at));return e.d>wd||e.d===wd&&e.at>at};
 function debts(skip){ // còn nợ = số lúc khai trừ các lần trả gốc từ đó; lãi kỳ tới ước theo lần trả gần nhất
@@ -797,9 +803,9 @@ function hero(){
   $('#stack').innerHTML=has.map(([v,i,n])=>`<div class="note" style="--c:${COL[i]};width:${95-i*1.7}%"><span>${num(v)}</span><span>${n} tờ</span></div>`).join('');
   const f=$('#first');f.hidden=w?!lech:!ready;f.className=w?'thin':'';
   f.textContent=w?`Số tờ lệch ${vnd(Math.abs(lech))}, đếm lại`:'Đếm tiền trong ví';
-  $('#balt').textContent=w||!ready?'Đang có trong ví':'Ví chưa đếm lần nào';
+  $('#balt').textContent=x||!ready?'Đang có trong ví':'Ví chưa đếm lần nào';
   $('#bal').textContent=x?vnd(x.sum):ready?vnd(0):'…';
-  $('#bals').textContent=x?'Đếm lúc '+when(w.at)+(since(x)?', từ đó '+since(x):''):'';
+  $('#bals').textContent=x?.auto?'Cộng từ các khoản đã ghi':x?'Đếm lúc '+when(w.at)+(since(x)?', từ đó '+since(x):''):'';
 }
 const CC=[['#6b4a9c'],['#0f6a5d'],['#9a4a1c'],['#3f5566']];
 function wallets(){
@@ -811,7 +817,7 @@ function wallets(){
     +(ready?no.length?'<button class="more" data-owe="">Thêm khoản nợ</button>':'<button class="add" data-owe=""><span>Khoản nợ</span><span>Khai báo ›</span></button>':'');
   $('#cards').innerHTML=l.map(a=>{
     const [c,t]=a.id==='bank'?['#1f4a86']:a.id==='binance'?['#1e2026','#f3ba2f']:CC[j++%CC.length];
-    return `<button class="card" data-acc="${esc(a.id)}" style="--c:${c}${t?';--t:'+t:''}"><span>${esc(a.name)}</span>${a.v==null?`<small>${ready?'Bấm để khai báo':'Đang tải…'}</small>`:a.u==='usd'?`<b>${usd(a.now)} USDT</b><small>≈ ${vnd(a.dong)}</small>${a.coins.length?`<small>${a.coins.map(x=>x.s).join(', ')}</small>`:a.id==='binance'?'<small>Bấm để thêm mã</small>':''}`:`<b>${vnd(a.now)}</b>`}</button>`}).join('');
+    return `<button class="card" data-acc="${esc(a.id)}" style="--c:${c}${t?';--t:'+t:''}"><span>${esc(a.name)}</span>${a.v==null?`<small>${ready?'Bấm để khai báo':'Đang tải…'}</small>`:a.u==='usd'?`<b>${usd(a.now)} USDT</b><small>≈ ${vnd(a.dong)}</small>${a.coins.length?`<small>${a.coins.map(x=>x.s).join(', ')}</small>`:a.id==='binance'?'<small>Bấm để thêm mã</small>':''}`:`<b>${vnd(a.now)}</b>${a.auto?'<small>Cộng từ sổ</small>':''}`}</button>`}).join('');
 }
 const aname=i=>D.accounts?.e?.[i]?.name||ACC[i]?.name||'Chuyển khoản';
 const fq=n=>n.toLocaleString('vi-VN',{maximumFractionDigits:n<1?6:n<100?4:2});
@@ -845,7 +851,7 @@ function count(){
   $('#cSum').textContent=vnd(s);
   const live=x&&(ui.draft||since(x)),lech=ui.draft?0:unclear();
   $('#cSave').disabled=!ready||(!!x&&!live)||(!x&&!s);
-  $('#cLead').innerHTML=x?`Lần trước đếm được <b>${vnd(D.wallet.total)}</b>, ${when(D.wallet.at)}.${since(x)?` Từ đó ${since(x)}, nên ví còn khoảng <b>${vnd(x.sum)}</b>.`:''}${lech?` Có <b>${vnd(Math.abs(lech))}</b> chưa rõ là tờ nào, bạn chỉnh số tờ cho đúng nhé.`:''}`:'Bấm vào tờ tiền để cộng thêm 1 tờ, hoặc gõ thẳng số tờ.';
+  $('#cLead').innerHTML=x?.auto?`Theo các khoản đã ghi, ví có <b>${vnd(x.sum)}</b>. Đếm từng tờ thì số trong ví sẽ đúng hẳn.`:x?`Lần trước đếm được <b>${vnd(D.wallet.total)}</b>, ${when(D.wallet.at)}.${since(x)?` Từ đó ${since(x)}, nên ví còn khoảng <b>${vnd(x.sum)}</b>.`:''}${lech?` Có <b>${vnd(Math.abs(lech))}</b> chưa rõ là tờ nào, bạn chỉnh số tờ cho đúng nhé.`:''}`:'Bấm vào tờ tiền để cộng thêm 1 tờ, hoặc gõ thẳng số tờ.';
   const df=live?s-x.sum:0;
   $('#cDiff').textContent=df?(df<0?'Thiếu ':'Thừa ')+vnd(Math.abs(df))+' so với sổ':live?'Khớp với sổ':'Tổng tiền đếm được';
 }
@@ -913,6 +919,19 @@ $('#lBody').addEventListener('submit',ev=>{
   if(!canSet())return;
   $('#fI').blur();ui.inc=false;setSet({i:v});
   toast(v?`Đã chia ${vnd(v)} vào 6 lọ`:'Đã bỏ mức cả tháng, chia theo thu nhập đã ghi');
+  const t=jars(iso().slice(0,7)).t;if(v>t&&!ui.month)askGot(v-t,t);
+});
+let got=0;
+function askGot(a,t){ // thu nhập vừa nhập đã cầm tiền chưa: rồi thì ghi thu luôn
+  got=a;$('#ask').setAttribute('aria-label','Đã nhận tiền chưa');
+  $('#ask').innerHTML=`<div class="in"><h2 tabindex="-1" autofocus>Bạn đã nhận ${vnd(a)} ${t?'còn lại ':''}chưa?</h2><p>${t?`Tháng này đã ghi thu ${vnd(t)}. `:''}Nhận rồi thì chọn nơi giữ tiền, app cộng vào luôn.</p><button class="main i" data-nhan="cash">Rồi, tiền mặt</button>${accounts().filter(a=>a.u==='d').map(a=>`<button class="main i" data-nhan="${esc(a.id)}">Rồi, vào ${esc(a.name)}</button>`).join('')}<button class="ghost" data-nhan="">Chưa, nhận tới đâu ghi tới đó</button></div>`;
+  $('#ask').showModal();
+}
+$('#ask').addEventListener('click',ev=>{
+  const w=ev.target.closest('[data-nhan]')?.dataset.nhan;if(w==null)return;
+  $('#ask').close();if(!w||!got)return;
+  const l=cats('t'),e={id:newId(),k:'t',a:got,c:l.includes('Lương')?'Lương':l[0],n:'',d:iso(),at:Date.now(),w};got=0;
+  push(put(e));toast(`Đã ghi thu ${vnd(e.a)}, ${wn(w)} có ${vnd(w==='cash'?cash().sum:accounts().find(a=>a.id===w).now)}`,()=>push(del(e)));
 });
 function openJars(){
   const l=[...new Set([...cats('c'),...E.filter(e=>e.k==='c').map(e=>e.c)])];
@@ -1018,7 +1037,7 @@ function patchSheet(){
 ${s.edit?'<form id="fNew" class="line" style="margin-top:10px"><input class="f" id="fCat" style="flex:1" maxlength="16" autocomplete="off" placeholder="Tên mục mới" aria-label="Tên mục mới"><button class="main" style="min-height:44px">Thêm</button></form>':''}${no?oweBox():s.id&&!s.edit&&canBuy(s.k,s.c)?buyBox():''}`;
   patchBuy();patchOwe();
 }
-const holders=s=>[...new Set(['cash',...accounts().filter(a=>a.v!=null).map(a=>a.id),...(s?.id?[s.w,s.den]:[])])]; // nơi giữ tiền đã khai số dư
+const holders=s=>[...new Set(['cash',...accounts().filter(a=>a.v!=null||a.u==='d').map(a=>a.id),...(s?.id?[s.w,s.den]:[])])]; // USDT chưa khai thì chưa biết tỷ giá
 function openSwap(){ // đổi tiền mặt lấy chuyển khoản, hay ngược lại; chiều đổi lấy theo lần gần nhất
   const l=holders(),x=E.find(e=>e.k==='d'&&l.includes(src(e))&&l.includes(e.to));
   if(l.length>1)return openSheet({k:'d',w:x?src(x):'cash',den:x?x.to:l.includes('bank')?'bank':l[1]});
@@ -1027,8 +1046,8 @@ function openSwap(){ // đổi tiền mặt lấy chuyển khoản, hay ngược
 function patchSwap(){
   const s=ui.sheet,h=$('#dH');if(!s||!h)return;
   const a=amount(),A=wn(s.w),B=wn(s.den),old=s.id&&E.find(e=>e.id===s.id),x={d:s.d||iso(),at:old?old.at:Date.now()},l=accounts();
-  const stay=[s.w,s.den].filter(i=>{const at=i==='cash'?D.wallet?.at:l.find(a=>a.id===i)?.at;return at&&!counted(x,at)}).map(wn);
-  h.innerHTML=`<b>${s.w==='cash'?`Đưa tiền mặt, nhận tiền vào ${esc(B)}.`:s.den==='cash'?`Chuyển tiền từ ${esc(A)}, nhận tiền mặt.`:`Chuyển từ ${esc(A)} sang ${esc(B)}.`}</b> ${a?`${esc(A)} giảm ${vnd(a)}, ${esc(B)} tăng ${vnd(a)}. `:''}Không tính là chi hay thu.${stay.length?` ${esc(stay.join(', '))} khai số dư sau ngày này nên giữ nguyên.`:l.find(a=>a.id===s.den)?.u==='usd'?' Nạp để đầu tư thì ghi ở Chi tiêu, mục Đầu tư.':''}`;
+  const stay=[s.w,s.den].filter(i=>{const at=i==='cash'?D.wallet?.at:l.find(a=>a.id===i)?.at;return at&&!counted(x,at)}).map(wn),co=s.w==='cash'?cash():l.find(a=>a.id===s.w),giam=s.id||(s.w==='cash'?co&&(!co.auto||co.sum>=a):co?.v!=null&&(!co.auto||co.now>=a));
+  h.innerHTML=`<b>${s.w==='cash'?`Đưa tiền mặt, nhận tiền vào ${esc(B)}.`:s.den==='cash'?`Chuyển tiền từ ${esc(A)}, nhận tiền mặt.`:`Chuyển từ ${esc(A)} sang ${esc(B)}.`}</b> ${a?`${giam?`${esc(A)} giảm ${vnd(a)}, `:''}${esc(B)} tăng ${vnd(a)}. `:''}Không tính là chi hay thu.${stay.length?` ${esc(stay.join(', '))} khai số dư sau ngày này nên giữ nguyên.`:l.find(a=>a.id===s.den)?.u==='usd'?' Nạp để đầu tư thì ghi ở Chi tiêu, mục Đầu tư.':''}`;
 }
 const canOwe=(k,c)=>k==='c'&&!!c&&isDebt(c)&&hasDebt();
 const debtNow=()=>{const s=ui.sheet;return s?.no?debts(s.id).find(d=>d.id===s.no):null};
@@ -1115,6 +1134,7 @@ function saveEntry(c){
   }
   const no=canOwe(s.k,c)?debtNow():null;
   if(no){const bad=oweBad();if(bad)return patchOwe(bad);e.no=no.id;e.g=goc()}
+  if(e.k==='t'&&s.w!=='cash'&&accounts().find(x=>x.id===s.w)?.v==null&&accounts().find(x=>x.id===s.w)?.u==='usd')more=`. Chưa có giá USDT nên chưa cộng vào ${aname(s.w)}`;
   sheet.close();
   push(...(old&&old.d.slice(0,7)!==d.slice(0,7)?[del(old)]:[]),put(e));
   if(B&&e.to&&after('binance',B.at).some(x=>x.id===e.id))more=e.coin?`. ${e.coin} +${fq(e.sl)}`:s.w!=='binance'&&B.r?`. Binance +${usd(a/B.r)} USDT`:'';
@@ -1205,10 +1225,11 @@ $('#cSave').onclick=()=>{
   ui.draft=null;push({t:'s',doc:'wallet',v:{n,total,at}});
   location.hash='ngay';scrollTo(0,0);
   const df=x?total-x.sum:0;
-  if(!df)return toast('Đã lưu, trong ví có '+vnd(total),old?()=>push({t:'s',doc:'wallet',v:old}):null);
+  if(!df||x.auto&&df>0)return toast('Đã lưu, trong ví có '+vnd(total),old?()=>push({t:'s',doc:'wallet',v:old}):null);
   // khoản bù ghi ngay trước lúc đếm nên không trừ vào ví lần nữa
   gap={k:df<0?'c':'t',a:Math.abs(df),c:df<0?'Tiêu vặt':'Khác',n:df<0?'Tiêu quên ghi':'Thu quên ghi',d:iso(new Date(at)),at:at-1,w:'cash'};
-  $('#ask').innerHTML=`<div class="in"><h2 tabindex="-1" autofocus>${df<0?'Thiếu':'Thừa'} ${vnd(Math.abs(df))} so với sổ</h2><p>Ví đếm được ${vnd(total)}, còn theo sổ là ${vnd(x.sum)}. ${df<0?'Chắc có khoản tiêu quên ghi.':'Chắc có khoản thu quên ghi.'}</p><button class="main ${df<0?'o':'i'}" data-g="1">Ghi vào ${df<0?'Tiêu vặt':'thu nhập Khác'}</button>${accounts().filter(a=>a.v!=null&&a.u==='d').map(a=>`<button class="ghost" data-g="${esc(a.id)}">${df<0?'Vừa nộp vào':'Vừa rút từ'} ${esc(a.name)}</button>`).join('')}<button class="ghost" data-g="0">Bỏ qua</button></div>`;
+  $('#ask').setAttribute('aria-label','Tiền bị lệch');
+  $('#ask').innerHTML=`<div class="in"><h2 tabindex="-1" autofocus>${df<0?'Thiếu':'Thừa'} ${vnd(Math.abs(df))} so với sổ</h2><p>Ví đếm được ${vnd(total)}, còn theo sổ là ${vnd(x.sum)}. ${df<0?'Chắc có khoản tiêu quên ghi.':'Chắc có khoản thu quên ghi.'}</p><button class="main ${df<0?'o':'i'}" data-g="1">Ghi vào ${df<0?'Tiêu vặt':'thu nhập Khác'}</button>${accounts().filter(a=>a.u==='d').map(a=>`<button class="ghost" data-g="${esc(a.id)}">${df<0?'Vừa nộp vào':'Vừa rút từ'} ${esc(a.name)}</button>`).join('')}<button class="ghost" data-g="0">Bỏ qua</button></div>`;
   $('#ask').showModal();
 };
 $('#ask').addEventListener('click',ev=>{
@@ -1218,7 +1239,7 @@ $('#ask').addEventListener('click',ev=>{
   const a=gap&&accounts().find(a=>a.id===g);
   if(a){
     const nop=gap.k==='c',e={k:'d',a:gap.a,c:'Đổi tiền',n:'',d:gap.d,at:gap.at,id:newId(),w:nop?'cash':g,to:nop?g:'cash'};
-    push(put(e));toast(`${a.name} còn ${vnd(accounts().find(a=>a.id===g).now)}`,()=>push(del(e)));
+    push(put(e));const n=accounts().find(a=>a.id===g).now;toast(n==null?`Đã ghi rút từ ${a.name}`:`${a.name} còn ${vnd(n)}`,()=>push(del(e)));
   }
   gap=null;
 });

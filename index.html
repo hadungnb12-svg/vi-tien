@@ -252,15 +252,13 @@ nav a[aria-current]{color:var(--out);font-weight:700}
 .duo{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .ck{display:flex;gap:10px;align-items:center;min-height:44px}.ck input{flex:none;width:22px;height:22px;accent-color:var(--btnIn)}
 .in.away .nine,.in.away .sub .chip{display:none}
-#inc{margin:12px 0;padding:12px;border-radius:12px;background:var(--soft);display:grid;gap:8px;font-size:14px}
-#inc .f{background:var(--bg)}#inc .main{min-height:44px}
+
 #lBody{--want:#8a5700}
 #lBody .bal{padding:12px 14px 14px;border-radius:14px;background:var(--soft);margin-top:12px}
 .bal p{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:16px;line-height:1.7}.bal p b{white-space:nowrap}
 .bal .t{border-top:1px solid var(--line);margin-top:6px;padding-top:6px;font-weight:600}.bal .t b{font-size:26px;line-height:1.3}
 .bal .half{margin:8px 0 0}.bal .half span{background:var(--bg)}
 .tip{font-size:15px;line-height:1.5;margin:12px 2px}
-.go small{display:block;font-size:13px;color:var(--dim)}button.go{width:100%;border:0;text-align:left;padding:8px 14px}
 .grp{margin:24px 0 4px}.grp h3{margin:0;font-size:20px}.grp p{font-size:14px;color:var(--dim)}
 .jar{padding:6px 0 12px;border-top:1px solid var(--line)}
 .jt{display:block;width:100%;border:0;background:none;padding:0;text-align:left}
@@ -454,7 +452,7 @@ claude-header{padding-top:calc(4px + env(safe-area-inset-top,0px))}
     const u = location.origin + location.pathname;
     try { await navigator.clipboard.writeText(u); b.textContent = 'Đã chép' } catch { prompt('Chép link này:', u) }
   } };
-  const soBan = noi => { const e = document.createElement('p'); e.className = 'ban'; e.textContent = 'Ví tiền bản 10'; noi.append(e) };
+  const soBan = noi => { const e = document.createElement('p'); e.className = 'ban'; e.textContent = 'Ví tiền bản 11'; noi.append(e) };
   const man = (html, xong) => { // màn hình thay cho app, cho tới khi mở khóa
     document.documentElement.classList.add('guide');
     document.addEventListener('DOMContentLoaded', () => { const m = document.createElement('main'); m.id = 'setup'; m.innerHTML = `<img src="icon-180.png" width="96" height="96" alt=""><h1>Ví tiền</h1>` + html; document.body.prepend(m); soBan(m); xong(m) });
@@ -567,7 +565,7 @@ const icon=c=>{
 const noteBtn=(v,i,t,x='')=>`<button type="button" class="note" style="--c:${COL[i]}" data-v="${v}" ${x}>${t}</button>`;
 
 /* ---------- dữ liệu ----------
-   m-YYYY-MM : {e:{id:{k:'c'|'t'|'d',a,c,n,d,at,b}}} (d = đổi tiền từ e.w sang e.to, không tính vào chi hay thu)   wallet : {n:{mệnh giá:số tờ},total,at}   settings : {c:[],t:[],v:2,j:[mục,số thứ tự lọ,...],i:thu nhập dự kiến mỗi tháng}
+   m-YYYY-MM : {e:{id:{k:'c'|'t'|'d',a,c,n,d,at,b}}} (d = đổi tiền từ e.w sang e.to, không tính vào chi hay thu)   wallet : {n:{mệnh giá:số tờ},total,at}   settings : {c:[],t:[],v:2,j:[mục,số thứ tự lọ,...]}
    accounts : {e:{id:{name,u:'d'|'usd',v:số dư lúc khai (USDT thì không gồm coin),r:tỷ giá,at,h:[mã,số lượng,giá USDT,...],pt:lúc lấy giá}}}
    e.to = tài khoản được cộng thêm khoản chi này (chi Đầu tư thì cộng vào binance); mua coin thì có thêm coin = mã, sl = số lượng nhận được
      e.w = 'cash' hoặc id tài khoản (bản cũ chỉ có b:1 = ngân hàng)
@@ -682,7 +680,6 @@ function take(l){
       const f=l=>l.filter(c=>typeof c==='string'&&c).map(c=>c.slice(0,40)).slice(0,60);const v={c:f(x.c),t:f(x.t)},j=Array.isArray(x.j)?x.j.slice(0,240):[];
       if(x.v>=2)v.v=2;
       if(j.length&&j.length%2===0&&j.every((y,i)=>i%2?!!JAR[y]:typeof y==='string'))v.j=j;
-      if(big(x.i)&&x.i>0)v.i=x.i;
       ops.push({t:'s',doc:id,v});
     }
   }
@@ -857,7 +854,7 @@ function count(){
 }
 const byCat=(l,k)=>{const g=new Map();l.filter(e=>e.k===k).forEach(e=>g.set(e.c,(g.get(e.c)||0)+e.a));return [...g].sort((a,b)=>b[1]-a[1])};
 function jars(m){ // chia tiền thu của tháng vào 6 lọ
-  const l=E.filter(e=>e.d.startsWith(m)),c=sumOf(l,'c'),t=sumOf(l,'t'),plan=+D.settings?.i||0,g=byCat(l,'c'),base=Math.max(t,plan);
+  const l=E.filter(e=>e.d.startsWith(m)),c=sumOf(l,'c'),t=sumOf(l,'t'),base=t,g=byCat(l,'c');
   const J=JAR.map((j,i)=>{
     const its=g.filter(x=>jarOf(x[0])===i),a=its.reduce((s,x)=>s+x[1],0),q=base?Math.round(a/base*100):0,goal=Math.round(base*j.p/100),ok=j.g?q>=j.p:q<=j.p;
     return {...j,i,its,a,q,goal,ok,left:goal-a,st:j.g?ok?'done':'want':ok?'use':'over'};
@@ -870,23 +867,22 @@ function jars(m){ // chia tiền thu của tháng vào 6 lọ
   // thu tới mức nào thì đủ cho phần đã tiêu và cả 4 lọ để riêng
   let lo=base,hi=Math.max(base,c/.65);
   if(free<need)for(let n=0;n<50;n++){const b=(lo+hi)/2;b-c<tot(j=>Math.max(0,b*j.p/100-j.a),G)?lo=b:hi=b}
-  return {l,c,t,plan,base,J,U,G,used,kept,free,need,keep,can,max:tot(j=>j.goal,U),more:free<need?Math.ceil((hi-base)/1000)*1000:0};
+  return {l,c,t,base,J,U,G,used,kept,free,need,keep,can,max:tot(j=>j.goal,U),more:free<need?Math.ceil((hi-base)/1000)*1000:0};
 }
 const bar=j=>`<span class="br"><i style="width:${(j.goal?Math.min(1,j.a/j.goal)*100:0).toFixed(1)}%;--m:${j.a?(Math.min(1,j.goal/j.a)*100).toFixed(1):100}%"></i></span>`; // luôn là đã có bao nhiêu trên mức nên có
 const two=x=>x.free<0?'':`<div class="half"><span>Được tiêu tiếp<b>${vnd(x.can)}</b></span><span>Nên để riêng<b>${vnd(x.keep)}</b></span></div>`;
 function goal(){ // tiền thu tháng này còn bao nhiêu, chia làm hai phần, rồi từng lọ; hiện ngay trang đầu
   const m=iso().slice(0,7),M=+m.slice(5),x=jars(m),s=a=>a?a<1e3?'<1k':tr(a):'0',cell=j=>`<span class="g ${j.st}">${j.n}<b>${s(j.a)} / ${s(j.goal)}</b>${bar(j)}</span>`;
-  $('#goal').innerHTML=x.base?`<p><span>${x.free<0?`Tháng ${M} chi nhiều hơn thu`:`Tiền thu tháng ${M} ${x.plan>x.t?'dự kiến còn':'còn lại'}`}</span><b>Xem ›</b></p>
+  $('#goal').innerHTML=x.base?`<p><span>${x.free<0?`Tháng ${M} chi nhiều hơn thu`:`Tiền thu tháng ${M} còn lại`}</span><b>Xem ›</b></p>
 <b class="big ${x.free<0?'neg':'pos'}">${vnd(Math.abs(x.free))}</b>${two(x)}
 <p class="h"><span>6 lọ: đã ghi / mức</span></p><div class="g3">${[...x.U,...x.G].map(cell).join('')}</div>`
-  :`<p><b>6 chiếc lọ tháng ${M}</b><b>Đặt ›</b></p><p class="h"><span>Nhập thu nhập tháng, app chia sẵn: bao nhiêu được tiêu, bao nhiêu nên để riêng.</span></p>`;
+  :`<p><b>6 chiếc lọ tháng ${M}</b><b>Xem ›</b></p><p class="h"><span>Ghi thu nhập là app chia sẵn: bao nhiêu được tiêu, bao nhiêu nên để riêng.</span></p>`;
 }
 const jarCat=i=>cats('c').find(c=>jarOf(c)===i);
 function lo(){
-  if(document.activeElement?.id==='fI')return; // đang gõ thu nhập thì đừng vẽ lại
-  const tm=iso().slice(0,7),m=ui.month||tm,now=m===tm,x=jars(m),{c,t,plan,base,free}=x,top=x.U.flatMap(j=>j.its).sort((a,b)=>b[1]-a[1])[0];
+  const tm=iso().slice(0,7),m=ui.month||tm,now=m===tm,x=jars(m),{c,base,free}=x,top=x.U.flatMap(j=>j.its).sort((a,b)=>b[1]-a[1])[0];
   $('#lName').innerHTML=`6 chiếc lọ<small>Tháng ${+m.slice(5)}/${m.slice(0,4)}</small>`;$('#lNext').disabled=m>=tm;
-  const more=now&&plan<=t&&x.more?` Thu thêm khoảng ${vnd(x.more)} nữa là cân lại.`:'';
+  const more=now&&x.more?` Thu thêm khoảng ${vnd(x.more)} nữa là cân lại.`:'';
   const say=free<0?'Khoản thu nào quên ghi thì ghi thêm. Ghi đủ rồi thì phần này là bạn đang tiêu vào tiền có sẵn.'
     :x.used>x.max&&free<x.need?`Mức nên tiêu là ${vnd(x.max)} mà đã tiêu ${vnd(x.used)}, nhiều nhất là ${esc(top[0])}.${more||(now?' Từ giờ tới cuối tháng nên tiêu ít lại.':'')}`
     :free<x.need?`Có lọ đã bỏ vào nhiều hơn mức, nên tiền còn lại chưa đủ cho các lọ kia.${more}`
@@ -898,9 +894,9 @@ function lo(){
 <div class="jf"><p>${j.g?'Đã để':'Đã tiêu'} <b>${vnd(j.a)}</b>${base?`${j.a?` (${j.q||'<1'}%)`:''}, <span>mức ${vnd(j.goal)}</span>`:''}</p>${now&&j.put>0&&jarCat(j.i)?`<button class="put" data-put="${j.i}">Bỏ vào</button>`:''}</div>${base&&j.lent>=1&&j.ok&&free>=0?`<p class="ds">${vnd(j.lent)} của lọ này đã bù cho lọ khác.</p>`:''}${j.g&&!jarCat(j.i)?'<p class="ds">Chưa có mục nào thuộc lọ này.</p>':''}
 ${o?`<p class="ds">${j.d||'Gồm các mục: '+esc(cats('c').filter(c=>jarOf(c)===j.i).join(', '))}</p>${j.its.length?`<div class="its">${j.its.map(([n,a])=>`<button data-f="${esc('c'+n)}"><span>${esc(n)}</span><span>${vnd(a)}</span><b>${Math.round(a/(base||c)*100)||'<1'}%</b></button>`).join('')}</div>`:''}`:''}</div>`;
   };
-  $('#lBody').innerHTML=`${base&&!ui.inc?`<div class="bal">${line(plan>t?'Thu dự kiến cả tháng':'Thu được',vnd(base))}${line('Đã tiêu',(x.used?'−':'')+vnd(x.used))}${x.kept?line('Đã để riêng','−'+vnd(x.kept)):''}${line(free<0?'Chi nhiều hơn thu':plan>t?'Dự kiến còn':'Còn lại',vnd(Math.abs(free)),'t')}${now?two(x):''}</div>
-${say?`<p class="tip">${say}</p>`:''}${now?`<button class="go" data-inc="1"><span>${plan?'Sửa mức thu cả tháng':'Đặt mức thu cả tháng'}<small>${plan>t?`Tới nay đã thu ${vnd(t)}`:'Kiếm tiền theo ngày thì nên đặt, app chia sát hơn'}</small></span><b class="neg">›</b></button>`:''}`
-:`<form id="inc"><label for="fI"><b>Mỗi tháng thu nhập khoảng bao nhiêu?</b><br>App sẽ chia sẵn: bao nhiêu được tiêu, bao nhiêu nên để riêng. Gõ 15 là 15 triệu.</label><div class="line"><input class="f" id="fI" inputmode="numeric" autocomplete="off" placeholder="15.000.000" value="${plan?num(plan):''}"><button class="main">Lưu</button></div></form>`}
+  $('#lBody').innerHTML=`${base?`<div class="bal">${line('Thu được',vnd(base))}${line('Đã tiêu',(x.used?'−':'')+vnd(x.used))}${x.kept?line('Đã để riêng','−'+vnd(x.kept)):''}${line(free<0?'Chi nhiều hơn thu':'Còn lại',vnd(Math.abs(free)),'t')}${now?two(x):''}</div>
+${say?`<p class="tip">${say}</p>`:''}`
+:`<p class="tip">${!ready?'Đang tải…':now?'Tháng này chưa ghi khoản thu nào.':'Tháng đó chưa ghi khoản thu nào.'}${ready&&now?' Ghi thu nhập là app chia sẵn: bao nhiêu được tiêu, bao nhiêu nên để riêng.':''}</p>${ready&&now?'<button class="main i" data-thu="1" style="width:100%">Ghi thu nhập</button>':''}`}
 <div class="grp"><h3>Lọ để tiêu</h3><p>65% tiền thu. Tiêu ít hơn mức là tốt.</p></div>
 ${x.U.map(row).join('')}
 <div class="grp"><h3>Lọ để riêng</h3><p>35% tiền thu. Bỏ vào cho đủ mức.</p></div>
@@ -913,26 +909,6 @@ function putIn(i){ // mở bảng ghi, điền sẵn số nên bỏ vào lọ v�
 }
 const canSet=()=>fresh||mode==='local'||(toast('Đang tải sổ, chờ một chút.'),false);
 const setSet=v=>push({t:'s',doc:'settings',v:{...D.settings,c:cats('c'),t:cats('t'),v:2,...v}});
-$('#lBody').addEventListener('input',ev=>{if(ev.target.id==='fI')ev.target.value=fmtD(ev.target.value)});
-$('#lBody').addEventListener('submit',ev=>{
-  ev.preventDefault();let v=+$('#fI').value.replace(/\D/g,'');if(v&&v<1000)v*=1e6;
-  if(!canSet())return;
-  $('#fI').blur();ui.inc=false;setSet({i:v});
-  toast(v?`Đã chia ${vnd(v)} vào 6 lọ`:'Đã bỏ mức cả tháng, chia theo thu nhập đã ghi');
-  const t=jars(iso().slice(0,7)).t;if(v>t&&!ui.month)askGot(v-t,t);
-});
-let got=0;
-function askGot(a,t){ // thu nhập vừa nhập đã cầm tiền chưa: rồi thì ghi thu luôn
-  got=a;$('#ask').setAttribute('aria-label','Đã nhận tiền chưa');
-  $('#ask').innerHTML=`<div class="in"><h2 tabindex="-1" autofocus>Bạn đã nhận ${vnd(a)} ${t?'còn lại ':''}chưa?</h2><p>${t?`Tháng này đã ghi thu ${vnd(t)}. `:''}Nhận rồi thì chọn nơi giữ tiền, app cộng vào luôn.</p><button class="main i" data-nhan="cash">Rồi, tiền mặt</button>${accounts().filter(a=>a.u==='d').map(a=>`<button class="main i" data-nhan="${esc(a.id)}">Rồi, vào ${esc(a.name)}</button>`).join('')}<button class="ghost" data-nhan="">Chưa, nhận tới đâu ghi tới đó</button></div>`;
-  $('#ask').showModal();
-}
-$('#ask').addEventListener('click',ev=>{
-  const w=ev.target.closest('[data-nhan]')?.dataset.nhan;if(w==null)return;
-  $('#ask').close();if(!w||!got)return;
-  const l=cats('t'),e={id:newId(),k:'t',a:got,c:l.includes('Lương')?'Lương':l[0],n:'',d:iso(),at:Date.now(),w};got=0;
-  push(put(e));toast(`Đã ghi thu ${vnd(e.a)}, ${wn(w)} có ${vnd(w==='cash'?cash().sum:accounts().find(a=>a.id===w).now)}`,()=>push(del(e)));
-});
 function openJars(){
   const l=[...new Set([...cats('c'),...E.filter(e=>e.k==='c').map(e=>e.c)])];
   $('#jars').innerHTML=`<div class="in"><div class="line"><h2 tabindex="-1" autofocus style="flex:1">Mục nào vào lọ nào</h2><button class="ic" data-j="x" aria-label="Đóng"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
@@ -1484,7 +1460,7 @@ $('#body').addEventListener('click',ev=>{
   if(b.dataset.jar)openJars();
   else if(b.dataset.put)putIn(+b.dataset.put);
   else if(b.dataset.open){ui.jar=ui.jar===+b.dataset.open?null:+b.dataset.open;lo();$(`[data-open="${b.dataset.open}"]`).focus()}
-  else if(b.dataset.inc){ui.inc=true;lo();$('#fI').focus()}
+  else if(b.dataset.thu)openSheet({k:'t',d:null});
   else if(b.dataset.f&&b.closest('#v-lo')){ui.filter=b.dataset.f;ui.jump=true;month();location.hash='thang'}
   else if(b.dataset.id){const e=E.find(e=>e.id===b.dataset.id);if(e)openSheet({...e,raw:String(e.a),d:e.d,n:e.n||''})}
   else if(b.dataset.f!=null){ui.filter=b.dataset.f&&b.dataset.f!==ui.filter?b.dataset.f:null;month()}

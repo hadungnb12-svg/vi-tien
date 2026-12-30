@@ -358,6 +358,7 @@ claude-header{padding-top:calc(4px + env(safe-area-inset-top,0px))}
 #setup small{display:block;font-size:14px;color:var(--dim);margin-top:2px}#setup li svg{display:inline-block;vertical-align:-5px;color:var(--out)}
 #setup button{margin-top:8px;min-height:44px;border:0;border-radius:10px;background:var(--btnOut);color:#fff;font-weight:600;padding:0 16px}#setup .s{font-size:14px;color:var(--dim)}
 #setup li>div{flex:1}#setup .ma{display:block;font-size:32px;letter-spacing:.06em;line-height:1.4}
+.ban{margin:24px 0 0;text-align:center;font-size:13px;color:var(--dim)}
 #mo{display:flex;gap:8px;margin-top:6px}#mo input{flex:1;height:48px;font-size:18px;font-weight:600;letter-spacing:.04em;border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:0 12px;user-select:text;-webkit-user-select:text}#mo button{margin:0;min-height:48px}#setup .bad{color:var(--out)}
 </style>
 </head>
@@ -430,7 +431,20 @@ claude-header{padding-top:calc(4px + env(safe-area-inset-top,0px))}
   const iOS = /iPhone|iPad|iPod/.test(UA) || navigator.maxTouchPoints > 1 && /Macintosh/.test(UA);
   const installed = navigator.standalone === true || matchMedia('(display-mode: standalone)').matches;
 
-  if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js', {updateViaCache: 'none'}).then(r => r.active && r.update()).catch(() => {});
+  // Có bản mới thì tự tải lại trang: ngay nếu vừa mở lên, còn đang dùng dở thì đợi lần quay lại sau.
+  const sw = navigator.serviceWorker;
+  if (sw) {
+    let cham = false, cho = false, hoi = Date.now(), dk = null;
+    const doi = () => { if (cho && !document.querySelector('dialog[open]')) { cho = false; location.reload() } };
+    for (const t of ['pointerdown', 'keydown']) addEventListener(t, () => { cham = true }, true);
+    sw.addEventListener('message', e => { if (e.data === 'ban-moi') { e.ports[0]?.postMessage('biet'); cho = true; if (!cham) doi() } });
+    sw.startMessages?.();
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) return;
+      doi(); if (Date.now() - hoi > 600000) { hoi = Date.now(); dk?.update().catch(() => {}) }
+    });
+    sw.register('sw.js', {updateViaCache: 'none'}).then(r => { dk = r; return r.active && r.update() }).catch(() => {});
+  }
 
   // Quà tặng: mỗi máy có một mã, mật khẩu làm ra từ mã đó (trang qua-tang) nên đem sang máy khác thì sai. KHOA chỉ để kiểm tra, không làm ra được mật khẩu.
   const KHOA = {"s": "67587a4fde756410", "v": "bde03f6e843de57a9ae1a73ede4a739a"}, CS = '0123456789ABCDEFGHJKMNPQRSTVWXYZ', LS = {get: k => { try { return localStorage.getItem(k) } catch { return null } }, set(k, v) { try { localStorage.setItem(k, v) } catch {} }};
@@ -449,6 +463,7 @@ claude-header{padding-top:calc(4px + env(safe-area-inset-top,0px))}
     const k = await crypto.subtle.importKey('raw', e.encode(goc), 'PBKDF2', false, ['deriveBits']);
     return hex(await crypto.subtle.deriveBits({name: 'PBKDF2', hash: 'SHA-256', salt: e.encode(KHOA.s), iterations: 200000}, k, 128)) === KHOA.v;
   };
+  if (!iOS || installed) document.addEventListener('DOMContentLoaded', () => soBan(document.querySelector('#v-ngay')));
   // máy đã có sổ từ trước khi có mật khẩu thì dùng tiếp
   if (LS.get('vitien.mo') == null && LS.get('vitien.may') == null && LS.get(KEY)) LS.set('vitien.mo', dau);
   let khoa = LS.get('vitien.mo') !== dau;
@@ -457,9 +472,10 @@ claude-header{padding-top:calc(4px + env(safe-area-inset-top,0px))}
     const u = location.origin + location.pathname;
     try { await navigator.clipboard.writeText(u); b.textContent = 'Đã chép' } catch { prompt('Chép link này:', u) }
   } };
+  const soBan = noi => { const e = document.createElement('p'); e.className = 'ban'; e.textContent = 'Ví tiền bản 9'; noi.append(e) };
   const man = (html, xong) => { // màn hình thay cho app, cho tới khi mở khóa
     document.documentElement.classList.add('guide');
-    document.addEventListener('DOMContentLoaded', () => { const m = document.createElement('main'); m.id = 'setup'; m.innerHTML = `<img src="icon-180.png" width="96" height="96" alt=""><h1>Ví tiền</h1>` + html; document.body.prepend(m); xong(m) });
+    document.addEventListener('DOMContentLoaded', () => { const m = document.createElement('main'); m.id = 'setup'; m.innerHTML = `<img src="icon-180.png" width="96" height="96" alt=""><h1>Ví tiền</h1>` + html; document.body.prepend(m); soBan(m); xong(m) });
   };
 
   if (iOS && !installed) {

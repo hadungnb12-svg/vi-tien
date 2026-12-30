@@ -2,7 +2,7 @@
 <html lang="vi">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none';script-src 'self' 'unsafe-inline';style-src 'unsafe-inline';img-src 'self' data:;font-src data:;connect-src 'self' https://www.okx.com https://data-api.binance.vision;manifest-src 'self';worker-src 'self';base-uri 'none';form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';script-src 'self' 'unsafe-inline';style-src 'unsafe-inline';img-src 'self' data:;font-src data:;connect-src 'self' https://www.okx.com https://data-api.binance.vision https://key.qua-vi-tien.workers.dev;manifest-src 'self';worker-src 'self';base-uri 'none';form-action 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
 <meta name="referrer" content="no-referrer">
@@ -357,9 +357,8 @@ claude-header{padding-top:calc(4px + env(safe-area-inset-top,0px))}
 #setup li::before{content:counter(b);flex:none;width:32px;height:32px;border-radius:50%;background:var(--btnOut);color:#fff;font-weight:700;display:grid;place-items:center}
 #setup small{display:block;font-size:14px;color:var(--dim);margin-top:2px}#setup li svg{display:inline-block;vertical-align:-5px;color:var(--out)}
 #setup button{margin-top:8px;min-height:44px;border:0;border-radius:10px;background:var(--btnOut);color:#fff;font-weight:600;padding:0 16px}#setup .s{font-size:14px;color:var(--dim)}
-#setup li>div{flex:1}#setup .ma{display:block;font-size:32px;letter-spacing:.06em;line-height:1.4}
 .ban{margin:24px 0 0;text-align:center;font-size:13px;color:var(--dim)}
-#mo{display:flex;gap:8px;margin-top:6px}#mo input{flex:1;height:48px;font-size:18px;font-weight:600;letter-spacing:.04em;border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:0 12px;user-select:text;-webkit-user-select:text}#mo button{margin:0;min-height:48px}#setup .bad{color:var(--out)}
+#mo{display:grid;gap:10px;margin-top:22px;text-align:center}#mo input{height:56px;font-size:22px;font-weight:600;letter-spacing:.06em;text-align:center;text-transform:uppercase;border:1px solid var(--line);border-radius:12px;background:var(--soft);padding:0 12px;user-select:text;-webkit-user-select:text}#mo input::placeholder{font-size:17px;font-weight:400;letter-spacing:0;text-transform:none;color:var(--dim)}#mo button{margin:0;min-height:52px}#sai{margin:0;font-size:15px;color:var(--dim);min-height:46px}#sai.bad{color:var(--out);font-weight:600}
 </style>
 </head>
 <body>
@@ -446,27 +445,10 @@ claude-header{padding-top:calc(4px + env(safe-area-inset-top,0px))}
     sw.register('sw.js', {updateViaCache: 'none'}).then(r => { dk = r; return r.active && r.update() }).catch(() => {});
   }
 
-  // Quà tặng: mỗi máy có một mã, mật khẩu làm ra từ mã đó (trang qua-tang) nên đem sang máy khác thì sai. KHOA chỉ để kiểm tra, không làm ra được mật khẩu.
-  const KHOA = {"s": "67587a4fde756410", "v": "bde03f6e843de57a9ae1a73ede4a739a"}, CS = '0123456789ABCDEFGHJKMNPQRSTVWXYZ', LS = {get: k => { try { return localStorage.getItem(k) } catch { return null } }, set(k, v) { try { localStorage.setItem(k, v) } catch {} }};
-  const tron = t => {
-    let a = 0xdeadbeef, b = 0x41c6ce57;
-    for (const c of t) { const k = c.charCodeAt(0); a = Math.imul(a ^ k, 2654435761); b = Math.imul(b ^ k, 1597334677) }
-    a = Math.imul(a ^ a >>> 16, 2246822507) ^ Math.imul(b ^ b >>> 13, 3266489909); b = Math.imul(b ^ b >>> 16, 2246822507) ^ Math.imul(a ^ a >>> 13, 3266489909);
-    return BigInt(4294967296 * (2097151 & b) + (a >>> 0)) & (1n << 50n) - 1n;
-  };
-  const chu = n => { let t = ''; for (let i = 0; i < 10; i++) { t = CS[Number(n & 31n)] + t; n >>= 5n } return t };
-  const sach = t => t.toUpperCase().replace(/O/g, '0').replace(/[IL]/g, '1').replace(/[^0-9A-Z]/g, '');
-  const dau = KHOA.v.slice(0, 8), hex = b => [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join('');
-  const dung = async (may, mk) => {
-    if (!/^[0-9A-HJKMNP-TV-Z]{10}$/.test(mk = sach(mk))) return false;
-    const e = new TextEncoder(), goc = chu([...mk].reduce((n, c) => n << 5n | BigInt(CS.indexOf(c)), 0n) ^ tron('khoa' + may));
-    const k = await crypto.subtle.importKey('raw', e.encode(goc), 'PBKDF2', false, ['deriveBits']);
-    return hex(await crypto.subtle.deriveBits({name: 'PBKDF2', hash: 'SHA-256', salt: e.encode(KHOA.s), iterations: 200000}, k, 128)) === KHOA.v;
-  };
+  // Quà tặng: mỗi key chỉ mở được trên máy đầu tiên dùng nó, máy chủ ở may-chu/ ghi nhớ việc đó. Mở rồi thì không hỏi lại, mất mạng vẫn dùng.
+  const MAY_CHU = 'https://key.qua-vi-tien.workers.dev', LS = {get: k => { try { return localStorage.getItem(k) } catch { return null } }, set(k, v) { try { localStorage.setItem(k, v) } catch {} }};
   if (!iOS || installed) document.addEventListener('DOMContentLoaded', () => soBan(document.querySelector('#v-ngay')));
-  // máy đã có sổ từ trước khi có mật khẩu thì dùng tiếp
-  if (LS.get('vitien.mo') == null && LS.get('vitien.may') == null && LS.get(KEY)) LS.set('vitien.mo', dau);
-  let khoa = LS.get('vitien.mo') !== dau;
+  let khoa = LS.get('vitien.mo') == null && !LS.get(KEY); // máy đã có sổ từ trước khi có key thì dùng tiếp
   const trongApp = /Zalo|FBAN|FBAV|Instagram|Line\/|; wv\)/i.test(UA);
   const chepLink = b => { if (b) b.onclick = async () => {
     const u = location.origin + location.pathname;
@@ -483,35 +465,32 @@ claude-header{padding-top:calc(4px + env(safe-area-inset-top,0px))}
     const safari = /Safari\//.test(UA) && !trongApp;
     const share = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 10H5v11h14V10h-3M12 15V3M8 7l4-4 4 4"/></svg>';
     const add = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4zM12 8v8M8 12h8"/></svg>';
-    man(`<p>Cài lên màn hình chính để dùng như app. Làm một lần là xong.${khoa ? ' App là quà tặng riêng, lần đầu mở cần mật khẩu của người tặng.' : ''}</p>
+    man(`<p>Cài lên màn hình chính để dùng như app. Làm một lần là xong.${khoa ? ' Cài xong, mở app rồi mới nhập key.' : ''}</p>
 <ol>${safari ? '' : '<li><div>Mở trang này bằng <b>Safari</b><small>Bấm nút dưới để chép link, rồi dán vào Safari.</small><button id="link">Chép link</button></div></li>'}
 <li><div>Bấm nút <b>Chia sẻ</b> ${share}<small>Không thấy thì bấm nút ba chấm trước.</small></div></li>
 <li><div>Chọn <b>Thêm vào Màn hình chính</b> ${add}<small>Kéo danh sách xuống, hoặc bấm Thêm nếu chưa thấy. Máy tiếng Anh ghi Add to Home Screen.</small></div></li>
 <li><div>Bấm <b>Thêm</b>, rồi mở <b>Ví tiền</b> từ màn hình chính<small>Có công tắc mở dưới dạng ứng dụng web thì cứ để bật.</small></div></li></ol>
 <p class="s">Số tiền bạn khai chỉ nằm trong iPhone này, không gửi đi đâu.</p>`, m => chepLink(m.querySelector('#link')));
   } else if (khoa && trongApp) {
-    man(`<p>App là quà tặng riêng, mỗi máy một mật khẩu.</p>
+    man(`<p>Quà tặng dành riêng cho bạn.</p>
 <ol><li><div>Mở trang này bằng <b>Chrome</b><small>Bấm nút dưới để chép link, rồi dán vào Chrome. Mở ở đây thì sau này dễ mất sổ.</small><button id="link">Chép link</button></div></li></ol>`, m => chepLink(m.querySelector('#link')));
   } else if (khoa) {
     let may = LS.get('vitien.may');
-    if (!/^[0-9A-Z]{6}$/.test(may || '')) { // 5 chữ ngẫu nhiên, chữ thứ 6 để biết gõ sai
-      may = [...crypto.getRandomValues(new Uint8Array(5))].map(x => CS[x & 31]).join(''); may += CS[Number(tron('may' + may) & 31n)]; LS.set('vitien.may', may);
-    }
-    const doc = may.slice(0, 3) + ' ' + may.slice(3);
-    man(`<p>App là quà tặng riêng, mỗi máy một mật khẩu.</p>
-<ol><li><div>Gửi <b>mã máy</b> này cho người tặng<b class="ma">${doc}</b><button id="gui">Gửi mã</button></div></li>
-<li><div>Nhập mật khẩu nhận được<form id="mo"><input id="mk" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" maxlength="20" placeholder="Mật khẩu" aria-label="Mật khẩu"><button>Mở</button></form><small id="sai" role="status">Chỉ cần nhập một lần.</small></div></li></ol>
-<p class="s">Mật khẩu của máy khác không mở được máy này.</p>`, m => {
-      m.querySelector('#gui').onclick = async ev => {
-        const text = `Mã máy Ví tiền của mình: ${doc}. Cho mình xin mật khẩu nhé.`;
-        if (navigator.share) return navigator.share({text}).catch(() => {});
-        try { await navigator.clipboard.writeText(text); ev.target.textContent = 'Đã chép, dán vào tin nhắn' } catch { prompt('Chép tin này:', text) }
-      };
+    if (!/^[0-9a-f]{32}$/.test(may || '')) { may = [...crypto.getRandomValues(new Uint8Array(16))].map(x => x.toString(16).padStart(2, '0')).join(''); LS.set('vitien.may', may) }
+    man(`<p>Quà tặng dành riêng cho bạn.<br>Nhập key để mở.</p>
+<form id="mo"><input id="mk" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" maxlength="24" placeholder="Key 8 chữ và số" aria-label="Key"><button>Mở quà</button><p id="sai" role="status">Chỉ cần nhập một lần. Mỗi key mở được một máy.</p></form>`, m => {
+      const o = m.querySelector('#mk'), h = m.querySelector('#sai'), nut = m.querySelector('#mo button'), bao = t => { h.className = 'bad'; h.textContent = t };
       m.querySelector('#mo').onsubmit = async ev => {
-        ev.preventDefault(); const o = m.querySelector('#mk'), h = m.querySelector('#sai');
-        h.className = ''; h.textContent = 'Đang kiểm tra…';
-        if (!await dung(may, o.value).catch(() => false)) { h.className = 'bad'; h.textContent = o.value.trim() ? `Mật khẩu chưa đúng. Xem lại từng chữ, và người tặng đã nhận đúng mã ${doc} chưa.` : 'Nhập mật khẩu đã.'; return }
-        LS.set('vitien.mo', dau); khoa = false; m.remove(); document.documentElement.classList.remove('guide'); navigator.storage?.persist?.().catch(() => {});
+        ev.preventDefault(); if (nut.disabled) return;
+        const key = o.value.toUpperCase().replace(/[^0-9A-Z]/g, '');
+        if (key.length !== 8) return bao(key ? 'Key có 8 chữ và số, ví dụ K7P2-42MX.' : 'Nhập key đã.');
+        if (LS.get('vitien.may') !== may) return bao('Trình duyệt này không cho lưu. Tắt chế độ ẩn danh rồi mở lại link.'); // không để phí key
+        h.className = ''; h.textContent = 'Đang mở…'; nut.disabled = true; let d = null;
+        try { d = await (await fetch(MAY_CHU + '/mo', {method: 'POST', body: JSON.stringify({key, may}), signal: AbortSignal.timeout(15000)})).json() } catch {}
+        nut.disabled = false;
+        if (typeof d?.ok !== 'boolean') return bao('Chưa kết nối được. Kiểm tra mạng rồi bấm lại, key vẫn còn.');
+        if (!d.ok) return bao(d.vi === 'dung-roi' ? 'Key này đã mở trên một máy khác. Xin người tặng key mới.' : 'Key không đúng. Xem lại từng chữ.');
+        LS.set('vitien.mo', key); khoa = false; m.remove(); document.documentElement.classList.remove('guide'); navigator.storage?.persist?.().catch(() => {});
       };
     });
   } else navigator.storage?.persist?.().catch(() => {});

@@ -466,7 +466,7 @@ claude-header{padding-top:calc(4px + env(safe-area-inset-top,0px))}
     const u = location.origin + location.pathname;
     try { await navigator.clipboard.writeText(u); b.textContent = 'Đã chép' } catch { prompt('Chép link này:', u) }
   } };
-  const soBan = noi => { const e = document.createElement('p'); e.className = 'ban'; e.textContent = 'Ví tiền bản 17'; noi.append(e) };
+  const soBan = noi => { const e = document.createElement('p'); e.className = 'ban'; e.textContent = 'Ví tiền bản 18'; noi.append(e) };
   const man = (html, xong) => { // màn hình thay cho app, cho tới khi mở khóa
     document.documentElement.classList.add('guide');
     document.addEventListener('DOMContentLoaded', () => { const m = document.createElement('main'); m.id = 'setup'; m.innerHTML = `<img src="icon-180.png" width="96" height="96" alt=""><h1>Ví tiền</h1>` + html; document.body.prepend(m); soBan(m); xong(m) });
@@ -910,14 +910,15 @@ function jars(){ // mọi khoản thu từ trước tới nay chia vào 6 lọ, 
   const u=tot(j=>j.p,U)/100,thieu=d=>tot(j=>Math.max(0,(chia[j.i]+d*j.p)/100-j.a),G);
   let lo=0,hi=u&&free<need?Math.max(0,thieu(0)-free)/u:0;
   for(let n=0;n<50&&hi;n++){const d=(lo+hi)/2;free+d<thieu(d)?lo=d:hi=d}
-  return {c,base,J,U,G,R,free,need,can,more:hi?Math.ceil((hi-.5)/1000)*1000:0};
+  const am=base?0:U.reduce((s,j)=>s+(j.ok?0:-j.left),0),bu=am?Math.max(...U.filter(j=>!j.ok).map(j=>j.p?j.a*100/j.p:Infinity)):0;
+  return {c,base,J,U,G,R,free,need,can,am,bu:bu<Infinity?Math.ceil(bu/1000)*1000:0,more:hi?Math.ceil((hi-.5)/1000)*1000:0};
 }
 // hình lọ: lọ để tiêu thì mực tiền là số còn được tiêu, lọ để dành thì là số đã bỏ vào. Đầy là tốt, vơi là phải để ý
 const jarPic=j=>{const l=j.goal?Math.max(0,Math.min(1,(j.g?j.a:j.can)/j.goal)):0;return `<span class="jp" aria-hidden="true" style="--k:${j.k};--l:${l?Math.max(.1,l).toFixed(3):0}"><i></i></span>`};
 function goal(){ // trang đầu: còn được tiêu bao nhiêu, và 6 lọ thu nhỏ
-  const x=jars(),s=a=>a<1e3?'<1k':tr(a),say=j=>!x.base||j.off?j.p+'%':j.g?j.ok?'đủ rồi':'thiếu '+s(j.left):!j.ok?'quá '+s(-j.left):j.can?'còn '+s(j.can):'hết';
-  $('#goal').innerHTML=`<p><b>6 chiếc lọ</b><b>Xem ›</b></p>${!x.base?'<p>Ghi thu nhập là app chia vào 6 lọ.</p>':x.free<0?`<p class="big neg"><span>Chi nhiều hơn thu</span><b>${vnd(-x.free)}</b></p>`:`<p class="big"><span>Còn để tiêu</span><b class="pos">${vnd(x.can)}</b></p>`}
-<div class="g2">${[...x.U,...x.G].map(j=>`<span class="g ${x.base?j.st:'out'}">${jarPic(j)}<span>${j.n}<b class="st">${say(j)}</b></span></span>`).join('')}</div>`;
+  const x=jars(),s=a=>a<1e3?'<1k':tr(a),say=j=>!x.base&&x.am?j.g?j.a?'đã bỏ '+s(j.a):'0 đ':j.ok?'0 đ':'âm '+s(-j.left):!x.base||j.off?j.p+'%':j.g?j.ok?'đủ rồi':'thiếu '+s(j.left):!j.ok?'âm '+s(-j.left):j.can?'còn '+s(j.can):'hết';
+  $('#goal').innerHTML=`<p><b>6 chiếc lọ</b><b>Xem ›</b></p>${x.am?`<p class="big neg"><span>Đang âm</span><b>${vnd(-x.am)}</b></p>`:!x.base?'<p>Ghi thu nhập là app chia vào 6 lọ.</p>':x.free<0?`<p class="big neg"><span>Chi nhiều hơn thu</span><b>${vnd(-x.free)}</b></p>`:`<p class="big"><span>Còn để tiêu</span><b class="pos">${vnd(x.can)}</b></p>`}
+<div class="g2">${[...x.U,...x.G].map(j=>`<span class="g ${x.base||!j.ok?j.st:'out'}">${jarPic(j)}<span>${j.n}<b class="st">${say(j)}</b></span></span>`).join('')}</div>`;
 }
 const jarCat=i=>cats('c').find(c=>jarOf(c)===i);
 function lo(){
@@ -928,17 +929,17 @@ function lo(){
     :over.length?`Lọ ${over.map(j=>j.n).join(' và ')} tiêu quá phần được chia, nhiều nhất là ${esc(top[0])}.${more}`
     :more?`Lọ ${nho} đã bỏ vào nhiều hơn phần được chia nên lọ khác đang hụt.${more}`:'';
   const row=j=>{
-    const o=ui.jar===j.i,b=n=>`<u>${vnd(n)}</u>`,st=!base?'':j.off?'Đang để 0%':j.g?j.ok?'Đủ rồi':'Thiếu '+b(j.left):!j.ok?'Tiêu quá '+b(-j.left):j.can?'Còn '+b(j.can):'Hết tiền để tiêu',da=`${j.g?'đã bỏ vào':'đã tiêu'} ${num(j.a)}`;
-    return `<div class="jar ${j.st}"><div class="jr"><button class="jt" data-open="${j.i}" aria-expanded="${o}">${jarPic(j)}<span><strong>${j.n} <em>${j.p}%</em></strong>${st?`<span class="st">${st}</span>`:''}<small>${base?`<span>Được chia ${num(j.goal)},</span> <span>${da}</span>`:da[0].toUpperCase()+da.slice(1)}</small></span></button>${j.put>0&&jarCat(j.i)?`<button class="put" data-put="${j.i}" aria-label="Bỏ vào lọ ${j.n}">Bỏ vào</button>`:''}</div>
+    const o=ui.jar===j.i,b=n=>`<u>${vnd(n)}</u>`,st=!base?j.g||!x.am?'':j.ok?'0 đ':'Âm '+b(-j.left):j.off?'Đang để 0%':j.g?j.ok?'Đủ rồi':'Thiếu '+b(j.left):!j.ok?'Âm '+b(-j.left):j.can?'Còn '+b(j.can):'Hết tiền để tiêu',da=`${j.g?'đã bỏ vào':'đã tiêu'} ${num(j.a)}`;
+    return `<div class="jar ${base||!j.ok?j.st:'out'}"><div class="jr"><button class="jt" data-open="${j.i}" aria-expanded="${o}">${jarPic(j)}<span><strong>${j.n} <em>${j.p}%</em></strong>${st?`<span class="st">${st}</span>`:''}<small>${base?`<span>Được chia ${num(j.goal)},</span> <span>${da}</span>`:x.am?`<span>Chưa được chia,</span> <span>${da}</span>`:da[0].toUpperCase()+da.slice(1)}</small></span></button>${j.put>0&&jarCat(j.i)?`<button class="put" data-put="${j.i}" aria-label="Bỏ vào lọ ${j.n}">Bỏ vào</button>`:''}</div>
 ${base&&j.ok&&j.lent>=1000?`<p class="ds">Lọ này đã bù ${vnd(j.lent)} cho lọ ${nho}.</p>`:''}${j.g&&!jarCat(j.i)?'<p class="ds">Chưa có mục nào thuộc lọ này.</p>':''}
 ${o?`<p class="ds">${j.d?j.d+(j.i===2?accounts().filter(a=>isSav(a)&&a.v!=null).map(a=>`. ${esc(a.name)} đang có ${vnd(a.now)}`).join(''):''):'Gồm các mục: '+esc(cats('c').filter(c=>jarOf(c)===j.i).join(', '))}</p>${j.its.length?`<div class="its">${j.its.map(([n,a])=>`<button data-f="${esc('c'+n)}"><span>${esc(n)}</span><b>${vnd(a)}</b></button>`).join('')}</div>`:''}`:''}</div>`;
   };
-  const grp=(n,d,v)=>`<div class="grp"><h3>${n}${base?`<b>${v}</b>`:''}</h3><p>${d}</p></div>`;
+  const grp=(n,d,v)=>`<div class="grp"><h3>${n}${v?`<b>${v}</b>`:''}</h3><p>${d}</p></div>`;
   $('#lBody').innerHTML=`${base?`<p class="tip">Từ ngày ${dm(first)}/${first.slice(0,4)} bạn thu <b>${vnd(base)}</b>. App chia vào 6 lọ dưới đây, sang tháng mới vẫn cộng tiếp.${x.R.length>1?` Tiền thu từ ${dm(iso(new Date(x.R[x.R.length-1].at)))} chia theo tỷ lệ mới.`:''}</p>${say?`<p class="tip bad">${say}</p>`:''}`
-:`<p class="tip">${ready?'Chưa ghi khoản thu nào. Ghi thu nhập là app chia vào 6 lọ dưới đây.':'Đang tải…'}</p>${ready?'<button class="main i" data-thu="1" style="width:100%">Ghi thu nhập</button>':''}`}
-${grp('Lọ để tiêu','Vơi dần khi bạn chi.','Còn '+vnd(x.can))}
+:`<p class="tip">${!ready?'Đang tải…':x.am?`Chưa có thu nhập nên lọ đã tiêu đang âm. Có lương, ghi Thu nhập là app tự bù.${x.bu?` Thu từ <b>${vnd(x.bu)}</b> trở lên thì không lọ nào âm.`:''}`:'Chưa ghi khoản thu nào. Ghi thu nhập là app chia vào 6 lọ dưới đây.'}</p>${ready?'<button class="main i" data-thu="1" style="width:100%">Ghi thu nhập</button>':''}`}
+${grp('Lọ để tiêu','Vơi dần khi bạn chi.',base?'Còn '+vnd(x.can):x.am?'Âm '+vnd(x.am):'')}
 ${x.U.map(row).join('')}
-${grp('Lọ để dành','Đầy dần khi bạn bỏ vào.',x.need?'Thiếu '+vnd(x.need):'Đủ cả rồi')}
+${grp('Lọ để dành','Đầy dần khi bạn bỏ vào.',!base?'':x.need?'Thiếu '+vnd(x.need):'Đủ cả rồi')}
 ${x.G.map(row).join('')}
 <button class="ghost" id="jEdit" data-jar="1">Đổi mục sang lọ khác</button>`;
 }

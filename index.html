@@ -314,7 +314,7 @@ dialog::backdrop{background:#1a0a0c99}
 .nine .note{position:relative}
 .nine small{position:absolute;right:0;top:0;bottom:0;width:40%;display:grid;place-items:center;font-size:15px;font-weight:700}
 .nine .het{opacity:.55}
-/* đổi tờ lẻ: hai ô Bạn đưa, Bạn nhận */
+/* tiền mặt sang tiền mặt: hai ô Bạn đưa, Bạn nhận */
 .sides{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .sides button{min-width:0;min-height:92px;display:flex;flex-direction:column;justify-content:flex-start;border:2px solid var(--line);border-radius:12px;background:var(--soft);text-align:left;padding:9px 11px}
 .sides span{font-weight:600}.sides b{font-size:20px;line-height:1.35;white-space:nowrap}.sides small{font-size:14px;line-height:1.35;color:var(--dim)}
@@ -380,7 +380,7 @@ claude-header{padding-top:calc(4px + env(safe-area-inset-top,0px))}
   <div class="two">
     <button class="o" id="addC"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg>Chi tiêu</button>
     <button class="i" id="addT"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg>Thu nhập</button>
-    <button class="d" id="addD"><svg viewBox="0 0 24 24"><path d="M7 4L3.500 7.500L7 11M3.500 7.500H17M17 13l3.500 3.500L17 20M20.500 16.500H7"/></svg>Đổi tiền <small>ngân hàng, tờ lẻ</small></button></div>
+    <button class="d" id="addD"><svg viewBox="0 0 24 24"><path d="M7 4L3.500 7.500L7 11M3.500 7.500H17M17 13l3.500 3.500L17 20M20.500 16.500H7"/></svg>Đổi tiền <small>tiền mặt, ngân hàng</small></button></div>
   <button id="last" hidden></button>
   <a id="goal" href="#lo"></a>
   <div id="tot"><span id="totv"></span><button id="addA">Thêm tài khoản</button></div>
@@ -461,7 +461,7 @@ claude-header{padding-top:calc(4px + env(safe-area-inset-top,0px))}
     const u = location.origin + location.pathname;
     try { await navigator.clipboard.writeText(u); b.textContent = 'Đã chép' } catch { prompt('Chép link này:', u) }
   } };
-  const soBan = noi => { const e = document.createElement('p'); e.className = 'ban'; e.textContent = 'Ví tiền bản 14'; noi.append(e) };
+  const soBan = noi => { const e = document.createElement('p'); e.className = 'ban'; e.textContent = 'Ví tiền bản 15'; noi.append(e) };
   const man = (html, xong) => { // màn hình thay cho app, cho tới khi mở khóa
     document.documentElement.classList.add('guide');
     document.addEventListener('DOMContentLoaded', () => { const m = document.createElement('main'); m.id = 'setup'; m.innerHTML = `<img src="icon-180.png" width="96" height="96" alt=""><h1>Ví tiền</h1>` + html; document.body.prepend(m); soBan(m); xong(m) });
@@ -574,11 +574,11 @@ const icon=c=>{
 const noteBtn=(v,i,t,x='')=>`<button type="button" class="note" style="--c:${COL[i]}" data-v="${v}" ${x}>${t}</button>`;
 
 /* ---------- dữ liệu ----------
-   m-YYYY-MM : {e:{id:{k:'c'|'t'|'d',a,c,n,d,at,b}}} (d = đổi tiền từ e.w sang e.to, không tính vào chi hay thu; cash sang cash = đổi tờ lẻ)   wallet : {n:{mệnh giá:số tờ},total,at}   settings : {c:[],t:[],v:2,j:[mục,số thứ tự lọ,...]}
+   m-YYYY-MM : {e:{id:{k:'c'|'t'|'d',a,c,n,d,at,b}}} (d = đổi tiền từ e.w sang e.to, không tính vào chi hay thu; cash sang cash = đổi tờ to lấy tờ nhỏ)   wallet : {n:{mệnh giá:số tờ},total,at}   settings : {c:[],t:[],v:2,j:[mục,số thứ tự lọ,...]}
    accounts : {e:{id:{name,u:'d'|'usd',v:số dư lúc khai (USDT thì không gồm coin),r:tỷ giá,at,h:[mã,số lượng,giá USDT,...],pt:lúc lấy giá}}}
    e.to = tài khoản được cộng thêm khoản chi này (chi Đầu tư thì cộng vào binance); mua coin thì có thêm coin = mã, sl = số lượng nhận được
      e.w = 'cash' hoặc id tài khoản (bản cũ chỉ có b:1 = ngân hàng)
-   e.p = [mệnh giá,số tờ,...] đã đưa (chi) hay nhận (thu), số âm là tờ thối lại; null khi gõ số tay. Đổi tờ lẻ: dương là tờ nhận, âm là tờ đưa, cộng lại bằng 0
+   e.p = [mệnh giá,số tờ,...] đã đưa (chi) hay nhận (thu), số âm là tờ thối lại; null khi gõ số tay. Cash sang cash: dương là tờ nhận, âm là tờ đưa, cộng lại bằng 0
    debts : {e:{id:{name,v:gốc còn nợ lúc khai,g:gốc trả mỗi tháng,l:lãi kỳ tới (ước),at,at0,m:'YYYY-MM' tháng đã đóng mà không ghi chi}}}
      e.no = id khoản nợ mà lần chi này trả, e.g = phần gốc trong đó (còn lại là lãi)
    Xóa một khoản, một tài khoản hay một khoản nợ = ghi null vào id đó. */
@@ -968,18 +968,20 @@ ${[...by].map(([d,r])=>`<div class="dayh"><b>${WD[toD(d).getDay()]}, ${dm(d)}</b
 /* ---------- bảng ghi thu chi ---------- */
 const sheet=$('#sheet');
 const amount=()=>{const v=+(ui.sheet.raw||0);return v>0&&v<1000?v*1000:v}; // gõ 35 hiểu là 35.000
-const SEG=i=>`<div class="seg"><button data-le="0" aria-pressed="${!i}">Với ngân hàng</button><button data-le="1" aria-pressed="${!!i}">Đổi tờ lẻ</button></div>`;
 const XX='<button class="ic" data-a="close" aria-label="Đóng"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>';
-function openLe(e){ // đổi tờ lẻ; h: các tờ đã bấm theo thứ tự [1 nhận | -1 đưa, mệnh giá], ben: ô đang chọn
-  ui.sheet={le:true,k:'d',id:e?.id||null,ben:-1,h:inP(e?.p).flatMap(([v,n])=>Array(Math.abs(n)).fill([Math.sign(n),v]))};
-  sheet.innerHTML=`<div class="in"><div class="line"><h2 tabindex="-1" autofocus style="flex:1">${e?'Sửa lần đổi tờ lẻ':'Đổi tiền'}</h2>${XX}</div>${e?'':SEG(1)}
+const way=s=>{const o=holders(s).map(i=>`<option value="${esc(i)}">${esc(wn(i))}</option>`).join('');
+  return `<div class="way"><label class="lab">Từ<select id="dF">${o}</select></label><button class="ic" data-a="dao" aria-label="Đảo chiều"><svg viewBox="0 0 24 24"><path d="M7 4L3.500 7.500L7 11M3.500 7.500H17M17 13l3.500 3.500L17 20M20.500 16.500H7"/></svg></button><label class="lab">Sang<select id="dT">${o}</select></label></div>`};
+function openLe(e,id=e?.id){ // tiền mặt sang tiền mặt; h: các tờ đã bấm theo thứ tự [1 nhận | -1 đưa, mệnh giá], ben: ô đang chọn
+  ui.sheet={le:true,k:'d',w:'cash',den:'cash',id:id||null,ben:-1,h:inP(e?.p).flatMap(([v,n])=>Array.from({length:Math.abs(n)},()=>[Math.sign(n),v]))};
+  sheet.innerHTML=`<div class="in"><div class="line"><h2 tabindex="-1" autofocus style="flex:1">${id?'Sửa lần đổi tiền':'Đổi tiền'}</h2>${XX}</div>
+${way(ui.sheet)}
 ${D.wallet?`<div class="sides"><button data-ben="-1" style="--c:var(--out)"></button><button data-ben="1" style="--c:var(--in)"></button></div>
 <div class="sub"><p id="lH" role="status"></p><button class="chip" data-a="bot">Bỏ tờ vừa bấm</button></div>
 <div class="nine">${DEN.map((v,i)=>noteBtn(v,i,k(v)+'<small></small>')).join('')}</div>
 <p class="lead" id="lN"></p>
-${e?'<div class="end"><button class="ghost" data-a="del">Xóa khoản</button><button class="main" data-a="save">Lưu</button></div>':'<button class="main" data-a="save">Lưu</button>'}`
+${id?'<div class="end"><button class="ghost" data-a="del">Xóa khoản</button><button class="main" data-a="save">Lưu</button></div>':'<button class="main" data-a="save">Lưu</button>'}`
 :'<p class="lead">App chưa biết trong ví có những tờ nào. Đếm ví một lần rồi quay lại đây nhé.</p><button class="main i" data-a="dem">Đếm ví</button>'}</div>`;
-  if(D.wallet)patchLe();if(!sheet.open)sheet.showModal();
+  $('#dF').value=$('#dT').value='cash';if(D.wallet)patchLe();if(!sheet.open)sheet.showModal();
 }
 function leNow(){ // hai bên đang có gì; net: số tờ ví tăng hay giảm
   const s=ui.sheet,q={'-1':{},1:{}},t={'-1':0,1:0},net={};
@@ -995,7 +997,7 @@ function patchLe(){
   h.textContent=!s.h.length?s.ben<0?'Bấm các tờ bạn đưa ra.':'Bấm các tờ bạn nhận về.'
     :!x.nhan?s.ben<0?'Giờ bấm ô Bạn nhận.':'Bấm các tờ bạn nhận về.':!x.dua?s.ben>0?'Giờ bấm ô Bạn đưa.':'Bấm các tờ bạn đưa ra.'
     :df?`Bên ${df<0?'nhận':'đưa'} còn thiếu ${vnd(Math.abs(df))}.`:x.ok?'Hai bên bằng nhau, bấm Lưu.':'Hai bên đang giống hệt nhau.';
-  $('#lN').textContent=giu?'Ví đã được đếm lại sau lần đổi này nên số tờ trong ví giữ nguyên.':thieu?`Theo sổ thì ví không đủ tờ ${thieu}. Vẫn lưu được, sau đó nên đếm lại ví.`:'Tổng tiền trong ví không đổi, chỉ đổi số tờ.';
+  $('#lN').textContent=giu?'Ví đã được đếm lại sau lần đổi này nên số tờ trong ví giữ nguyên.':thieu?`Theo sổ thì ví không đủ tờ ${thieu}. Vẫn lưu được, sau đó nên đếm lại ví.`:'Tổng tiền trong ví không đổi, chỉ đổi số tờ.'+(holders().length<2?' Muốn đổi với ngân hàng thì bấm Thêm tài khoản ở trang đầu.':'');
   sheet.querySelectorAll('.nine .note').forEach(b=>{
     const v=b.dataset.v,c=n[v]+(giu?0:x.net[v]||0);b.lastElementChild.textContent=Math.max(0,c);b.classList.toggle('het',c<=0&&s.ben<0);
     b.setAttribute('aria-label',`${s.ben<0?'Đưa':'Nhận'} 1 tờ ${k(+v)}, trong ví còn ${Math.max(0,c)} tờ`);
@@ -1007,15 +1009,16 @@ function clickLe(x){
   if(x.v){if(s.h.length<400)s.h.push([s.ben,+x.v]);patchLe()}
   else if(x.ben){s.ben=+x.ben;patchLe()}
   else if(x.a==='bot'){s.ben=s.h.pop()?.[0]||s.ben;patchLe()}
+  else if(x.a==='dao'){if(D.wallet){for(const t of s.h)t[0]*=-1;patchLe()}}
   else if(x.a==='dem'){sheet.close();location.hash='dem'}
   else if(x.a==='save'){
     const y=leNow(),old=s.id?E.find(e=>e.id===s.id):null;if(!y.ok)return;
-    const e={id:s.id||newId(),k:'d',a:y.a,c:'Đổi tờ lẻ',n:old?.n||'',d:old?old.d:iso(),at:old?old.at:Date.now(),w:'cash',to:'cash',p:DEN.flatMap(v=>y.net[v]?[v,y.net[v]]:[])};
-    sheet.close();push(put(e));toast(`${old?'Đã sửa, đổi':'Đã đổi'} tờ lẻ ${vnd(e.a)}`,()=>push(old?put(old):del(e)));
+    const e={id:s.id||newId(),k:'d',a:y.a,c:'Đổi tiền',n:old?.n||'',d:old?old.d:iso(),at:old?old.at:Date.now(),w:'cash',to:'cash',p:DEN.flatMap(v=>y.net[v]?[v,y.net[v]]:[])};
+    sheet.close();push(put(e));toast(`${old?'Đã sửa, đổi':'Đã đổi'} ${vnd(e.a)} tiền mặt`,()=>push(old?put(old):del(e)));
   }
 }
 function openSheet(s){
-  if(s.id&&isLe(s))return openLe(s);
+  if(s.id&&s.to&&isLe(s))return openLe(s);
   ui.sheet={k:'c',raw:'',d:ui.day,n:'',id:null,c:null,edit:false,back:false,...s,w:src(s)};
   const u=ui.sheet;if(u.id)u.pre=true; // u.pre: số có sẵn, bấm tờ tiền là tính lại từ đầu; u.q: {mệnh giá: số tờ} đã bấm, null khi số tiền là gõ tay
   if(!('q' in u)){const p=notes(u.p,u.a);u.q=u.id?p&&Object.fromEntries(p.flatMap((v,i)=>i%2?[]:[[v,p[i+1]]])):{}}
@@ -1029,10 +1032,10 @@ function openSheet(s){
 }
 function drawSheet(){
   const s=ui.sheet,X=XX;
-  const swap=s.k==='d',opt=swap?holders(s).map(i=>`<option value="${esc(i)}">${esc(wn(i))}</option>`).join(''):'';
+  const swap=s.k==='d';
   sheet.innerHTML=`<div class="in">
-${swap?`<div class="line"><h2 tabindex="-1" autofocus style="flex:1">${s.id?'Sửa lần đổi tiền':'Đổi tiền'}</h2>${X}</div>${s.id?'':SEG(0)}
-<div class="way"><label class="lab">Từ<select id="dF">${opt}</select></label><button class="ic" data-a="dao" aria-label="Đảo chiều"><svg viewBox="0 0 24 24"><path d="M7 4L3.500 7.500L7 11M3.500 7.500H17M17 13l3.500 3.500L17 20M20.500 16.500H7"/></svg></button><label class="lab">Sang<select id="dT">${opt}</select></label></div>`:`<h2 class="${s.id?'':'vh'}" tabindex="-1" autofocus>${s.id?'Sửa khoản đã ghi':'Ghi khoản mới'}</h2>
+${swap?`<div class="line"><h2 tabindex="-1" autofocus style="flex:1">${s.id?'Sửa lần đổi tiền':'Đổi tiền'}</h2>${X}</div>
+${way(s)}`:`<h2 class="${s.id?'':'vh'}" tabindex="-1" autofocus>${s.id?'Sửa khoản đã ghi':'Ghi khoản mới'}</h2>
 <div class="line"><div class="seg"><button class="o" data-k="c">Chi tiêu</button><button class="i" data-k="t">Thu nhập</button></div>${X}</div>`}
 <div class="amt"><input id="fA" inputmode="numeric" autocomplete="off" placeholder="0" aria-label="Số tiền"><button class="plain" data-a="clear">Xóa số</button></div>
 <div class="sub"><p id="hint" role="status"></p><button class="chip" data-a="back"></button></div>
@@ -1078,11 +1081,8 @@ ${s.edit?'<form id="fNew" class="line" style="margin-top:10px"><input class="f" 
 }
 const holders=s=>[...new Set(['cash',...accounts().filter(a=>a.v!=null||a.u==='d').map(a=>a.id),...(s?.id?[s.w,s.den]:[])])]; // USDT chưa khai thì chưa biết tỷ giá
 function openSwap(){ // đổi tiền mặt lấy chuyển khoản, hay ngược lại; chiều đổi lấy theo lần gần nhất
-  const l=holders(),x=E.find(e=>e.k==='d'&&!isLe(e)&&l.includes(src(e))&&l.includes(e.to));
-  if(l.length>1)return openSheet({k:'d',w:x?src(x):'cash',den:x?x.to:l.includes('bank')?'bank':l[1]});
-  if(!sheet.open)return openLe(); // không có tài khoản nào thì chỉ còn đổi tờ lẻ
-  sheet.close();
-  ($('#cards [data-acc=bank]')||$('#cards [data-acc]')||$('#addA')).click();patchAcc('Khai số dư trước đã, rồi bấm Đổi tiền lại.');
+  const l=holders(),x=E.find(e=>e.k==='d'&&l.includes(src(e))&&l.includes(e.to));
+  return (x?isLe(x):l.length<2)?openLe():openSheet({k:'d',w:x?src(x):'cash',den:x?x.to:l.includes('bank')?'bank':l[1]});
 }
 function patchSwap(){
   const s=ui.sheet,h=$('#dH');if(!s||!h)return;
@@ -1187,7 +1187,6 @@ sheet.addEventListener('click',ev=>{
   if(ev.target===sheet)return sheet.close();
   const b=ev.target.closest('button');if(!b||!ui.sheet)return;
   const s=ui.sheet,x=b.dataset;
-  if(x.le){if(!!+x.le!==!!s.le)+x.le?openLe():openSwap();return}
   if(s.le&&x.a!=='close'&&x.a!=='del')return clickLe(x);
   if(x.v){
     if(s.pre){s.pre=false;if(!s.back){s.raw='';s.q={};s.goc=null}} // được thối lại thì vẫn trừ vào số cũ
@@ -1222,10 +1221,14 @@ sheet.addEventListener('click',ev=>{
   else if(x.a==='save')saveEntry(s.c);
   else if(x.a==='del'){const e=E.find(e=>e.id===s.id);sheet.close();if(e){push(del(e));toast('Đã xóa '+vnd(e.a)+', '+e.c,()=>push(put(e)))}}
 });
-sheet.addEventListener('change',ev=>{ // chọn trùng nơi kia thì hai bên đổi chỗ
-  const s=ui.sheet,f=ev.target;
-  if(f.id==='dF'){if(f.value===s.den)s.den=s.w;s.w=f.value;patchSheet()}
-  if(f.id==='dT'){if(f.value===s.w)s.w=s.den;s.den=f.value;patchSheet()}
+sheet.addEventListener('change',ev=>{ // tiền mặt sang tiền mặt là đổi tờ; còn lại chọn trùng nơi kia thì hai bên đổi chỗ
+  const s=ui.sheet,f=ev.target.id;if(f!=='dF'&&f!=='dT')return;
+  const [w,den]=[s.w,s.den];s[f==='dF'?'w':'den']=ev.target.value;
+  if(s.w===s.den&&s.w!=='cash')[s.w,s.den]=[den,w];
+  const le=s.w===s.den;if(le===!!s.le)return s.le||patchSheet();
+  const old=s.id&&E.find(e=>e.id===s.id);
+  le?openLe(old&&isLe(old)?old:null,s.id):openSheet({k:'d',c:'Đổi tiền',id:s.id,w:s.w,den:s.den,d:old?old.d:ui.day,n:old?.n||'',raw:'',q:{}});
+  $('#'+f).focus();
 });
 sheet.addEventListener('input',ev=>{
   const s=ui.sheet,f=ev.target;

@@ -193,6 +193,10 @@ nav a[aria-current]{color:var(--out);font-weight:700}
 .rows i{width:40px;height:40px;border-radius:50%;background:var(--soft);display:grid;place-items:center;font-style:normal;font-weight:700}
 .rows small{display:block;color:var(--dim);font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .rows strong{font-weight:600}.rows b{white-space:nowrap}
+.rows .r{text-align:right}.rows em{display:block;font-style:normal;font-size:13px;color:var(--dim);text-decoration:underline;text-underline-offset:3px}
+#last{display:flex;align-items:center;gap:8px;width:100%;max-width:430px;min-height:48px;margin:10px auto 0;padding:0 12px;border:0;border-radius:14px;background:var(--bg);color:var(--ink);font-size:14px;text-align:left}
+#last[hidden]{display:none}#last span{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#last b{white-space:nowrap}
+#last em{margin-left:auto;display:flex;align-items:center;gap:4px;font-style:normal;font-weight:600;white-space:nowrap}#last svg{width:18px;height:18px}
 .empty{padding:28px 0;color:var(--dim);max-width:34em}
 .dayh{display:flex;justify-content:space-between;gap:12px;padding:18px 0 4px;font-size:14px;color:var(--dim)}
 .dayh b{color:var(--ink)}
@@ -371,6 +375,7 @@ claude-header{padding-top:calc(4px + env(safe-area-inset-top,0px))}
     <button class="o" id="addC"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg>Chi tiêu</button>
     <button class="i" id="addT"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg>Thu nhập</button>
     <button class="d" id="addD"><svg viewBox="0 0 24 24"><path d="M7 4L3.500 7.500L7 11M3.500 7.500H17M17 13l3.500 3.500L17 20M20.500 16.500H7"/></svg>Đổi tiền <small>tiền mặt ⇄ ngân hàng</small></button></div>
+  <button id="last" hidden></button>
   <a id="goal" href="#lo"></a>
   <div id="tot"><span id="totv"></span><button id="addA">Thêm tài khoản</button></div>
   <div id="cards"></div>
@@ -450,7 +455,7 @@ claude-header{padding-top:calc(4px + env(safe-area-inset-top,0px))}
     const u = location.origin + location.pathname;
     try { await navigator.clipboard.writeText(u); b.textContent = 'Đã chép' } catch { prompt('Chép link này:', u) }
   } };
-  const soBan = noi => { const e = document.createElement('p'); e.className = 'ban'; e.textContent = 'Ví tiền bản 12'; noi.append(e) };
+  const soBan = noi => { const e = document.createElement('p'); e.className = 'ban'; e.textContent = 'Ví tiền bản 13'; noi.append(e) };
   const man = (html, xong) => { // màn hình thay cho app, cho tới khi mở khóa
     document.documentElement.classList.add('guide');
     document.addEventListener('DOMContentLoaded', () => { const m = document.createElement('main'); m.id = 'setup'; m.innerHTML = `<img src="icon-180.png" width="96" height="96" alt=""><h1>Ví tiền</h1>` + html; document.body.prepend(m); soBan(m); xong(m) });
@@ -790,7 +795,7 @@ const when=t=>{const d=iso(new Date(t));return hm(t)+(d===iso()?' hôm nay':' ng
 const since=x=>[x.c?'chi '+num(x.c):'',x.t?'thu '+num(x.t):'',x.ra?'đổi ra '+num(x.ra):'',x.vao?'đổi vào '+num(x.vao):''].filter(Boolean).join(', ');
 
 /* ---------- vẽ ---------- */
-function render(){hero();wallets();goal();day();lo();count();month()}
+function render(){hero();wallets();recent();goal();day();lo();count();month()}
 function hero(){
   const w=D.wallet,x=cash(),n=inWallet(),lech=unclear();
   const has=w?DEN.map((v,i)=>[v,i,n[v]]).filter(r=>r[2]>0):[];
@@ -824,7 +829,13 @@ const wname=e=>{
   if(d)return (w==='cash'?'Tiền mặt':aname(w))+' → '+dname(d)+(x.g?', gốc '+tr(x.g):'');
   return to?(w==='cash'?'Tiền mặt':aname(w))+' → '+to:w==='cash'?'':aname(w);
 };
-const row=e=>`<li><button data-id="${esc(e.id)}"><i>${icon(e.c)}</i><span><strong>${esc(e.c)}</strong><small>${esc((l=>e.k==='d'?[l[1],l[0],l[2]]:l)([iso(new Date(e.at))===e.d?hm(e.at):'',wname(e),e.n]).filter(Boolean).join(' · '))}</small></span><b class="${{t:'pos',c:'neg'}[e.k]||''}">${{t:'+',c:'−'}[e.k]||''}${num(e.a)}</b></button></li>`;
+const row=e=>`<li><button data-id="${esc(e.id)}"><i>${icon(e.c)}</i><span><strong>${esc(e.c)}</strong><small>${esc((l=>e.k==='d'?[l[1],l[0],l[2]]:l)([iso(new Date(e.at))===e.d?hm(e.at):'',wname(e),e.n]).filter(Boolean).join(' · '))}</small></span><span class="r"><b class="${{t:'pos',c:'neg'}[e.k]||''}">${{t:'+',c:'−'}[e.k]||''}${num(e.a)}</b><em>Sửa</em></span></button></li>`;
+const edit=id=>{const e=E.find(e=>e.id===id);if(e)openSheet({...e,raw:String(e.a),d:e.d,n:e.n||''})};
+function recent(){ // khoản ghi sau cùng nằm ngay dưới nút Chi tiêu, ghi nhầm thì sửa được luôn
+  const e=E.reduce((x,e)=>!x||e.at>x.at?e:x,null),b=$('#last');b.hidden=!e;if(!e)return;
+  b.dataset.id=e.id;b.innerHTML=`<span>${iso(new Date(e.at))===iso()?'Vừa ghi':'Ghi gần nhất'}: ${esc(e.c)}</span><b>${{t:'+',c:'−'}[e.k]||''}${num(e.a)}</b><em><svg viewBox="0 0 24 24"><path d="M4 20l1-4L16 5l3 3L8 19zM14 7l3 3"/></svg>Sửa</em>`;
+}
+$('#last').onclick=ev=>edit(ev.currentTarget.dataset.id);
 function day(){
   const today=iso(),d=ui.day||today,l=E.filter(e=>e.d===d),D0=toD(d);
   const y=new Date();y.setDate(y.getDate()-1);
@@ -947,7 +958,7 @@ const sheet=$('#sheet');
 const amount=()=>{const v=+(ui.sheet.raw||0);return v>0&&v<1000?v*1000:v}; // gõ 35 hiểu là 35.000
 function openSheet(s){
   ui.sheet={k:'c',raw:'',d:ui.day,n:'',id:null,c:null,edit:false,back:false,...s,w:src(s)};
-  const u=ui.sheet; // u.q: {mệnh giá: số tờ} đã bấm, null khi số tiền là gõ tay
+  const u=ui.sheet;if(u.id)u.pre=true; // u.pre: số có sẵn, bấm tờ tiền là tính lại từ đầu; u.q: {mệnh giá: số tờ} đã bấm, null khi số tiền là gõ tay
   if(!('q' in u)){const p=notes(u.p,u.a);u.q=u.id?p&&Object.fromEntries(p.flatMap((v,i)=>i%2?[]:[[v,p[i+1]]])):{}}
   delete u.p;// u.buy: tiền đầu tư vào đâu, null = chưa chọn, '' = không cộng vào Binance, 'USDT' hoặc mã coin; u.qty: số lượng gõ tay
   if(!('buy' in u)){const x=dest(u);u.buy=x.to?x.coin||'USDT':u.id&&jarOf(u.c)===1&&u.k==='c'?'':null;u.qty=x.sl?fmtC(x.sl):null}
@@ -977,9 +988,9 @@ ${s.id?'<div class="end"><button class="ghost" data-a="del">Xóa khoản</button
 function showAmt(){$('#fA').value=ui.sheet.raw?num(+ui.sheet.raw):'';hint()}
 function hint(bad){
   const v=+(ui.sheet.raw||0),h=$('#hint');h.className=bad?'bad':'';
-  if(!bad&&ui.sheet.pre)bad=ui.sheet.no?'Đã điền sẵn gốc và lãi, sửa lại theo tin nhắn ngân hàng.':'Đã điền sẵn, sửa được. Lấy tờ nào ra thì bấm tờ đó.',h.className='';
+  if(!bad&&ui.sheet.pre&&!ui.sheet.id)bad=ui.sheet.no?'Đã điền sẵn gốc và lãi, sửa lại theo tin nhắn ngân hàng.':'Đã điền sẵn, sửa được. Lấy tờ nào ra thì bấm tờ đó.',h.className='';
   const s=ui.sheet,l=g=>DEN.filter(d=>g*(s.q?.[d]||0)>0).map(d=>k(d)+(Math.abs(s.q[d])>1?' ×'+Math.abs(s.q[d]):'')).join(', '),thu=s.k==='t'||s.k==='d'&&s.den==='cash',tm=s.w==='cash'||s.k==='d'&&s.den==='cash';
-  h.textContent=bad||(v>0&&v<1000?'Tính là '+vnd(v*1000):l(1)&&tm?(thu?'Nhận ':'Đưa ')+l(1)+(l(-1)?(thu?', trả lại ':', thối lại ')+l(-1):''):v?'':s.k==='d'&&!tm?'Gõ số tiền, 35 là 35.000 đ':'Bấm tờ tiền để cộng dồn, hoặc gõ 35 là 35.000 đ');
+  h.textContent=bad||(v>0&&v<1000?'Tính là '+vnd(v*1000):l(1)&&tm?(thu?'Nhận ':'Đưa ')+l(1)+(l(-1)?(thu?', trả lại ':', thối lại ')+l(-1):'')+(s.pre?'. Sai thì bấm lại tờ đúng.':''):v?s.pre?'Sai thì bấm lại tờ tiền hoặc gõ số đúng.':'':s.k==='d'&&!tm?'Gõ số tiền, 35 là 35.000 đ':'Bấm tờ tiền để cộng dồn, hoặc gõ 35 là 35.000 đ');
   // số tờ còn trong ví, tính cả những tờ vừa bấm
   const n=tm?inWallet(s.id):null,c=sheet.querySelector('.chip');
   sheet.querySelectorAll('.nine .note').forEach(b=>{
@@ -1116,7 +1127,7 @@ sheet.addEventListener('click',ev=>{
   const b=ev.target.closest('button');if(!b||!ui.sheet)return;
   const s=ui.sheet,x=b.dataset;
   if(x.v){
-    if(s.pre){s.pre=false;s.raw='';s.q={};s.goc=null}
+    if(s.pre){s.pre=false;if(!s.back){s.raw='';s.q={};s.goc=null}} // được thối lại thì vẫn trừ vào số cũ
     const g=s.back?-1:1,t=amount()+g*x.v;
     if(t<0||t===0&&g<0)return hint(s.k==='t'||s.den==='cash'?'Tiền trả lại phải ít hơn tiền nhận.':'Bấm tờ mình đưa trước, rồi mới bấm tờ được thối.');
     if(t>999999999999)return;
@@ -1164,6 +1175,7 @@ sheet.addEventListener('input',ev=>{
     f.value=n?num(n):'';s.goc=f.id==='oG'?v:g;s.pre=false;s.q=null;s.raw=String((f.id==='oG'?v+lai:g+v)||'');showAmt();
   }
 });
+sheet.addEventListener('focusin',ev=>{if(ev.target.id==='fA'&&ui.sheet?.pre)ev.target.select()});
 sheet.addEventListener('focusout',ev=>{if(/^o[GL]$/.test(ev.target.id))setTimeout(()=>patchOwe(ui.sheet?.err));if(ev.target.id==='fA'&&ui.sheet){ui.sheet.raw=String(amount()||'');showAmt()}});
 sheet.addEventListener('keydown',ev=>{if(ev.key==='Enter'&&ev.target.matches('#fA,#fN,#oG,#oL'))ev.target.blur()});
 sheet.addEventListener('submit',ev=>{
@@ -1456,7 +1468,7 @@ $('#body').addEventListener('click',ev=>{
   else if(b.dataset.thu)openSheet({k:'t',d:null});
   else if(b.dataset.f&&b.closest('#v-lo')){ // sang trang Tháng, tới tháng gần nhất có mục này
     const m=E.find(e=>e.k+e.c===b.dataset.f)?.d.slice(0,7);ui.month=m&&m<iso().slice(0,7)?m:null;ui.filter=b.dataset.f;ui.jump=true;month();location.hash='thang'}
-  else if(b.dataset.id){const e=E.find(e=>e.id===b.dataset.id);if(e)openSheet({...e,raw:String(e.a),d:e.d,n:e.n||''})}
+  else if(b.dataset.id)edit(b.dataset.id);
   else if(b.dataset.f!=null){ui.filter=b.dataset.f&&b.dataset.f!==ui.filter?b.dataset.f:null;month()}
   else if(b.dataset.d){goDay(b.dataset.d);location.hash='ngay';scrollTo(0,0)}
 });

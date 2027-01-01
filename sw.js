@@ -1,5 +1,5 @@
 // Giữ một bản của app trong máy để mở được khi mất mạng. BAN đổi theo nội dung, có bản mới thì trang tự tải lại.
-const BAN = 'vitien-f4be8c7490de', TEP = ["./", "icon-180.png", "icon-192.png", "icon-512.png", "icon.svg", "manifest.webmanifest"];
+const BAN = 'vitien-0da6fa86e339', TEP = ["./", "icon-180.png", "icon-192.png", "icon-512.png", "icon.svg", "manifest.webmanifest"];
 self.addEventListener('install', e => e.waitUntil(caches.open(BAN).then(c => c.addAll(TEP.map(u => new Request(u, {cache: 'reload'})))).then(() => self.skipWaiting())));
 // Trang đang mở là bản cũ: báo để nó tự tải lại; bản cũ quá không biết trả lời thì tải lại giúp.
 const bao = c => new Promise(k => {

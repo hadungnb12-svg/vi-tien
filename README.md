@@ -8,4 +8,6 @@ App là quà tặng riêng: lần đầu mở cần một key của người t�
 
 Số tiền chỉ lưu trong máy của người dùng. App chỉ nối mạng để tải chính nó và hỏi giá các mã coin đang giữ (OKX, Binance), và kiểm tra key một lần lúc mở quà.
 
+`app/trang.bin` là trang đã nén và ký, để app Ví tiền trên Android tự cập nhật.
+
 Phông chữ Be Vietnam Pro theo giấy phép OFL (`OFL.txt`).

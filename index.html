@@ -280,6 +280,7 @@ nav a[aria-current]{color:var(--out);font-weight:700}
 .coin b{overflow:hidden;text-overflow:ellipsis;font-size:15px}.coin .ic{width:36px;font-size:22px;line-height:1}
 .coin small{grid-column:2/-1;font-size:13px;color:var(--dim)}.coin.hd{font-size:13px;color:var(--dim)}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
+.ban{margin:24px 0 0;text-align:center;font-size:13px;color:var(--dim)}
 #buy,#sav{display:grid;gap:10px;margin-top:4px}#buy .line,#sav .line{min-height:32px}#buy .plain,#sav .plain{min-height:36px}#bH:empty{display:none}
 #jEdit{width:100%;min-height:46px;margin-top:14px}
 .jl{display:grid;grid-template-columns:1fr 172px;gap:10px;align-items:center;min-height:52px;border-bottom:1px solid var(--line)}
@@ -367,7 +368,6 @@ claude-header{padding-top:calc(4px + env(safe-area-inset-top,0px))}
 #setup li::before{content:counter(b);flex:none;width:32px;height:32px;border-radius:50%;background:var(--btnOut);color:#fff;font-weight:700;display:grid;place-items:center}
 #setup small{display:block;font-size:14px;color:var(--dim);margin-top:2px}#setup li svg{display:inline-block;vertical-align:-5px;color:var(--out)}
 #setup button{margin-top:8px;min-height:44px;border:0;border-radius:10px;background:var(--btnOut);color:#fff;font-weight:600;padding:0 16px}#setup .s{font-size:14px;color:var(--dim)}
-.ban{margin:24px 0 0;text-align:center;font-size:13px;color:var(--dim)}
 #mo{display:grid;gap:10px;margin-top:22px;text-align:center}#mo input{height:56px;font-size:22px;font-weight:600;letter-spacing:.06em;text-align:center;text-transform:uppercase;border:1px solid var(--line);border-radius:12px;background:var(--soft);padding:0 12px;user-select:text;-webkit-user-select:text}#mo input::placeholder{font-size:17px;font-weight:400;letter-spacing:0;text-transform:none;color:var(--dim)}#mo button{margin:0;min-height:52px}#sai{margin:0;font-size:15px;color:var(--dim);min-height:46px}#sai.bad{color:var(--out);font-weight:600}
 </style>
 </head>
@@ -466,7 +466,7 @@ claude-header{padding-top:calc(4px + env(safe-area-inset-top,0px))}
     const u = location.origin + location.pathname;
     try { await navigator.clipboard.writeText(u); b.textContent = 'Đã chép' } catch { prompt('Chép link này:', u) }
   } };
-  const soBan = noi => { const e = document.createElement('p'); e.className = 'ban'; e.textContent = 'Ví tiền bản 18'; noi.append(e) };
+  const soBan = noi => { const e = document.createElement('p'); e.className = 'ban'; e.textContent = 'Ví tiền bản 20'; noi.append(e) };
   const man = (html, xong) => { // màn hình thay cho app, cho tới khi mở khóa
     document.documentElement.classList.add('guide');
     document.addEventListener('DOMContentLoaded', () => { const m = document.createElement('main'); m.id = 'setup'; m.innerHTML = `<img src="icon-180.png" width="96" height="96" alt=""><h1>Ví tiền</h1>` + html; document.body.prepend(m); soBan(m); xong(m) });
@@ -1602,7 +1602,10 @@ $('#bkB').onclick=async ev=>{
 if(App){
   document.documentElement.classList.add('app');
   document.addEventListener('click',ev=>{if(ev.target.closest('button,nav a'))App.tick()});
+  let cham=false;for(const t of ['pointerdown','keydown'])addEventListener(t,()=>{cham=true},true);
   window.viTien={ // app gọi vào
+    song:()=>ready||!$('#warn').hidden, // trang chạy tới nơi tới chốn
+    ranh:ve=>(ve||!cham)&&!ui.draft&&!document.querySelector('dialog[open]'), // đổi sang bản mới lúc này được không
     back(){
       const d=document.querySelector('dialog[open]');if(d){d.close();return true}
       if($('#app').dataset.v!=='ngay'){location.replace('#ngay');return true}
@@ -1613,6 +1616,10 @@ if(App){
     prices:gotPrices,
     saved(ok){toast(ok?'Đã lưu bản sao lưu':'Chưa lưu được tệp')}
   };
+  if(App.ban){ // app Android từ bản 19: trang tự cập nhật qua mạng
+    const e=document.createElement('p'),n=App.ban();e.className='ban';e.textContent=`Ví tiền bản ${n}. Có mạng là tự cập nhật.`;$('#v-ngay').append(e);
+    if(App.vuaMoi())toast(`Đã tự cập nhật lên bản ${n}`);
+  }
 }
 
 /* ---------- bấm chung ---------- */

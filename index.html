@@ -247,14 +247,28 @@ nav a[aria-current]{color:var(--out);font-weight:700}
 .over .jp{border-color:var(--out)}
 @media(max-width:350px){.jp{--w:40px}#goal .big{font-size:18px}}
 /* khoản nợ */
-#owes{display:grid;gap:10px;max-width:430px;margin:10px auto 0}
+#owes,#futs{display:grid;gap:10px;max-width:430px;margin:10px auto 0}
 .owe{container-type:inline-size;display:flex;align-items:center;gap:10px;border-radius:11px;padding:0 12px 0 0;color:#fff;background:#54433c;box-shadow:inset 0 0 0 1px #ffffff2e,0 3px 0 #0000001f}
 .owe button:first-child{flex:1;border:0;background:none;text-align:left;padding:10px 0 10px 12px;min-height:76px}
 .owe span,.owe b,.owe small{display:block}.owe span{font-size:14px;font-weight:600}.owe b{font-size:min(18px,5.2cqi);line-height:1.35;white-space:nowrap}.owe small{font-size:13px}
 .owe em{flex:none;font-style:normal;font-size:14px;font-weight:600;color:#a5e6bf}
-#owes .add{display:flex;justify-content:space-between;align-items:center;min-height:48px;border:1.5px dashed currentColor;border-radius:11px;background:none;font-size:14px;font-weight:600;padding:0 12px}
+#futs:empty{display:none}.owe.fu{background:#1e2026}.fu span{color:#f3ba2f}.fu .pos{color:#7fd6a0}.fu .neg{color:#ff9a94}
+#owes .add,#futs .add{display:flex;justify-content:space-between;align-items:center;min-height:48px;border:1.5px dashed currentColor;border-radius:11px;background:none;font-size:14px;font-weight:600;padding:0 12px}
 #owes .more{justify-self:end;min-height:44px;border:0;background:none;font-size:14px;font-weight:600;text-decoration:underline;text-underline-offset:3px;padding:0 2px}
 .owe .put{font-size:14px;padding:0 13px}
+/* nhật ký futures */
+#v-fu .head h2{flex:1}#v-fu .head .main{min-height:44px;padding:0 16px}
+#fBody .seg{margin-top:14px}#fBody .sec{margin-top:18px}
+.run{display:grid;gap:8px;border:1.5px solid var(--line);border-radius:14px;padding:10px 12px;margin-top:10px}
+.run>button{border:0;background:none;text-align:left;padding:0;min-height:44px}.run small{display:block;font-size:14px;color:var(--dim)}
+.run .kq button{min-height:48px;border:0;border-radius:12px;color:#fff;font-weight:700;font-size:15px;padding:0 4px;white-space:nowrap}
+.kq{display:grid;grid-template-columns:1fr 1fr;gap:8px}.kq .i{background:var(--btnIn)}.kq .o{background:var(--btnOut)}
+.rows i.pos svg,.rows i.neg svg{width:20px;height:20px;stroke-width:2.4}.rows em.rr{text-decoration:none}
+#v-fu a.ic{color:inherit}#fBody .sum b{font-size:19px}
+#fut .chip{padding:0 11px}.chips .f{flex:1 1 72px;width:72px;height:40px}.chips .f.on{border:2px solid var(--btnIn)}
+#fut .sides button{min-height:84px}#fut .amt{font-weight:600}#fut .amt input{height:48px;font-size:28px;color:var(--ink)}#fut .plain{justify-self:start;min-height:36px}
+#fO{display:grid;gap:8px}#fO .line .seg{flex:0 0 auto}#fut .wait{background:var(--ink);color:var(--bg)}
+#fut .in{padding-bottom:0}#fut .day{position:sticky;bottom:0;background:var(--bg);padding:8px 0 calc(12px + env(safe-area-inset-bottom,0px));display:grid;gap:8px}#fut .day p:empty{display:none}
 #tot small{display:block;font-size:14px;margin-top:2px}
 #box{display:grid;gap:10px;margin-top:4px}#box .line{min-height:32px}#box .plain{min-height:40px}#box .plain[data-a=ngoai]{color:var(--dim)}
 .duo{display:grid;grid-template-columns:1fr 1fr;gap:10px}
@@ -389,6 +403,7 @@ claude-header{padding-top:calc(4px + env(safe-area-inset-top,0px))}
   <a id="goal" href="#lo"></a>
   <div id="tot"><span id="totv"></span><button id="addA">Thêm tài khoản</button></div>
   <div id="cards"></div>
+  <div id="futs"></div>
   <div id="owes"></div>
 </div></div>
 
@@ -411,6 +426,11 @@ claude-header{padding-top:calc(4px + env(safe-area-inset-top,0px))}
     <div id="lBody"></div>
   </section>
 
+  <section id="v-fu" hidden>
+    <div class="head"><a class="ic" href="#ngay" aria-label="Về Sổ ngày"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></a><h2>Nhật ký Futures</h2><button class="main" id="fNew">Ghi lệnh</button></div>
+    <div id="fBody"></div>
+  </section>
+
   <section id="v-dem" hidden>
     <div class="head"><h2>Đếm tiền trong ví</h2><button class="plain" id="zero">Đếm lại từ 0</button></div>
     <p class="lead" id="cLead"></p>
@@ -428,6 +448,7 @@ claude-header{padding-top:calc(4px + env(safe-area-inset-top,0px))}
 
 <dialog id="sheet" aria-label="Ghi thu chi"></dialog>
 <dialog id="acc" aria-label="Khai báo tài khoản"></dialog>
+<dialog id="fut" aria-label="Lệnh Futures"></dialog>
 <dialog id="debt" aria-label="Khoản nợ"></dialog>
 <dialog id="jars" aria-label="Mục nào vào lọ nào"></dialog>
 <dialog id="pct" aria-label="Chỉnh tỷ lệ 6 lọ"></dialog>
@@ -466,7 +487,7 @@ claude-header{padding-top:calc(4px + env(safe-area-inset-top,0px))}
     const u = location.origin + location.pathname;
     try { await navigator.clipboard.writeText(u); b.textContent = 'Đã chép' } catch { prompt('Chép link này:', u) }
   } };
-  const soBan = noi => { const e = document.createElement('p'); e.className = 'ban'; e.textContent = 'Ví tiền bản 20'; noi.append(e) };
+  const soBan = noi => { const e = document.createElement('p'); e.className = 'ban'; e.textContent = 'Ví tiền bản 21'; noi.append(e) };
   const man = (html, xong) => { // màn hình thay cho app, cho tới khi mở khóa
     document.documentElement.classList.add('guide');
     document.addEventListener('DOMContentLoaded', () => { const m = document.createElement('main'); m.id = 'setup'; m.innerHTML = `<img src="icon-180.png" width="96" height="96" alt=""><h1>Ví tiền</h1>` + html; document.body.prepend(m); soBan(m); xong(m) });
@@ -586,12 +607,14 @@ const noteBtn=(v,i,t,x='')=>`<button type="button" class="note" style="--c:${COL
    e.p = [mệnh giá,số tờ,...] đã đưa (chi) hay nhận (thu), số âm là tờ thối lại; null khi gõ số tay. Cash sang cash: dương là tờ nhận, âm là tờ đưa, cộng lại bằng 0
    debts : {e:{id:{name,v:gốc còn nợ lúc khai,g:gốc trả mỗi tháng,l:lãi kỳ tới (ước),at,at0,m:'YYYY-MM' tháng đã đóng mà không ghi chi}}}
      e.no = id khoản nợ mà lần chi này trả, e.g = phần gốc trong đó (còn lại là lãi)
-   Xóa một khoản, một tài khoản hay một khoản nợ = ghi null vào id đó. */
+   f-YYYY-MM (tháng vào lệnh) : {e:{id:{s:mã,l:1 long|-1 short,r:USDT của 1R,k:thắng được mấy R,x:null đang chạy|'w' thắng k R|'l' thua 1R|'o' chốt ở mức khác,p:lời lỗ USDT khi x='o',o:ngày vào,d:ngày đóng,at,n}}}
+     lời lỗ của lệnh đã đóng cộng trừ thẳng vào USDT của binance, không tính vào chi, thu hay 6 lọ
+   Xóa một khoản, một tài khoản, một khoản nợ hay một lệnh = ghi null vào id đó. */
 const ACC={bank:{name:'Ngân hàng',u:'d'},binance:{name:'Binance',u:'usd'}};
 const src=e=>e.w||(e.b?'bank':'cash');
 const isLe=e=>e.k==='d'&&e.to==='cash'&&src(e)==='cash'; // đổi tờ to lấy tờ nhỏ, tổng tiền không đổi
 let ui={day:null,month:null,filter:null,sheet:null,draft:null,acc:null};
-let snap={},q=[],D={},E=[],mode='wait',ready=false,db=null,uid=null,busy=false,delay=3000,timer=0,oldN=0,oldUid=null,fresh=false;
+let snap={},q=[],D={},E=[],F=[],mode='wait',ready=false,db=null,uid=null,busy=false,delay=3000,timer=0,oldN=0,oldUid=null,fresh=false;
 const LS={get(x){try{return JSON.parse(localStorage.getItem(x))}catch{return null}},set(x,v){try{v==null?localStorage.removeItem(x):localStorage.setItem(x,JSON.stringify(v));return true}catch{return false}}};
 const App=window.ViTien||null; // có khi chạy trong app Android hoặc bản iPhone (iphone/app.js): sổ nằm trong máy
 const Book={
@@ -605,7 +628,17 @@ function compute(){
   D=q.reduce(applyOp,{...snap});E=[];
   for(const id in D)if(id.startsWith('m-'))for(const [i,e] of Object.entries(D[id].e||{}))if(e&&e.a>0&&typeof e.d==='string')E.push({...e,c:String(e.c||'Khác'),id:i});
   E.sort((a,b)=>a.d<b.d?1:a.d>b.d?-1:b.at-a.at);
+  F=Object.keys(D).filter(i=>i.startsWith('f-')).flatMap(i=>Object.entries(D[i].e||{})).flatMap(([id,e])=>(e=futOk(e))?[{...e,id}]:[]).sort((a,b)=>a.d<b.d?1:a.d>b.d?-1:b.at-a.at);
 }
+const isD=d=>/^\d{4}-\d{2}-\d{2}$/.test(d);
+const futOk=e=>{ // một lệnh futures đọc được, không thì null
+  if(!e||!isCoin(e.s)||!(e.r>0&&e.r<1e9)||!(e.k>0&&e.k<=1000)||!isD(e.d)||!isD(e.o))return null;
+  const x=e.x==='w'||e.x==='l'||e.x==='o'&&Number.isFinite(e.p)?e.x:null;
+  return {s:e.s,l:e.l===-1?-1:1,r:+e.r,k:+e.k,x,p:x==='o'?e.p:null,d:e.d,o:e.o,at:+e.at||0,n:String(e.n||'').slice(0,80)};
+};
+const futOp=(e,xoa)=>({t:'e',doc:'f-'+e.o.slice(0,7),v:{[e.id]:xoa?null:futOk(e)}});
+const lai=e=>e.x==='w'?e.r*e.k:e.x==='l'?-e.r:e.x==='o'?e.p:null; // lời lỗ tính bằng USDT, null = đang chạy
+const vaoBn=(e,a)=>e&&e.x&&a?.v!=null&&counted(e,a.at)?lai(e):0; // phần lời lỗ cộng vào số dư khai lúc a.at
 const R0=JAR.map(j=>j.p),RL=R0.length+1;
 function ratios(r=D.settings?.r){ // các lần đổi tỷ lệ 6 lọ, cũ tới mới. at 0 = áp dụng từ đầu; khoản thu nào chia theo tỷ lệ đang dùng lúc ghi khoản đó
   const l=[{at:0,p:R0}];
@@ -689,6 +722,10 @@ function take(l){
       for(const [i,e] of Object.entries(x.e||{}))
         if(okId(i)&&e&&(e.k==='c'||e.k==='t'||e.k==='d'&&okId(e.to||'')&&(e.to!==src(e)||isLe(e)&&notesOf(e)))&&big(e.a)&&e.a>0&&/^\d{4}-\d{2}-\d{2}$/.test(e.d)&&e.d.startsWith(id.slice(2))&&!D[id]?.e?.[i]){
           v[i]=strip({...e,c:String(e.c||'Khác').slice(0,40),n:String(e.n||'').slice(0,80),at:+e.at||0,w:okId(src(e))?src(e):'cash',to:okId(e.to||'')?e.to:null,no:okId(e.no||'')?e.no:null});n++}
+      if(Object.keys(v).length)ops.push({t:'e',doc:id,v});
+    }else if(/^f-\d{4}-\d{2}$/.test(id)){
+      const v={};
+      for(const [i,e] of Object.entries(x.e||{})){const f=okId(i)&&futOk(e);if(f&&f.o.startsWith(id.slice(2))&&!D[id]?.e?.[i]){v[i]=f;n++}}
       if(Object.keys(v).length)ops.push({t:'e',doc:id,v});
     }else if(id==='wallet'&&big(x.at)&&!(D.wallet?.at>=x.at)){
       const c=Object.fromEntries(DEN.map(v=>[v,Math.max(0,Math.min(9999,Math.floor(+x.n?.[v]||0)))]));
@@ -793,6 +830,7 @@ function accounts(){
     const a={v:null,r:0,at:0,...ACC[i],...st[i],id:i};a.name=String(a.name||'Tài khoản');
     a.coins=a.u==='usd'?coins(a.h):[]; // a.h là số lúc khai, a.coins là số hiện có
     if(a.v!=null){const f=flow(i,a.at),net=f.net;a.cash=a.u==='usd'?a.v+(a.r?net/a.r:0):a.v+net;
+      if(i==='binance'&&a.u==='usd')a.cash+=F.reduce((s,e)=>s+vaoBn(e,a),0);
       if(a.u==='usd')for(const [c,q,m] of f.buy){let x=a.coins.find(x=>x.s===c);if(!x)a.coins.push(x={s:c,q:0,p:0});x.q+=q;x.p||=a.r?m/a.r/q:0}
       a.coins=a.coins.filter(x=>x.q>0);a.now=a.coins.reduce((s,x)=>s+x.q*x.p,a.cash);a.dong=Math.round(a.u==='usd'?a.now*a.r:a.now)}
     else if(a.u==='d'){const s=tuSo(i);if(s!=null){a.auto=true;a.v=0;a.cash=a.now=a.dong=s}}
@@ -824,7 +862,7 @@ const when=t=>{const d=iso(new Date(t));return hm(t)+(d===iso()?' hôm nay':' ng
 const since=x=>[x.c?'chi '+num(x.c):'',x.t?'thu '+num(x.t):'',x.ra?'đổi ra '+num(x.ra):'',x.vao?'đổi vào '+num(x.vao):''].filter(Boolean).join(', ');
 
 /* ---------- vẽ ---------- */
-function render(){hero();wallets();recent();goal();day();lo();count();month()}
+function render(){hero();wallets();futs();fu();recent();goal();day();lo();count();month()}
 function hero(){
   const w=D.wallet,x=cash(),n=inWallet(),lech=unclear();
   const has=w?DEN.map((v,i)=>[v,i,n[v]]).filter(r=>r[2]>0):[];
@@ -1530,6 +1568,127 @@ $('#cards').onclick=ev=>{
   openAcc({id:a.id,name:a.name,u:a.u,raw,raw0:raw,old:a.coins.length||a.v==null?0:a.cash,r:a.r?num(a.r):'',pt:a.pt||0,tk:a.tk,coins:a.coins.map(x=>({s:x.s,q:fmtC(x.q),p:fmtC(x.p)}))});
 };
 
+/* ---------- nhật ký futures ---------- */
+const fut=$('#fut'),RR=[1,1.5,2,3];
+const bnA=()=>accounts().find(a=>a.id==='binance');
+const dau=n=>n>0?'+':n<0?'−':'',sU=n=>dau(n)+usd(Math.abs(n)),sR=n=>dau(n)+Math.abs(n).toLocaleString('vi-VN',{maximumFractionDigits:2})+'R';
+const mau=n=>n>0?'pos':n<0?'neg':'',side=e=>e.l<0?'Short':'Long',tyle=e=>'R:R 1:'+fq(e.k);
+const futSum=l=>l.reduce((s,e)=>{const v=lai(e);s.u+=v;s.r+=v/e.r;s[v>0?'w':v<0?'l':'h']++;return s},{u:0,r:0,w:0,l:0,h:0});
+function futs(){ // ô nhỏ ở trang đầu, ngay dưới thẻ Binance
+  const tm=iso().slice(0,7),l=F.filter(e=>e.x&&e.d.startsWith(tm)),c=F.filter(e=>!e.x).length,t=futSum(l);
+  $('#futs').innerHTML=F.length?`<div class="owe fu"><button data-fu="xem"><span>Futures tháng ${+tm.slice(5)}</span><b class="${mau(t.u)}">${sU(t.u)} USDT</b><small>${[l.length?`${sR(t.r)}, thắng ${t.w}/${l.length} lệnh`:'Chưa đóng lệnh nào',c?c+' đang chạy':''].filter(Boolean).join(', ')}</small></button><button class="put" data-fu="ghi">Ghi lệnh</button></div>`
+    :ready&&bnA()?.v!=null?'<button class="add" data-fu="ghi"><span>Futures, đầu tư mạo hiểm</span><span>Ghi lệnh ›</span></button>':'';
+}
+const futRow=e=>{const v=lai(e);return `<li><button data-fid="${esc(e.id)}"><i class="${mau(v)}"><svg viewBox="0 0 24 24"><path d="${e.l<0?'M6 6l12 12M18 9v9H9':'M6 18L18 6M9 6h9v9'}"/></svg></i><span><strong>${esc(e.s)} ${side(e)}</strong><small>${esc([v>0?'Thắng':v<0?'Thua':'Hòa',tyle(e),`1R = ${usd(e.r)}`,e.n].filter(Boolean).join(' · '))}</small></span><span class="r"><b class="${mau(v)}">${sU(v)}</b><em class="rr">${sR(v/e.r)}</em></span></button></li>`};
+function fu(){
+  const tm=iso().slice(0,7),chay=F.filter(e=>!e.x),l=F.filter(e=>e.x&&(ui.fAll||e.d.startsWith(tm))),t=futSum(l),a=bnA(),by=new Map(),max=ui.fMax||60;
+  l.slice(0,max).forEach(e=>by.set(e.d,[...(by.get(e.d)||[]),e]));
+  $('#fBody').innerHTML=!F.length?`<p class="empty">${ready?'Chưa ghi lệnh nào. Bấm <b>Ghi lệnh</b>, nhập 1R là số USDT chịu mất nếu thua, rồi chọn thắng được mấy R. App tự tính ra USDT và cộng trừ vào Binance.':'Đang tải…'}</p>`:`
+${chay.length?`<h3 class="sec">Đang chạy</h3>${chay.map(e=>`<div class="run" data-run="${esc(e.id)}"><button data-fid="${esc(e.id)}"><strong>${esc(e.s)} ${side(e)}</strong><small>${esc([tyle(e),`1R = ${usd(e.r)} USDT`,'vào '+dm(e.o),e.n].filter(Boolean).join(' · '))}</small></button><div class="kq"><button class="i" data-dong="w">Thắng ${sU(e.r*e.k)}</button><button class="o" data-dong="l">Thua ${sU(-e.r)}</button></div></div>`).join('')}`:''}
+<div class="seg"><button data-all="" aria-pressed="${!ui.fAll}">Tháng này</button><button data-all="1" aria-pressed="${!!ui.fAll}">Tất cả</button></div>
+${!l.length?'<p class="empty">Chưa đóng lệnh nào.</p>':`<div class="sum"><div><span>${t.u<0?'Lỗ':'Lời'}</span><b class="${mau(t.u)}">${sU(t.u)} USDT</b></div><div><span>Tính theo R</span><b class="${mau(t.r)}">${sR(t.r)}</b></div><div><span>Thắng</span><b>${t.w}/${l.length} lệnh</b></div></div>
+<p class="lead">${[a?.r?'Bằng '+(t.u>0?'+':'')+vnd(t.u*a.r):'',`trung bình mỗi lệnh ${sR(t.r/l.length)}`,t.h?`hòa ${t.h} lệnh`:''].filter(Boolean).join(', ').replace(/^t/,'T')}. Bấm vào lệnh để sửa hoặc xóa.</p>
+${[...by].map(([d,r])=>{const x=futSum(r);return `<div class="dayh"><b>${WD[toD(d).getDay()]}, ${dm(d)}${d.slice(0,4)===tm.slice(0,4)?'':'/'+d.slice(0,4)}</b><span>${sU(x.u)} USDT</span></div><ul class="rows">${r.map(futRow).join('')}</ul>`}).join('')}
+${l.length>max?'<button class="plain" data-them="1">Xem thêm lệnh cũ</button>':''}`}`;
+}
+const futMsg=e=>{
+  const v=lai(e),a=bnA();if(v==null)return `Đã ghi ${e.s} ${side(e)}, đang chạy`;
+  return `${e.s} ${v>0?'thắng':v<0?'thua':'hòa'} ${sR(v/e.r)}. `+(a?.v==null?'Chưa khai số dư Binance nên chưa cộng trừ':!counted(e,a.at)?'Số dư Binance khai sau lệnh này nên giữ nguyên':`Binance ${sU(v)}, còn ${usd(a.now)} USDT`);
+};
+function futSave(e,old){push(futOp(e));toast(futMsg(e),()=>push(old?futOp(old):futOp(e,true)))}
+$('#fNew').onclick=()=>openFut();
+$('#futs').onclick=ev=>{const f=ev.target.closest('[data-fu]')?.dataset.fu;if(f==='xem'){location.hash='fu';scrollTo(0,0)}if(f==='ghi')openFut()};
+$('#fBody').addEventListener('click',ev=>{
+  const b=ev.target.closest('button');if(!b||!ready)return;
+  const x=b.dataset,e=F.find(e=>e.id===(x.fid||b.closest('[data-run]')?.dataset.run));
+  if(x.all!=null){ui.fAll=!!x.all;ui.fMax=0;fu()}
+  else if(x.them){ui.fMax=(ui.fMax||60)+60;fu()}
+  else if(!e||!canSet())return;
+  else if(x.dong)futSave({...e,x:x.dong,p:null,d:iso(),at:Date.now()},e);
+  else openFut(e);
+});
+function openFut(e){
+  if(!ready||!canSet())return;
+  const last=F.reduce((x,e)=>!x||e.at>x.at?e:x,null),c=e||last;
+  // mã, 1R và tỷ lệ của lệnh trước được nhớ sẵn
+  ui.fut={id:e?.id,old:e||null,s:c?.s||'BTC',l:e?.l||1,r:c?fmtC(c.r):'',k:c?fmtC(c.k):'2',x:e?.x||null,dau:e?.x==='o'?Math.sign(e.p):1,p:e?.x==='o'&&e.p?fmtC(Math.abs(e.p)):'',u:e?.x==='o'?'usd':'r',d:e?.d||iso(),n:e?.n||''};
+  const s=ui.fut,a=bnA(),ma=[...new Set([s.s,...[...F].sort((x,y)=>y.at-x.at).map(e=>e.s).slice(0,40),'BTC','ETH','SOL','XRP'])].slice(0,4),kk=+parseC(s.k);
+  s.ma=ma;s.kk=RR.includes(kk)?RR:[...RR.slice(1),kk].sort((x,y)=>x-y);
+  fut.innerHTML=`<div class="in"><div class="line"><h2 tabindex="-1" autofocus style="flex:1">${e?'Sửa lệnh Futures':'Ghi lệnh Futures'}</h2>${XX}</div>
+<div class="seg"><button class="i" data-l="1">↗ Long</button><button class="o" data-l="-1">↘ Short</button></div>
+<div class="chips">${ma.map(c=>`<button class="chip" data-ma="${esc(c)}">${esc(c)}</button>`).join('')}<input class="f" id="fS" maxlength="15" autocapitalize="characters" autocomplete="off" spellcheck="false" placeholder="Mã khác" aria-label="Mã khác"></div>
+<div class="lab"><span><b>1R</b> là số tiền chịu mất nếu thua</span><div class="amt"><input id="fR" inputmode="decimal" autocomplete="off" placeholder="0" aria-label="1R bằng bao nhiêu USDT"><span>USDT</span></div></div>
+${a?.now>0?`<div class="chips">${[1,2,3].map(n=>`<button class="chip" data-pt="${n}">${n}% ví</button>`).join('')}</div>`:''}
+<p class="lead" id="fH1"></p>
+<div class="lab"><span>Thắng thì được mấy R (tỷ lệ R:R)</span><div class="chips">${s.kk.map(k=>`<button class="chip" data-k="${k}">1:${fq(k)}</button>`).join('')}<input class="f" id="fK" inputmode="decimal" autocomplete="off" placeholder="Khác" aria-label="Thắng được mấy R, số khác"></div></div>
+<p class="lead" id="fH2"></p>
+<div class="lab"><span>Kết quả, chưa đóng lệnh thì để trống</span><div class="sides"><button data-x="w" style="--c:var(--in)"><span>Thắng</span><b class="pos"></b><small></small></button><button data-x="l" style="--c:var(--out)"><span>Thua</span><b class="neg"></b><small></small></button></div></div>
+<button class="plain" data-x="o"></button>
+<div id="fO"><div class="seg"><button class="i" data-dau="1">Lời</button><button data-dau="0">Hòa vốn</button><button class="o" data-dau="-1">Lỗ</button></div><div class="line" id="fPl"><input class="f" id="fP" inputmode="decimal" autocomplete="off" aria-label="Lời lỗ thật"><div class="seg"><button data-u="r">R</button><button data-u="usd">USDT</button></div></div></div>
+<div class="line"><input class="f" id="fG" maxlength="80" autocomplete="off" placeholder="Ghi chú, ví dụ lý do vào lệnh" aria-label="Ghi chú"><input class="f" type="date" id="fD" max="${iso()}" aria-label="Ngày"></div>
+<div class="day"><p class="lead" id="fH" role="status"></p><div class="end" style="${e?'':'grid-template-columns:1fr'}">${e?'<button class="ghost" data-a="del">Xóa lệnh</button>':''}<button class="main" data-a="save"></button></div></div></div>`;
+  $('#fR').value=s.r;$('#fG').value=s.n;$('#fD').value=s.d;$('#fP').value=s.p;
+  patchFut();if(!fut.open)fut.showModal();
+}
+function futNow(){ // lệnh đang điền, r hay k chưa nhập thì là 0
+  const s=ui.fut,o=s.old,r=parseC(s.r)||0,k=parseC(s.k)||0,d=s.d||iso(),v=s.dau?parseC(s.p)||0:0;
+  return {id:s.id||'f'+newId(),s:s.s,l:s.l,r,k,x:s.x,p:s.x==='o'?+(s.dau*v*(s.u==='r'?r:1)).toFixed(6):null,
+    o:o?o.o:d,d:s.x?d:o?o.o:d,at:o&&!o.x===!s.x?o.at:Date.now(),n:s.n.trim()};
+}
+function patchFut(bad){
+  const s=ui.fut,e=futNow(),a=bnA(),h=$('#fH'),h1=$('#fH1'),now=a?.v!=null?a.now:0,pt=now>0&&e.r?e.r/now*100:0,on=(q,f)=>fut.querySelectorAll(q).forEach(b=>b.setAttribute('aria-pressed',f(b.dataset)));
+  on('[data-l]',d=>+d.l===s.l);on('[data-ma]',d=>d.ma===s.s);on('[data-k]',d=>+d.k===e.k);on('[data-x]',d=>d.x===s.x);on('[data-dau]',d=>+d.dau===s.dau);on('[data-u]',d=>d.u===s.u);on('[data-pt]',d=>now>0&&e.r===+(now*d.pt/100).toFixed(2));
+  $('#fS').classList.toggle('on',!!s.s&&!s.ma.includes(s.s));$('#fK').classList.toggle('on',!!e.k&&!s.kk.includes(e.k));
+  h1.hidden=!e.r;h1.style.color=pt>5?'var(--out)':'';
+  h1.innerHTML=e.r?`${pt?`Bằng <b>${fq(+pt.toFixed(pt<1?2:1))}%</b> ví Binance. `:''}Thua 5 lệnh liền mất <b>${usd(e.r*5)} USDT</b>.`:'';
+  $('#fH2').hidden=!e.k;$('#fH2').innerHTML=e.k?`Với 1:${fq(e.k)}, cứ 100 lệnh phải thắng từ <b>${Math.floor(100/(1+e.k)+1e-9)+1} lệnh</b> mới có lời, chưa tính phí.`:'';
+  const [w,l]=fut.querySelectorAll('.sides button'),ghi=(b,R,u)=>{b.children[1].textContent=R;b.children[2].textContent=u};
+  ghi(w,e.k?sR(e.k):'…',e.r&&e.k?sU(e.r*e.k)+' USDT':'Nhập 1R đã');ghi(l,'−1R',e.r?sU(-e.r)+' USDT':'Nhập 1R đã');
+  fut.querySelector('.plain').textContent=s.x==='o'?'Bỏ, chốt đúng mức đã đặt':'Chốt ở mức khác, hòa vốn…';
+  $('#fO').hidden=s.x!=='o';$('#fPl').hidden=!s.dau;$('#fP').placeholder=s.u==='r'?'Ví dụ 0,7':'Số USDT thật, đã trừ phí';
+  const v=lai(e),b=fut.querySelector('.main'),dang=s.x&&e.r&&e.k&&(s.x!=='o'||!s.dau||e.p);
+  b.textContent=!s.x?'Lưu, lệnh đang chạy':s.x==='w'?'Lưu lệnh thắng':s.x==='l'?'Lưu lệnh thua':'Lưu lệnh';
+  b.className='main '+(!dang?'wait':v<0?'o':v>0?'i':'wait');
+  h.style.color=bad?'var(--out)':'';
+  const moi=now&&dang?a.now-vaoBn(s.old,a)+vaoBn(e,a):null;
+  h.innerHTML=bad?esc(bad):moi==null?'':`${sR(v/e.r)} bằng <b>${sU(v)} USDT</b>. `+(Math.abs(moi-a.now)<.005?'Binance giữ nguyên.':`Binance từ ${usd(a.now)} thành <b>${usd(moi)} USDT</b>.`);
+}
+fut.addEventListener('input',ev=>{
+  const s=ui.fut,f=ev.target;if(!s)return;
+  if(f.id==='fS')s.s=symbol(f.value)||s.ma[0];
+  if(f.id==='fR')s.r=f.value;
+  if(f.id==='fK')s.k=f.value.replace(/^\s*1\s*:/,'')||'2';
+  if(f.id==='fP')s.p=f.value;
+  if(f.id==='fG')s.n=f.value;
+  if(f.id==='fD')s.d=f.value;
+  patchFut();
+});
+fut.addEventListener('close',()=>{ui.fut=null});
+fut.addEventListener('click',ev=>{
+  if(ev.target===fut)return fut.close();
+  const b=ev.target.closest('button'),s=ui.fut;if(!b||!s)return;
+  const x=b.dataset,old=s.old;
+  if(x.a==='close')return fut.close();
+  if(x.a==='del'){fut.close();push(futOp(old,true));return toast(`Đã xóa lệnh ${old.s} ${side(old)}`,()=>push(futOp(old)))}
+  if(x.a==='save'){
+    const e=futNow(),a=bnA();
+    if(!isCoin(e.s))return patchFut('Chọn mã đã, ví dụ BTC.');
+    if(!e.r)return patchFut('Nhập 1R: thua lệnh này thì mất bao nhiêu USDT.');
+    if(!futOk(e))return patchFut('Xem lại 1R và tỷ lệ R:R.');
+    if(e.x==='o'&&s.dau&&!e.p)return patchFut('Nhập số đã lời hay lỗ.');
+    fut.close();return futSave(e,old);
+  }
+  if(x.l)s.l=+x.l;
+  else if(x.ma){s.s=x.ma;$('#fS').value=''}
+  else if(x.pt)s.r=$('#fR').value=fmtC(+(bnA().now*x.pt/100).toFixed(2));
+  else if(x.k){s.k=x.k.replace('.',',');$('#fK').value=''}
+  else if(x.x){s.x=s.x===x.x?null:x.x;if(s.x&&old&&!old.x)s.d=$('#fD').value=iso()} // đóng lệnh đang chạy: ngày đóng là hôm nay
+  else if(x.dau!=null)s.dau=+x.dau;
+  else if(x.u){const v=parseC(s.p),r=parseC(s.r);if(v&&r&&x.u!==s.u)s.p=$('#fP').value=fmtC(+(x.u==='r'?v/r:v*r).toFixed(4));s.u=x.u}
+  patchFut();
+  if(x.x==='o'&&s.x==='o')$('#fO').scrollIntoView({block:'center'});
+});
+
 /* ---------- khai khoản nợ ---------- */
 const debt=$('#debt');
 const dV=(id,x)=>{const v=+$(id).value.replace(/\D/g,'');return v>0&&v<1000?v*x:v};
@@ -1646,9 +1805,9 @@ $('#body').addEventListener('click',ev=>{
   else if(b.dataset.d){goDay(b.dataset.d);location.hash='ngay';scrollTo(0,0)}
 });
 function route(){
-  const h=location.hash.slice(1),v=['ngay','lo','dem','thang'].includes(h)?h:'ngay';
+  const h=location.hash.slice(1),PG=['ngay','lo','dem','thang','fu'],v=PG.includes(h)?h:'ngay';
   $('#app').dataset.v=v;
-  for(const x of ['ngay','lo','dem','thang'])$('#v-'+x).hidden=x!==v;
+  for(const x of PG)$('#v-'+x).hidden=x!==v;
   document.querySelectorAll('nav a').forEach(a=>a.hash==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
 }
 addEventListener('hashchange',()=>{route();scrollTo(0,0);if(ui.jump){ui.jump=false;$('#flt')?.scrollIntoView()}});

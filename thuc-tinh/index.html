@@ -2,9 +2,9 @@
 <html lang="vi">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none';script-src 'self' 'sha256-Ela+kerYc9awf1RXKfqzZeBXKCiTQZODHIhsUaWd1mk=' 'sha256-qP53oCp06zmeDU14P7Mft2D0GFYP0VTgV1n2flN3cGE=' 'sha256-kpRvAZen9Nn3jxh1FkPl9eGeU/tuW1ZnSbnvkyfGjo8=' 'sha256-uldrNwKtXJkKxEeeibpSQqdThsj8oQ6CXAAFiMp0RGw=';style-src 'unsafe-inline';img-src 'self' data:;font-src data:;connect-src 'self';worker-src 'self';base-uri 'none';form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';script-src 'self' 'sha256-k/JnsMU03AJjFPZYeP5+LubgEBFqmXx48ATJZKjoAXY=' 'sha256-yMq/GJcAgEAQzIlQYrwJysUI+CdZi45BawgKrPYfRZI=' 'sha256-LiJtTHlWM9/ZphdKF/V1kAhehDvR8VeKjDk1h4srK9E=' 'sha256-MultmyCEXsA3372do+KEj930BDqDYFR3TePPWpYC8nE=';style-src 'unsafe-inline';img-src 'self' data:;font-src data:;connect-src 'self';worker-src 'self';base-uri 'none';form-action 'none'">
 <title>Thức Tỉnh</title>
-<meta name="description" content="Mỗi ngày một câu kệ, vài hơi thở, bớt đi một chút tham, sân, si.">
+<meta name="description" content="Mỗi ngày một bài thơ nhỏ, vài hơi thở, bớt đi một chút tham, sân, si.">
 <meta name="robots" content="noindex">
 <meta name="referrer" content="no-referrer">
 <meta name="format-detection" content="telephone=no">
@@ -13,7 +13,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="theme-color" content="#0f3f39">
 <meta property="og:type" content="website"><meta property="og:locale" content="vi_VN"><meta property="og:url" content="https://hadungnb12-svg.github.io/vi-tien/thuc-tinh/">
-<meta property="og:title" content="Thức Tỉnh, món quà nhỏ dành cho bạn"><meta property="og:description" content="Mỗi ngày một câu kệ, vài hơi thở, bớt đi một chút tham, sân, si.">
+<meta property="og:title" content="Thức Tỉnh, món quà nhỏ dành cho bạn"><meta property="og:description" content="Mỗi ngày một bài thơ nhỏ, vài hơi thở, bớt đi một chút tham, sân, si.">
 <meta property="og:image" content="https://hadungnb12-svg.github.io/vi-tien/thuc-tinh/anh-bia.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="icon-180.png"><link rel="apple-touch-icon" href="icon-180.png">
@@ -153,8 +153,8 @@ nav a[aria-current]{color:var(--y);font-weight:700}
 .tron svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .ngay .tron{background:#0f3f3980;position:relative}.ngay .tron i{position:absolute;right:2px;top:2px;width:11px;height:11px;border-radius:50%;background:var(--sen);border:2px solid #0f3f39}
 .bai{background:var(--ao);color:var(--sang);text-align:center;padding-block:6px 30px}
-.ke{font:500 clamp(25px,6.8vw,34px)/1.36 Alegreya,Georgia,serif}.ke span{display:block}.ke.dai{font-size:clamp(17px,4.9vw,29px);line-height:1.5}.ke.nhieu{font-size:clamp(22px,6vw,30px)}
-.nghia{max-width:56ch;margin:14px auto 0;color:#cfe3dc}.goc{margin-top:14px;color:var(--nhat);font-size:16px}
+.ke,#phu .ke{--co:6.8vw;font:500 clamp(16px,min(var(--co),calc((100vw - 48px)/var(--d)/1.06)),34px)/1.42 Alegreya,Georgia,serif}.ke span{display:block}.ke.nhieu{--co:6vw}
+.nghia{max-width:56ch;margin:14px auto 0;color:#cfe3dc}.goc{margin-top:14px;color:var(--nhat);font-size:16px}.lk{color:var(--nhat);font-size:16px;min-height:44px;padding:0 14px;text-decoration:underline;text-underline-offset:4px;text-decoration-color:#a9cbc277}.lk+.bai,.lk+.hang{margin-top:0}
 .bai .hang{justify-content:center;margin-top:20px;flex-wrap:nowrap}
 .bai .tron{width:52px;height:52px;border-radius:14px;background:var(--ao2)}
 .luu[aria-pressed=true] svg{fill:var(--sen);stroke:var(--sen)}
@@ -184,7 +184,7 @@ nav a[aria-current]{color:var(--y);font-weight:700}
 #thien .nut{width:100%;margin-block:26px 14px}#thien .tong{color:var(--nhat);padding-bottom:28px;text-align:center}
 #kinh-ke input{width:100%;background:var(--ao2);color:#fff;border:0;border-radius:14px;min-height:50px;padding:0 16px;font-size:18px;margin-top:14px}#kinh-ke input::placeholder{color:#b9d6ce;opacity:1}
 #loc{padding-block:16px 4px}#ds{padding-bottom:30px}
-#ds .muc{width:100%;text-align:start;padding:16px 0;border-bottom:1px solid var(--ke);display:block}#ds .muc p{font:500 21px/1.4 Alegreya,Georgia,serif}#ds .muc small{color:var(--mo);font-size:16px;display:block;margin-top:4px}
+#ds .muc{width:100%;text-align:start;padding:16px 0;border-bottom:1px solid var(--ke);display:block}#ds .muc p{font:500 min(21px,calc((100vw - 40px)/var(--d)/1.06))/1.4 Alegreya,Georgia,serif}#ds .muc small{color:var(--mo);font-size:16px;display:block;margin-top:4px}
 #them{margin-top:20px;width:100%}
 .soi{padding-block:22px 32px}.soi .hangsoi{padding-block:14px;border-bottom:1px solid var(--ke)}
 .soi .hangsoi b{font-size:20px}.ba{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:8px}
@@ -244,7 +244,7 @@ html{-webkit-text-size-adjust:100%}
     <div class="ngay le"><div><h1 id="duong"></h1><p id="amlich"></p></div><button class="tron" id="motnhac" aria-label="Giờ nhắc"><svg viewBox="0 0 24 24"><path d="M12 3v2M6 17c1.6-1.6 1.6-3.4 1.6-5.6a4.4 4.4 0 0 1 8.8 0c0 2.200 0 4 1.6 5.600zM10 20h4"/></svg><i id="chuabat" hidden></i></button></div>
   </div>
   <div class="bai le"><div id="kehn"></div>
-    <div class="hang"><button class="nut" id="ngam"></button><button class="tron luu" id="luuhn" aria-label="Lưu bài kệ"></button><button class="tron" id="chephn" aria-label="Chép bài kệ"></button></div></div>
+    <div class="hang"><button class="nut" id="ngam"></button><button class="tron luu" id="luuhn" aria-label="Lưu bài thơ"></button><button class="tron" id="chephn" aria-label="Chép bài thơ"></button></div></div>
   <div class="viec le"><div class="nhacnho" id="nhacnho"><span id="nhacchu"></span><button class="nut phu" id="nhacnut"></button></div>
     <h2 id="sentit"></h2><p>Làm xong một việc, đóa sen nở thêm một lớp.</p><ul id="viec"></ul></div>
 </section>
@@ -283,296 +283,492 @@ html{-webkit-text-size-adjust:100%}
   <label class="nhan" for="dan">Sổ tu</label><p class="mo" id="noiluu"></p>
   <div class="hang" style="margin-top:10px"><button class="chip" id="chepso">Chép sổ</button><button class="chip" id="danso" aria-expanded="false">Dán sổ đã chép</button></div>
   <div id="odan" hidden><textarea id="dan" rows="4" placeholder="Dán nội dung sổ vào đây" style="margin-top:12px"></textarea><button class="nut" id="nhap" style="margin-top:10px;width:100%">Nhập sổ</button></div>
-  <p class="mo" style="margin-top:20px;font-size:15px">Kinh Pháp Cú do Hòa thượng Thích Minh Châu dịch, SuttaCentral phát hành tự do (CC0). Phần nghĩa của các bài kệ Hán Việt, lời chuông và các câu gợi ý do app soạn, không phải kinh văn.</p>
+  <p class="mo" style="margin-top:20px;font-size:15px">Bài ghi “Phỏng ý” là thơ do app soạn lại cho dễ hiểu, không phải kinh văn hay lời dịch; chạm Xem nguyên văn để đọc bản gốc. Ca dao chép theo sách của Vũ Ngọc Phan, Vũ Dung và các sách khác. Kinh Pháp Cú do Hòa thượng Thích Minh Châu dịch, SuttaCentral phát hành tự do (CC0). Phần giải nghĩa, lời chuông và các câu gợi ý cũng do app soạn.</p>
 </div></dialog>
 <div id="bao" role="status"></div>
 <script>// Do nguon/lam-kinh.py tạo ra, đừng sửa tay. Kinh Pháp Cú: Hòa thượng Thích Minh Châu dịch, SuttaCentral phát hành theo CC0.
-// Thứ tự trong mảng là thứ tự từng ngày, bắt đầu từ 1/1/2027.
+// Các bài có de:1 (thơ thuần Việt) đứng đầu, thứ tự là thứ tự từng ngày, bắt đầu từ 1/1/2027. Sau đó là nguyên văn để tra.
 const KINH = [
-{"id": "pc223", "g": "Kinh Pháp Cú, kệ 223, phẩm Phẫn Nộ", "cd": ["san"], "h": ["Lấy không giận thắng giận,", "Lấy thiện thắng không thiện,", "Lấy thí thắng xan tham,", "Lấy chơn thắng hư ngụy."]},
-{"id": "pc348", "g": "Kinh Pháp Cú, kệ 348, phẩm Tham Ái", "cd": ["vothuong"], "h": ["Bỏ quá, hiện, vị lai,", "Đến bờ kia cuộc đời,", "Ý giải thoát tất cả,", "Chớ vướng tại sanh già."]},
-{"id": "pc133", "g": "Kinh Pháp Cú, kệ 133, phẩm Hình Phạt", "cd": ["san"], "h": ["Chớ nói lời ác độc,", "Nói ác, bị nói lại,", "Khổ thay lời phẫn nộ,", "Đao trượng phản chạm người."]},
-{"id": "pc76", "g": "Kinh Pháp Cú, kệ 76, phẩm Hiền Trí", "cd": ["lanh"], "h": ["Nếu thấy bậc hiền trí,", "Chỉ lỗi và khiển trách,", "Như chỉ chỗ chôn vàng", "Hãy thân cận người trí!", "Thân cận người như vậy,", "Chỉ tốt hơn, không xấu."]},
-{"id": "pc60", "g": "Kinh Pháp Cú, kệ 60, phẩm Ngu", "cd": ["si"], "h": ["Đêm dài cho kẻ thức,", "Đường dài cho kẻ mệt,", "Luân hồi dài, kẻ ngu,", "Không biết chơn diệu pháp."]},
-{"id": "pc142", "g": "Kinh Pháp Cú, kệ 142, phẩm Hình Phạt", "cd": ["lanh"], "h": ["Ai sống tự trang sức,", "Nhưng an tịnh, nhiếp phục,", "Sống kiên trì, phạm hạnh,", "Không hại mọi sinh linh.", "Vị ấy là phạm chí,", "Hay sa môn, khất sĩ."]},
-{"id": "pc239", "g": "Kinh Pháp Cú, kệ 239, phẩm Cấu Uế", "cd": ["niem"], "h": ["Bậc trí theo tuần tự.", "Từng sát na trừ dần", "Như thợ vàng lọc bụi", "Trừ cấu uế nơi mình."]},
-{"id": "pc95", "g": "Kinh Pháp Cú, kệ 95, phẩm A-la-hán", "cd": ["san"], "h": ["Như đất không hiềm hận,", "Như cột trụ kiên trì,", "Như hồ, không bùn nhơ,", "Không luân hồi, vị ấy."]},
-{"id": "pc79", "g": "Kinh Pháp Cú, kệ 79, phẩm Hiền Trí", "cd": ["lanh"], "h": ["Pháp hỷ đem an lạc,", "Với tâm tư thuần tịnh;", "Người trí thường hoan hỷ,", "Với pháp bậc Thánh thuyết."]},
-{"id": "pc326", "g": "Kinh Pháp Cú, kệ 326, phẩm Voi", "cd": ["niem"], "h": ["Trước tâm này buông lung,", "Chạy theo ái, dục, lạc.", "Nay Ta chánh chế ngự,", "Như cầm móc điều voi."]},
-{"id": "pc169", "g": "Kinh Pháp Cú, kệ 169, phẩm Thế Gian", "cd": ["lanh"], "h": ["Hãy khéo sống chánh hạnh,", "Chớ sống theo tà hạnh!", "Người chánh hạnh hưởng lạc,", "Cả đời này, đời sau."]},
-{"id": "pc82", "g": "Kinh Pháp Cú, kệ 82, phẩm Hiền Trí", "cd": ["an"], "h": ["Như hồ nước sâu thẳm,", "Trong sáng, không khuấy đục,", "Cũng vậy, nghe chánh pháp,", "Người trí hưởng tịnh lạc."]},
-{"id": "pc101", "g": "Kinh Pháp Cú, kệ 101, phẩm Ngàn", "cd": ["si"], "h": ["Dầu nói ngàn câu kệ", "Nhưng không gì lợi ích,", "Tốt hơn nói một câu,", "Nghe xong, được tịnh lạc."]},
-{"id": "pc192", "g": "Kinh Pháp Cú, kệ 192, phẩm Phật-đà", "cd": ["an"], "h": ["Thật quy y an ổn,", "Thật quy y tối thượng,", "Có quy y như vậy,", "Mới thoát mọi khổ đau."]},
-{"id": "pc269", "g": "Kinh Pháp Cú, kệ 269, phẩm Pháp Trụ", "cd": ["lanh"], "h": ["Từ bỏ các ác pháp,", "Mới thật là ẩn sĩ.", "Ai thật hiểu hai đời", "Mới được gọi ẩn sĩ."]},
-{"t": "Tu ở đâu", "g": "Ca dao", "cd": ["niem", "lanh"], "h": ["Thứ nhất là tu tại gia,", "Thứ nhì tu chợ, thứ ba tu chùa."], "id": "th16", "tho": 1},
-{"id": "pc56", "g": "Kinh Pháp Cú, kệ 56, phẩm Hoa", "cd": ["lanh"], "h": ["Ít giá trị hương này,", "Hương già la, chiên đàn;", "Chỉ hương người đức hạnh,", "Tối thượng tỏa Thiên giới."]},
-{"id": "pc23", "g": "Kinh Pháp Cú, kệ 23, phẩm Không Phóng Dật", "cd": ["niem"], "h": ["Người hằng tu thiền định,", "Thường kiên trì tinh tấn.", "Bậc trí hưởng Niết-bàn,", "Đạt an tịnh vô thượng."]},
-{"id": "pc186", "g": "Kinh Pháp Cú, kệ 186, phẩm Phật-đà", "cd": ["tham"], "h": ["Dầu mưa bằng tiền vàng,", "Các dục khó thỏa mãn.", "Dục đắng nhiều ngọt ít,", "Biết vậy là bậc trí."]},
-{"id": "pc381", "g": "Kinh Pháp Cú, kệ 381, phẩm Tỳ-kheo", "cd": ["an"], "h": ["Tỳ-kheo nhiều hân hoan,", "Tịnh tín giáo pháp Phật,", "Chứng cảnh giới tịch tịnh,", "Các hạnh an tịnh lạc."]},
-{"id": "pc222", "g": "Kinh Pháp Cú, kệ 222, phẩm Phẫn Nộ", "cd": ["san"], "h": ["Ai chận được phẫn nộ,", "Như dừng xe đang lăn,", "Ta gọi người đánh xe,", "Kẻ khác, cầm cương hờ."]},
-{"id": "pc96", "g": "Kinh Pháp Cú, kệ 96, phẩm A-la-hán", "cd": ["an"], "h": ["Người tâm ý an tịnh,", "Lời an, nghiệp cũng an,", "Chánh trí, chơn giải thoát,", "Tịnh lạc là vị ấy."]},
-{"id": "pc320", "g": "Kinh Pháp Cú, kệ 320, phẩm Voi", "cd": ["san"], "h": ["Ta như voi giữa trận", "Hứng chịu cung tên rơi,", "Chịu đựng mọi phỉ báng.", "Ác giới rất nhiều người."]},
-{"id": "pc25", "g": "Kinh Pháp Cú, kệ 25, phẩm Không Phóng Dật", "cd": ["niem"], "h": ["Nỗ lực, không phóng dật,", "Tự điều, khéo chế ngự.", "Bậc trí xây hòn đảo,", "Nước lụt khó ngập tràn."]},
-{"id": "pc3", "g": "Kinh Pháp Cú, kệ 3, phẩm Song Yếu", "cd": ["san"], "h": ["Nó mắng tôi, đánh tôi,", "Nó thắng tôi, cướp tôi", "Ai ôm hiềm hận ấy,", "Hận thù không thể nguôi."]},
-{"id": "pc282", "g": "Kinh Pháp Cú, kệ 282, phẩm Ðạo", "cd": ["si"], "h": ["Tu Thiền, trí tuệ sanh,", "Bỏ Thiền, trí tuệ diệt.", "Biết con đường hai ngả", "Đưa đến hữu, phi hữu,", "Hãy tự mình nỗ lực,", "Khiến trí tuệ tăng trưởng."]},
-{"id": "pc399", "g": "Kinh Pháp Cú, kệ 399, phẩm Bà-la-môn", "cd": ["san"], "h": ["Không ác ý, nhẫn chịu,", "Phỉ báng, đánh, phạt hình,", "Lấy nhẫn làm quân lực,", "Ta gọi Bà-la-môn."]},
-{"id": "pc181", "g": "Kinh Pháp Cú, kệ 181, phẩm Phật-đà", "cd": ["niem"], "h": ["Người trí chuyên thiền định,", "Thích an tịnh viễn ly,", "Chư thiên đều ái kính,", "Bậc chánh giác, chánh niệm."]},
-{"id": "pc366", "g": "Kinh Pháp Cú, kệ 366, phẩm Tỳ-kheo", "cd": ["tham"], "h": ["Tỳ-kheo dù được ít,", "Không khinh điều mình được,", "Sống thanh tịnh không nhác,", "Chư thiên khen vị này."]},
-{"id": "pc252", "g": "Kinh Pháp Cú, kệ 252, phẩm Cấu Uế", "cd": ["si"], "h": ["Dễ thay thấy lỗi người,", "Lỗi mình thấy mới khó.", "Lỗi người ta phanh tìm,", "Như sàng trấu trong gạo.", "Còn lỗi mình, che đậy,", "Như kẻ gian dấu bài."]},
-{"id": "pc245", "g": "Kinh Pháp Cú, kệ 245, phẩm Cấu Uế", "cd": ["lanh"], "h": ["Khó thay, sống xấu hổ,", "Thường thường cầu thanh tịnh.", "Sống vô tư, khiêm tốn,", "Trong sạch và sáng suốt."]},
-{"t": "Thị đệ tử", "g": "Thiền sư Vạn Hạnh, đời Lý", "cd": ["vothuong", "an"], "h": ["Thân như điện ảnh hữu hoàn vô,", "Vạn mộc xuân vinh thu hựu khô.", "Nhậm vận thịnh suy vô bố úy,", "Thịnh suy như lộ thảo đầu phô."], "n": "Thân người như ánh chớp, có rồi lại không. Cây cỏ xuân tươi, thu đến lại héo. Mặc cho lúc thịnh lúc suy, lòng không sợ hãi. Thịnh suy cũng chỉ như giọt sương trên đầu ngọn cỏ.", "id": "th1", "tho": 1},
-{"id": "pc111", "g": "Kinh Pháp Cú, kệ 111, phẩm Ngàn", "cd": ["si"], "h": ["Ai sống một trăm năm,", "Ác tuệ, không thiền định.", "Tốt hơn sống một ngày,", "Có tuệ, tu thiền định."]},
-{"id": "pc62", "g": "Kinh Pháp Cú, kệ 62, phẩm Ngu", "cd": ["tham", "vothuong"], "h": ["“Con tôi, tài sản tôi”,", "Người ngu sanh ưu não,", "Tự ta, ta không có,", "Con đâu, tài sản đâu?"]},
-{"id": "pc182", "g": "Kinh Pháp Cú, kệ 182, phẩm Phật-đà", "cd": ["vothuong"], "h": ["Khó thay, được làm người,", "Khó thay, được sống còn,", "Khó thay, nghe Diệu Pháp,", "Khó thay, Phật ra đời!"]},
-{"id": "pc55", "g": "Kinh Pháp Cú, kệ 55, phẩm Hoa", "cd": ["lanh"], "h": ["Hoa chiên đàn, già la,", "Hoa sen, hoa vũ quý.", "Giữa những hương hoa ấy,", "Giới hương là vô thượng."]},
-{"id": "pc5", "g": "Kinh Pháp Cú, kệ 5, phẩm Song Yếu", "cd": ["san"], "h": ["Với hận diệt hận thù,", "Đời này không có được.", "Không hận diệt hận thù,", "Là định luật ngàn thu."]},
-{"id": "pc402", "g": "Kinh Pháp Cú, kệ 402, phẩm Bà-la-môn", "cd": ["lanh"], "h": ["Ai tự trên đời này,", "Giác khổ, diệt trừ khổ,", "Bỏ gánh nặng, giải thoát,", "Ta gọi Bà-la-môn."]},
-{"id": "pc346", "g": "Kinh Pháp Cú, kệ 346, phẩm Tham Ái", "cd": ["tham"], "h": ["Người có trí nói rằng:", "Trói buộc này thật bền.", "Trì kéo xuống, lún xuống,", "Nhưng thật sự khó thoát.", "Người trí cắt trừ nó,", "Bỏ dục lạc, không màng."]},
-{"id": "pc247", "g": "Kinh Pháp Cú, kệ 247, phẩm Cấu Uế", "cd": ["lanh"], "h": ["Uống rượu men, rượu nấu,", "Người sống đam mê vậy,", "Chính ngay tại đời này,", "Tự đào bới gốc mình."]},
-{"id": "pc347", "g": "Kinh Pháp Cú, kệ 347, phẩm Tham Ái", "cd": ["tham"], "h": ["Người đắm say ái dục", "Tự lao mình xuống dòng", "Như nhện sa lưới dệt.", "Người trí cắt trừ nó,", "Bỏ mọi khổ, không màng."]},
-{"id": "pc243", "g": "Kinh Pháp Cú, kệ 243, phẩm Cấu Uế", "cd": ["si"], "h": ["Trong hàng cầu uế ấy,", "Vô minh, nhơ tối thượng,", "Đoạn nhơ ấy, tỳ-kheo,", "Thành bậc không uế nhiễm."]},
-{"id": "pc200", "g": "Kinh Pháp Cú, kệ 200, phẩm An Lạc", "cd": ["tham", "an"], "h": ["Vui thay chúng ta sống,", "Không gì, gọi của ta.", "Ta sẻ hưởng hỷ lạc,", "Như chư thiên Quang Âm."]},
-{"id": "pc201", "g": "Kinh Pháp Cú, kệ 201, phẩm An Lạc", "cd": ["san", "an"], "h": ["Chiến thắng sinh thù oán,", "Thất bại chịu khổ đau,", "Sống tịch tịnh an lạc.", "Bỏ sau mọi thắng bại."]},
-{"id": "pc365", "g": "Kinh Pháp Cú, kệ 365, phẩm Tỳ-kheo", "cd": ["tham"], "h": ["Không khinh điều mình được,", "Không ganh người khác được,", "Tỳ-kheo ganh tỵ người,", "Không sao chứng Thiền định."]},
-{"id": "pc171", "g": "Kinh Pháp Cú, kệ 171, phẩm Thế Gian", "cd": ["si", "vothuong"], "h": ["Hãy đến nhìn đời này,", "Như xe vua lộng lẫy,", "Người ngu mới tham đắm,", "Kẻ trí nào đắm say."]},
-{"id": "pc251", "g": "Kinh Pháp Cú, kệ 251, phẩm Cấu Uế", "cd": ["tham", "san", "si"], "h": ["Lửa nào bằng lửa tham!", "Chấp nào bằng sân hận!", "Lưới nào bằng lưới si!", "Sông nào bằng sông ái!"]},
-{"t": "Đừng trách trời", "g": "Nguyễn Du, Truyện Kiều", "cd": ["san", "si"], "h": ["Đã mang lấy nghiệp vào thân,", "Cũng đừng trách lẫn trời gần trời xa."], "id": "th15", "tho": 1},
-{"id": "pc49", "g": "Kinh Pháp Cú, kệ 49, phẩm Hoa", "cd": ["lanh"], "h": ["Như ong đến với hoa,", "Không hại sắc và hương,", "Che chở hoa, lấy nhụy.", "Bậc Thánh đi vào làng."]},
-{"id": "pc405", "g": "Kinh Pháp Cú, kệ 405, phẩm Bà-la-môn", "cd": ["san"], "h": ["Bỏ trượng, đối chúng sanh,", "Yếu kém hay kiên cường,", "Không giết, không bảo giết,", "Ta gọi Bà-la-môn."]},
+{"cd": ["san"], "h": ["Người hung, ta lấy hiền hòa,", "Người keo, ta mở tay ra cho nhiều.", "Người gian, nói thật mọi điều,", "Lửa nào gặp nước còn thiêu được gì."], "de": 1, "goc": "pc223", "id": "lb223", "g": "Phỏng ý kệ 223, Kinh Pháp Cú"},
+{"cd": ["vothuong", "an"], "h": ["Chuyện qua thì để qua đi,", "Chuyện mai chưa tới, lo chi trước ngày.", "Cả điều đang nắm trong tay,", "Cũng đừng ghì chặt, nhẹ bay qua bờ."], "de": 1, "goc": "pc348", "id": "lb348", "g": "Phỏng ý kệ 348, Kinh Pháp Cú"},
+{"cd": ["san"], "h": ["Yêu nhau mọi sự chẳng nề,", "Một trăm chỗ lệch cũng kê cho bằng."], "de": 1, "id": "lg0896", "g": "Ca dao"},
+{"cd": ["niem"], "h": ["Nhà đang lửa cháy quanh mình,", "Mà còn cười nói linh đình được sao.", "Tối tăm thì kiếm đèn vào,", "Soi lòng một chút xem nào, người ơi."], "de": 1, "goc": "pc146", "id": "lb146", "g": "Phỏng ý kệ 146, Kinh Pháp Cú"},
+{"cd": ["lanh", "si"], "h": ["Làm xong mà phải thở dài,", "Nằm đêm chẳng ngủ, việc sai mất rồi.", "Làm xong nhẹ nhõm mỉm cười,", "Ấy là việc đúng, làm mười cũng nên."], "de": 1, "goc": "pc67", "id": "lb67", "g": "Phỏng ý kệ 67, Kinh Pháp Cú"},
+{"cd": ["san"], "h": ["Ở thế đừng tranh đấng trượng phu,", "Làm chi cho có sự đôi co."], "de": 1, "n": "Ở đời đừng tranh hơn với người ta, sinh ra cãi cọ làm gì.", "id": "nbk-hoa", "g": "Nguyễn Bỉnh Khiêm, bài Hòa vi quý"},
+{"cd": ["si"], "h": ["Có người chỉ lỗi giúp ta,", "Quý như mách chỗ trong nhà vàng chôn.", "Nghe thì đắng miệng, hơi buồn,", "Nuốt vào mới thấy lớn khôn hơn nhiều."], "de": 1, "goc": "pc76", "id": "lb76", "g": "Phỏng ý kệ 76, Kinh Pháp Cú"},
+{"cd": ["tham", "san"], "h": ["Ruộng hư vì cỏ mọc đầy,", "Người hư vì để ngày ngày tham, sân.", "Nhổ tham, nhổ giận dần dần,", "Ruộng lòng sạch cỏ, mùa xuân lại về."], "de": 1, "goc": "pc356", "id": "lb356", "g": "Phỏng ý kệ 356, Kinh Pháp Cú"},
+{"cd": ["lanh"], "h": ["Ăn quả nhớ kẻ trồng cây,", "Ăn khoai nhớ kẻ cho dây mà trồng."], "de": 1, "id": "vp0210", "g": "Ca dao"},
+{"cd": ["tham", "san"], "h": ["Thuyền đầy nước, tát cho vơi,", "Nhẹ khoang mới lướt tới nơi kịp ngày.", "Tham kia, giận nọ chất dày,", "Mỗi hôm tát một gàu này, thuyền trôi."], "de": 1, "goc": "pc369", "id": "lb369", "g": "Phỏng ý kệ 369, Kinh Pháp Cú"},
+{"cd": ["lanh"], "h": ["Người đi lâu, trở về làng,", "Bà con ra đón, đầu đàng hỏi thăm.", "Việc lành gửi lại bao năm,", "Cũng ra tận ngõ, âm thầm đón ta."], "de": 1, "goc": "pc219", "id": "lb219", "g": "Phỏng ý kệ 219, Kinh Pháp Cú"},
+{"cd": ["san"], "h": ["Người khôn không nỡ roi đòn,", "Một lời nhè nhẹ hãy còn đắng cay."], "de": 1, "id": "vp0235", "g": "Ca dao"},
+{"cd": ["lanh"], "h": ["Hương hoa theo gió mà bay,", "Ngược chiều gió thổi, hương này tắt mau.", "Tiếng hiền ngược gió bay lâu,", "Vẫn thơm tận xóm bên cầu, bên sông."], "de": 1, "goc": "pc54", "id": "lb54", "g": "Phỏng ý kệ 54, Kinh Pháp Cú"},
+{"cd": ["tham", "an"], "h": ["Trong tay chẳng nắm của chi,", "Đêm về đánh giấc, có gì mà lo.", "Của nhiều cửa khóa then to,", "Nằm nghe chó sủa, co ro giật mình."], "de": 1, "goc": "pc200", "id": "lb200", "g": "Phỏng ý kệ 200, Kinh Pháp Cú"},
+{"cd": ["lanh"], "h": ["Nói lời phải giữ lấy lời,", "Đừng như con bướm đậu rồi lại bay."], "de": 1, "id": "lg0630", "g": "Ca dao"},
+{"cd": ["san", "tham"], "h": ["Cây nhài trút cánh hoa khô,", "Để cho nụ mới nhấp nhô trên cành.", "Giận, tham hôm trước để dành", "Làm chi, rũ xuống cho lành lòng ta."], "de": 1, "goc": "pc377", "id": "lb377", "g": "Phỏng ý kệ 377, Kinh Pháp Cú"},
+{"cd": ["lanh"], "h": ["Vui sao còn mẹ còn cha,", "Đi đâu cũng nhớ về nhà bữa cơm.", "Bát canh mẹ nấu còn thơm,", "Áo cha còn ngát mùi rơm, mùi đồng."], "de": 1, "goc": "pc332", "id": "lb332", "g": "Phỏng ý kệ 332, Kinh Pháp Cú"},
+{"cd": ["vothuong"], "h": ["Sen tàn cúc lại nở hoa,", "Sầu dài ngày ngắn, đông đà sang xuân."], "de": 1, "id": "kieu-sen", "g": "Nguyễn Du, Truyện Kiều"},
+{"cd": ["an"], "h": ["Trăng lên chẳng vướng chút mây,", "Soi đều mái rạ, ngọn cây, lối về.", "Lòng ta gạn hết bộn bề,", "Sáng trong như thế, chẳng hề lo chi."], "de": 1, "goc": "pc413", "id": "lb413", "g": "Phỏng ý kệ 413, Kinh Pháp Cú"},
+{"cd": ["san", "vothuong"], "h": ["Người đời rồi cũng ra đi,", "Hơn nhau một tiếng để chi hỡi người.", "Nhớ ra điều ấy mỉm cười,", "Chuyện đang to tiếng, nhẹ lời bỏ qua."], "de": 1, "goc": "pc6", "id": "lb6", "g": "Phỏng ý kệ 6, Kinh Pháp Cú"},
+{"cd": ["lanh"], "h": ["Thấy ai đói rách thì thương,", "Rách thường cho mặc, đói thường cho ăn.", "Thương người như thể thương thân,", "Người ta phải bước khó khăn đến nhà."], "de": 1, "id": "gh-thuong", "g": "Gia huấn ca, tương truyền của Nguyễn Trãi"},
+{"cd": ["niem"], "h": ["Thân như một gốc bồ đề,", "Lòng như gương sáng đặt kề bên hiên.", "Ngày ngày lau chớ để quên,", "Đừng cho hạt bụi bám lên, lại mờ."], "de": 1, "goc": "th6", "id": "lbth6", "g": "Phỏng ý bài kệ của ngài Thần Tú"},
+{"cd": ["lanh", "san"], "h": ["Hái vui trên nỗi người đau,", "Quả nào ngọt được dài lâu bao giờ.", "Gieo gai mà lại đứng chờ", "Nở ra hoa cúc, ngẩn ngơ cả đời."], "de": 1, "goc": "pc291", "id": "lb291", "g": "Phỏng ý kệ 291, Kinh Pháp Cú"},
+{"cd": ["si", "lanh"], "h": ["Tốt gỗ hơn tốt nước sơn,", "Xấu người đẹp nết còn hơn đẹp người."], "de": 1, "id": "vp0167", "g": "Ca dao"},
+{"cd": ["san"], "h": ["Thắng thì người khác giận hờn,", "Thua thì mình lại bồn chồn năm canh.", "Hơn thua buông xuống cho lành,", "Ngủ ngon một giấc, trời xanh với mình."], "de": 1, "goc": "pc201", "id": "lb201", "g": "Phỏng ý kệ 201, Kinh Pháp Cú"},
+{"cd": ["si"], "h": ["Trốn lên núi, trốn ra khơi,", "Trốn vào hang đá giữa nơi không người.", "Việc mình đã trót làm rồi,", "Nó theo sau gót, ai rời được đâu."], "de": 1, "goc": "pc127", "id": "lb127", "g": "Phỏng ý kệ 127, Kinh Pháp Cú"},
+{"t": "Tu ở đâu", "g": "Ca dao", "cd": ["niem", "lanh"], "h": ["Thứ nhất là tu tại gia,", "Thứ nhì tu chợ, thứ ba tu chùa."], "id": "th16", "de": 1},
+{"cd": ["tham"], "h": ["Phần mình chớ rẻ, chớ chê,", "Phần người chớ ngó mà mê, mà buồn.", "Ao nhà có nước có nguồn,", "Trông sang sông lớn, luôn luôn khát hoài."], "de": 1, "goc": "pc365", "id": "lb365", "g": "Phỏng ý kệ 365, Kinh Pháp Cú"},
+{"cd": ["lanh"], "h": ["Điều sai, dẫu nhỏ, đừng làm,", "Điều lành, dẫu mệt, cũng cam nhận liền.", "Giữ lòng cho sạch, cho hiền,", "Lời xưa Phật dạy, nhớ truyền cho nhau."], "de": 1, "goc": "pc183", "id": "lb183", "g": "Phỏng ý kệ 183, Kinh Pháp Cú"},
+{"cd": ["niem"], "h": ["Ai ơi, chẳng chóng thì chầy,", "Có công mài sắt, có ngày nên kim."], "de": 1, "id": "lg0101", "g": "Ca dao"},
+{"cd": ["si"], "h": ["Đọc nhiều mà chẳng chịu làm,", "Khác chi chăn mướn, ngồi ham đếm bò.", "Đếm hoài vẫn của nhà to,", "Phần mình chiều xuống vẫn lo bữa nghèo."], "de": 1, "goc": "pc19", "id": "lb19", "g": "Phỏng ý kệ 19, Kinh Pháp Cú"},
+{"cd": ["vothuong", "an"], "h": ["Ngày xưa trẻ dại, xuân về", "Lòng theo trăm đóa, mải mê quên mình.", "Bây giờ hiểu hết sự tình,", "Ngồi trên chiếu cũ, lặng nhìn hoa rơi."], "de": 1, "goc": "th4", "id": "lbth4", "g": "Phỏng ý bài Xuân vãn của vua Trần Nhân Tông"},
+{"cd": ["lanh"], "h": ["Ở hiền thì lại gặp lành,", "Những người nhân đức trời dành phúc cho."], "de": 1, "id": "vp0154", "g": "Ca dao"},
+{"cd": ["si"], "h": ["Lỗi người nhỏ tựa hạt mè,", "Cũng đem ra sảy, ra khoe khắp làng.", "Lỗi mình lớn tựa cái sàng,", "Thì đem giấu kín, vội vàng lấp đi."], "de": 1, "goc": "pc252", "id": "lb252", "g": "Phỏng ý kệ 252, Kinh Pháp Cú"},
+{"cd": ["lanh"], "h": ["Nói thì nói thật, đừng sai,", "Giận thì nuốt xuống, chia ai chút quà.", "Ít thôi, một nắm gạo nhà,", "Ba điều ấy đủ nở hoa dưới trời."], "de": 1, "goc": "pc224", "id": "lb224", "g": "Phỏng ý kệ 224, Kinh Pháp Cú"},
+{"cd": ["vothuong"], "h": ["Thế gian biến cải vũng nên đồi,", "Mặn nhạt, chua cay lẫn ngọt bùi."], "de": 1, "n": "Ở đời chỗ trũng có khi thành đồi. Mặn nhạt, chua cay, ngọt bùi, thứ nào rồi cũng qua.", "id": "nbk-bien", "g": "Nguyễn Bỉnh Khiêm, bài Thế gian biến đổi"},
+{"cd": ["niem"], "h": ["Nhà không quét dọn thì dơ,", "Sách không ai mở, bụi mờ phủ lên.", "Lòng lâu chẳng ngó, dễ quên,", "Mỗi ngày quét một góc bên trong mình."], "de": 1, "goc": "pc241", "id": "lb241", "g": "Phỏng ý kệ 241, Kinh Pháp Cú"},
+{"cd": ["lanh"], "h": ["Hoa tươi mà chẳng có hương,", "Khác chi lời đẹp nửa đường bỏ trôi.", "Nói ra thì gắng làm thôi,", "Hoa thơm là đó, người ơi, đừng tìm."], "de": 1, "goc": "pc51", "id": "lb51", "g": "Phỏng ý kệ 51, Kinh Pháp Cú"},
+{"t": "Đừng trách trời", "g": "Nguyễn Du, Truyện Kiều", "cd": ["san", "si"], "h": ["Đã mang lấy nghiệp vào thân,", "Cũng đừng trách lẫn trời gần trời xa."], "id": "th15", "de": 1},
+{"cd": ["niem", "si"], "h": ["Khuấy lên thì nước đục ngầu,", "Để yên một lúc, đáy sâu hiện dần.", "Ngồi yên, thở nhẹ mười lần,", "Điều chưa nghĩ tỏ cũng gần tỏ ra."], "de": 1, "goc": "pc372", "id": "lb372", "g": "Phỏng ý kệ 372, Kinh Pháp Cú"},
+{"cd": ["an", "tham"], "h": ["Vui sao có bạn lúc cần,", "Vui sao biết đủ, mặc phần ít hơn.", "Vui sao chẳng nợ oán hờn,", "Nửa đêm nghĩ lại, chẳng sờn lòng chi."], "de": 1, "goc": "pc331", "id": "lb331", "g": "Phỏng ý kệ 331, Kinh Pháp Cú"},
+{"cd": ["lanh"], "h": ["Khôn ngoan tính trọn mọi bề,", "Chẳng cho ai lận, chẳng hề lận ai."], "de": 1, "n": "Lận là lừa. Khôn là không để ai lừa mình, mình cũng không lừa ai.", "id": "lg0520", "g": "Ca dao"},
+{"cd": ["niem", "san"], "h": ["Giữ tay đừng đánh đừng quăng,", "Giữ lời đừng nói cho bằng hả hê.", "Giữ lòng đừng để u mê,", "Ba nơi giữ được, đi về thảnh thơi."], "de": 1, "goc": "pc234", "id": "lb234", "g": "Phỏng ý kệ 234, Kinh Pháp Cú"},
+{"cd": ["an"], "h": ["Lòng ta như mảnh trăng thu,", "Đầm xanh nước lặng, chẳng mù chút mây.", "Biết đem gì sánh cho tày,", "Nói sao cho hết điều này, bạn ơi."], "de": 1, "goc": "th10", "id": "lbth10", "g": "Phỏng ý một bài thơ của Hàn Sơn"},
+{"cd": ["san"], "h": ["Đấng trượng phu, đừng thù mới đáng,", "Đấng anh hùng, đừng oán mới hay."], "de": 1, "id": "vp0304", "g": "Ca dao"},
+{"cd": ["vothuong", "an"], "h": ["Trăng tròn rồi cũng hao gầy,", "Hoa tươi rồi cũng có ngày rụng rơi.", "Buồn nào rồi cũng qua thôi,", "Biết vui khi có, biết cười khi không."], "de": 1, "goc": "pc277", "id": "lb277", "g": "Phỏng ý kệ 277, Kinh Pháp Cú"},
+{"cd": ["an"], "h": ["Hồ sâu nước lặng, nước trong,", "Soi vào thấy cả mây hồng trên cao.", "Lòng ta đừng khuấy lao xao,", "Chuyện gì cũng rõ, việc nào cũng thông."], "de": 1, "goc": "pc82", "id": "lb82", "g": "Phỏng ý kệ 82, Kinh Pháp Cú"},
+{"cd": ["vothuong"], "h": ["Đời người có một gang tay,", "Ai hay ngủ ngày, còn có nửa gang."], "de": 1, "id": "vp0017", "g": "Ca dao"},
+{"cd": ["san"], "h": ["Nhịn nhau đâu phải là thua,", "Tre cong mình xuống, gió lùa vẫn yên.", "Cây to cứng cổ kề bên,", "Một cơn bão lớn, rễ lên giữa trời."], "de": 1, "goc": "pc184", "id": "lb184", "g": "Phỏng ý kệ 184, Kinh Pháp Cú"},
+{"cd": ["vothuong", "lanh"], "h": ["Được làm người đã khó thay,", "Còn đôi mắt sáng, còn ngày nắng trong.", "Sáng ra mở mắt, trong lòng", "Cảm ơn một tiếng mênh mông đất trời."], "de": 1, "goc": "pc182", "id": "lb182", "g": "Phỏng ý kệ 182, Kinh Pháp Cú"},
+{"cd": ["an"], "h": ["Đây ta như cây giữa rừng,", "Ai lay chẳng chuyển, ai rung chẳng rời."], "de": 1, "id": "vp0280", "g": "Ca dao"},
+{"cd": ["niem"], "h": ["Lòng ta đi trước một đường,", "Nghĩ sao làm vậy, buồn thương theo về.", "Lòng trong thì nhẹ mọi bề,", "Vui theo như bóng chẳng hề rời chân."], "de": 1, "goc": "pc1", "id": "lb1", "g": "Phỏng ý kệ 1, Kinh Pháp Cú"},
+{"cd": ["tham", "an"], "h": ["Mưa rơi trên lá sen non,", "Tròn xoe từng hạt, chẳng còn vết chi.", "Buồn vui cũng đến rồi đi,", "Lòng như chiếc lá, chẳng ghì, chẳng theo."], "de": 1, "goc": "pc336", "id": "lb336", "g": "Phỏng ý kệ 336, Kinh Pháp Cú"},
+{"cd": ["san"], "h": ["Kim vàng ai nỡ uốn câu,", "Người khôn ai nỡ nói nhau nặng lời."], "de": 1, "id": "vp0234", "g": "Ca dao"},
+{"cd": ["si"], "h": ["Được người bạn tốt thì theo,", "Không thì thong thả qua đèo một thân.", "Còn hơn kẻ xấu kề gần,", "Rủ nhau lạc lối, trầy chân cả đời."], "de": 1, "goc": "pc61", "id": "lb61", "g": "Phỏng ý kệ 61, Kinh Pháp Cú"},
+{"cd": ["tham"], "h": ["Nhện giăng lưới, lại sa vào,", "Ham bao nhiêu sợi, buộc bao nhiêu vòng.", "Gỡ dần từng mối trong lòng,", "Một hôm ra cửa, thong dong đất trời."], "de": 1, "goc": "pc347", "id": "lb347", "g": "Phỏng ý kệ 347, Kinh Pháp Cú"},
+{"cd": ["san", "lanh"], "h": ["Lời nói chẳng mất tiền mua,", "Lựa lời mà nói cho vừa lòng nhau."], "de": 1, "id": "vd06833", "g": "Ca dao"},
+{"cd": ["vothuong"], "h": ["Chiều buông bò lững thững về,", "Ngày đi cũng thế, chẳng hề đợi ta.", "Thương ai chớ hẹn lân la,", "Nói ngay một tiếng, kẻo già mất thôi."], "de": 1, "goc": "pc135", "id": "lb135", "g": "Phỏng ý kệ 135, Kinh Pháp Cú"},
+{"cd": ["niem"], "h": ["Nắm tranh nắm vội, nắm hờ,", "Kéo lên đứt ngón, bất ngờ xót xa.", "Việc đời cũng thế thôi mà,", "Đã cầm thì nắm thật thà, chắc tay."], "de": 1, "goc": "pc311", "id": "lb311", "g": "Phỏng ý kệ 311, Kinh Pháp Cú"},
+{"cd": ["tham", "lanh"], "h": ["Sông sâu nước chảy đá mòn,", "Của kia ăn hết, nghĩa còn ghi xương."], "de": 1, "id": "lg0730", "g": "Ca dao"},
+{"cd": ["san"], "h": ["Giận là ngọn lửa trong lòng,", "Bao nhiêu vun xới cháy trong một giờ.", "Giận lên hãy nín, hãy chờ,", "Lửa qua, cây lại xanh bờ, xanh non."], "de": 1, "goc": "th9", "id": "lbth9", "g": "Phỏng ý một bài thơ của Hàn Sơn"},
+{"cd": ["lanh"], "h": ["Trăm câu nói chẳng vào đâu,", "Không bằng một tiếng hiểu nhau, ấm lòng.", "Trước khi mở miệng, đợi xong", "Ba hơi thở nhẹ, xem trong bụng mình."], "de": 1, "goc": "pc100", "id": "lb100", "g": "Phỏng ý kệ 100, Kinh Pháp Cú"},
+{"cd": ["san"], "h": ["Giận làm chi, tổn khí hòa,", "Nào từng có ích, nhọc mình ta."], "de": 1, "n": "Giận chỉ làm hại sức mình, chẳng được ích gì, chỉ mình ta mệt.", "id": "nt-giận", "g": "Nguyễn Trãi, bài Răn giận"},
+{"cd": ["an", "niem"], "h": ["Bước vào một góc nhà không,", "Khép hờ cánh cửa, ngồi trông hơi mình.", "Ngoài kia trăm việc linh tinh,", "Trong này một ngọn đèn xinh, đủ rồi."], "de": 1, "goc": "pc373", "id": "lb373", "g": "Phỏng ý kệ 373, Kinh Pháp Cú"},
+{"cd": ["lanh", "niem"], "h": ["Tay mình mình rửa mới trong,", "Ai mà rửa hộ được lòng cho ta.", "Bùn kia mình giẫm mà ra,", "Thì mình múc nước, đừng la đừng phiền."], "de": 1, "goc": "pc165", "id": "lb165", "g": "Phỏng ý kệ 165, Kinh Pháp Cú"},
+{"cd": ["an", "san"], "h": ["Ở sao cho vừa lòng người,", "Ở rộng người cười, ở hẹp người chê."], "de": 1, "id": "vp0333", "g": "Ca dao"},
+{"cd": ["san"], "h": ["Hạt mè đặt ở đầu kim,", "Chưa buông tay đã lặn chìm về đâu.", "Giận hờn cũng thế, giữ lâu", "Làm chi, thả xuống, qua cầu gió bay."], "de": 1, "goc": "pc407", "id": "lb407", "g": "Phỏng ý kệ 407, Kinh Pháp Cú"},
+{"cd": ["an"], "h": ["Người ta tất tả ngược xuôi,", "Ta đi chậm lại, cũng rồi tới nơi.", "Chậm mà nghe được chim trời,", "Thấy hoa bên lối, thấy đời dễ thương."], "de": 1, "goc": "pc199", "id": "lb199", "g": "Phỏng ý kệ 199, Kinh Pháp Cú"},
+{"cd": ["lanh", "niem"], "h": ["Cày đồng đang buổi ban trưa,", "Mồ hôi thánh thót như mưa ruộng cày.", "Ai ơi, bưng bát cơm đầy,", "Dẻo thơm một hột, đắng cay muôn phần."], "de": 1, "id": "vp0542", "g": "Ca dao"},
+{"cd": ["an", "lanh"], "h": ["Hạt sen rơi chốn bùn nhơ,", "Vẫn vươn lên nở trắng bờ ao quê.", "Nghèo tiền, nghèo áo, chẳng hề", "Nghèo lòng, thì vẫn đi về thảnh thơi."], "de": 1, "goc": "pc58", "id": "lb58", "g": "Phỏng ý kệ 58, Kinh Pháp Cú"},
+{"cd": ["san"], "h": ["Sét sinh từ sắt mà ra,", "Rồi quay ăn sắt đến già mới thôi.", "Giận mà nuôi lớn lên rồi,", "Quay ra gặm nhấm chính nơi nuôi mình."], "de": 1, "goc": "pc240", "id": "lb240", "g": "Phỏng ý kệ 240, Kinh Pháp Cú"},
+{"cd": ["lanh"], "h": ["Nói chín thì làm nên mười,", "Nói mười làm chín, kẻ cười người chê."], "de": 1, "id": "vp0179", "g": "Ca dao"},
+{"cd": ["san"], "h": ["Oán kia lấy oán mà đền,", "Khác chi củi chất thêm lên lửa hồng.", "Muốn cho lửa tắt trong lòng,", "Lấy thương dập giận là xong mối thù."], "de": 1, "goc": "pc5", "id": "lb5", "g": "Phỏng ý kệ 5, Kinh Pháp Cú"},
+{"cd": ["vothuong", "tham"], "h": ["Việc đời như giấc chiêm bao,", "Như bong bóng nước, khác nào bóng mây.", "Như sương, như chớp qua ngay,", "Nhìn ra như thế, buông tay nhẹ nhàng."], "de": 1, "goc": "th13", "id": "lbth13", "g": "Phỏng ý bài kệ trong Kinh Kim Cang"},
+{"cd": ["san"], "h": ["Tranh quyền cướp nước gì đây,", "Coi nhau như bát nước đầy là hơn."], "de": 1, "id": "vp0192", "g": "Ca dao"},
+{"cd": ["tham", "lanh"], "h": ["Con ong đến lấy mật hoa,", "Hoa còn nguyên sắc, hương xa vẫn nồng.", "Mình xin của đất, của sông,", "Lấy vừa đủ sống, chớ mong vét đầy."], "de": 1, "goc": "pc49", "id": "lb49", "g": "Phỏng ý kệ 49, Kinh Pháp Cú"},
+{"cd": ["vothuong"], "h": ["Bên sông bao kẻ ngược xuôi,", "Chạy quanh bờ cũ hết đời chưa sang.", "Thuyền con bến đợi sẵn sàng,", "Bớt mang một chút, nhẹ nhàng qua sông."], "de": 1, "goc": "pc85", "id": "lb85", "g": "Phỏng ý kệ 85, Kinh Pháp Cú"},
+{"cd": ["san", "lanh"], "h": ["Thương người, người lại thương ta,", "Ghét người, người lại hóa ra ghét mình."], "de": 1, "id": "vp0239", "g": "Ca dao"},
+{"cd": ["vothuong"], "h": ["Lá vàng treo ở đầu cành,", "Gió lay một cái là thành bụi sân.", "Đường xa sửa soạn dần dần,", "Mang theo việc tốt, bỏ phần hơn thua."], "de": 1, "goc": "pc235", "id": "lb235", "g": "Phỏng ý kệ 235, Kinh Pháp Cú"},
+{"cd": ["si"], "h": ["Lửa vùi dưới lớp tro êm,", "Tưởng đâu đã tắt, nửa đêm bén nhà.", "Việc sai giấu được người ta,", "Có ngày nó cháy lan ra chính mình."], "de": 1, "goc": "pc71", "id": "lb71", "g": "Phỏng ý kệ 71, Kinh Pháp Cú"},
+{"cd": ["lanh", "niem"], "h": ["Tu đâu cho bằng tu nhà,", "Thờ cha, kính mẹ, ấy là chân tu."], "de": 1, "id": "lg0790", "g": "Ca dao"},
+{"cd": ["tham"], "h": ["Lòng ham như thể dây leo,", "Mưa qua một trận, bò theo khắp tường.", "Mỗi ngày tỉa một đôi đường,", "Nắng vào lại sáng tận giường, tận sân."], "de": 1, "goc": "pc335", "id": "lb335", "g": "Phỏng ý kệ 335, Kinh Pháp Cú"},
+{"cd": ["lanh"], "h": ["Con sâu cái kiến bé con,", "Cũng ham được sống, cũng còn sợ đau.", "Bước chân khẽ tránh cho nhau,", "Hiền từ việc nhỏ, đâu đâu cũng hiền."], "de": 1, "goc": "pc270", "id": "lb270", "g": "Phỏng ý kệ 270, Kinh Pháp Cú"},
+{"cd": ["si"], "h": ["Khôn mà hiểm độc là khôn dại,", "Dại vốn hiền lành ấy dại khôn.", "Chớ lấy rằng khôn khinh kẻ dại,", "Gặp thời, dại cũng hóa nên khôn."], "de": 1, "id": "nbk-khon", "g": "Nguyễn Bỉnh Khiêm, bài Dại khôn"},
+{"cd": ["tham", "vothuong"], "h": ["Cát nằm trong nắm tay ta,", "Càng ghì càng chặt, càng ra kẽ nhiều.", "Thương nhau nới bớt dây diều,", "Diều lên cao tít, vẫn chiều lòng nhau."], "de": 1, "goc": "pc212", "id": "lb212", "g": "Phỏng ý kệ 212, Kinh Pháp Cú"},
+{"cd": ["san", "an"], "h": ["Ngồi im, người bảo là khờ,", "Nói nhiều, người bảo: bao giờ mới thôi.", "Nói vừa, cũng có người cười,", "Thế gian là vậy, vui đời mà đi."], "de": 1, "goc": "pc227", "id": "lb227", "g": "Phỏng ý kệ 227, Kinh Pháp Cú"},
+{"t": "Chữ tâm", "g": "Nguyễn Du, Truyện Kiều", "cd": ["lanh"], "h": ["Thiện căn ở tại lòng ta,", "Chữ tâm kia mới bằng ba chữ tài."], "id": "th14", "de": 1},
+{"cd": ["niem"], "h": ["Thợ vàng đãi bụi từng ngày,", "Mỗi lần một ít, sáng đầy nhẫn hoa.", "Tính hư ta cũng lọc ra,", "Mỗi hôm bớt một, dần dà cũng trong."], "de": 1, "goc": "pc239", "id": "lb239", "g": "Phỏng ý kệ 239, Kinh Pháp Cú"},
+{"cd": ["lanh"], "h": ["Đừng chê việc tốt nhỏ nhoi,", "Nước rơi từng giọt, đến hồi đầy ang.", "Hôm nay dắt cụ qua đàng,", "Mai thêm một việc, đời càng đẹp ra."], "de": 1, "goc": "pc122", "id": "lb122", "g": "Phỏng ý kệ 122, Kinh Pháp Cú"},
+{"cd": ["si"], "h": ["Làm người suy chín xét xa,", "Cho tường gốc ngọn, cho ra vắn dài."], "de": 1, "id": "vp0295", "g": "Ca dao"},
+{"cd": ["vothuong", "an"], "h": ["Thân như ánh chớp, có không,", "Cây xuân tươi đó, thu trông lá tàn.", "Lúc lên lúc xuống, đừng than,", "Hạt sương đầu cỏ, nắng tràn thì tan."], "de": 1, "goc": "th1", "id": "lbth1", "g": "Phỏng ý bài Thị đệ tử của thiền sư Vạn Hạnh"},
+{"cd": ["lanh"], "h": ["Hôm nay giúp được một người,", "Tối về nằm ngủ, môi cười còn vương.", "Mai sau đi khắp nẻo đường,", "Niềm vui việc ấy vẫn thường theo ta."], "de": 1, "goc": "pc18", "id": "lb18", "g": "Phỏng ý kệ 18, Kinh Pháp Cú"},
+{"cd": ["niem"], "h": ["Lênh đênh qua cửa Thần Phù,", "Khéo tu thì nổi, vụng tu thì chìm."], "de": 1, "n": "Thần Phù là cửa biển nhiều sóng dữ thuở xưa. Ở đời cũng vậy, biết giữ mình thì qua được.", "id": "vp0457", "g": "Ca dao"},
+{"cd": ["tham"], "h": ["Mái nhà lợp dối, lợp thưa,", "Trời vừa đổ nước là mưa dột đầy.", "Lòng không canh giữ từng ngày,", "Cái tham thấm xuống, có hay đâu nào."], "de": 1, "goc": "pc13", "id": "lb13", "g": "Phỏng ý kệ 13, Kinh Pháp Cú"},
+{"cd": ["lanh"], "h": ["Việc lành nghĩ đến, làm ngay,", "Để qua một buổi, lòng này lạnh đi.", "Sắt hồng rèn được tức thì,", "Chờ cho sắt nguội, còn gì mà nên."], "de": 1, "goc": "pc116", "id": "lb116", "g": "Phỏng ý kệ 116, Kinh Pháp Cú"},
+{"cd": ["an", "lanh"], "h": ["Dù cho đất đổi trời thay,", "Trăm năm vẫn giữ lòng ngay với đời."], "de": 1, "id": "lg0372", "g": "Ca dao"},
+{"cd": ["lanh"], "h": ["Nhặt hoa từng cánh mà xâu,", "Lâu thành tràng thắm đẹp màu khó phai.", "Việc lành góp một thêm hai,", "Đời mình thành một chuỗi dài đầy hoa."], "de": 1, "goc": "pc53", "id": "lb53", "g": "Phỏng ý kệ 53, Kinh Pháp Cú"},
+{"cd": ["an", "niem"], "h": ["Ở đời vui đạo tùy duyên,", "Đói thì ăn đã, mệt liền ngủ ngay.", "Ngọc nhà sẵn có nơi đây,", "Lòng không vướng cảnh, hỏi thầy làm chi."], "de": 1, "goc": "th3", "id": "lbth3", "g": "Phỏng ý bài Cư trần lạc đạo của vua Trần Nhân Tông"},
+{"cd": ["lanh"], "h": ["Ai ơi, cứ ở cho lành,", "Tu thân tích đức để dành về sau."], "de": 1, "id": "lg0057", "g": "Ca dao"},
+{"cd": ["san"], "h": ["Người thù hại được bao nhiêu,", "Lòng mình nghĩ quấy, hại nhiều gấp đôi.", "Giận ai, ngó lại mình thôi,", "Dẹp xong cơn dữ, lòng rồi sẽ yên."], "de": 1, "goc": "pc42", "id": "lb42", "g": "Phỏng ý kệ 42, Kinh Pháp Cú"},
+{"cd": ["si"], "h": ["Muốn khuyên người khác điều gì,", "Tự mình làm trước rồi thì hãy khuyên.", "Uốn người thì dễ nói liền,", "Uốn mình mới khó, phải bền, phải lâu."], "de": 1, "goc": "pc159", "id": "lb159", "g": "Phỏng ý kệ 159, Kinh Pháp Cú"},
+{"cd": ["lanh", "tham"], "h": ["Miếng khi đói, gói khi no,", "Của tuy tơ tóc, nghĩa so nghìn trùng.", "Của là muôn sự của chung,", "Sống không, thác lại tay không có gì."], "de": 1, "n": "Giúp nhau lúc đói, món nhỏ mà nghĩa lớn. Của cải là của chung, sống tay không, chết cũng tay không.", "id": "gh-cua", "g": "Gia huấn ca, tương truyền của Nguyễn Trãi"},
+{"cd": ["vothuong"], "h": ["Mưa rơi bong bóng phập phồng,", "Vừa tròn vừa sáng, đã không còn gì.", "Chuyện đời cũng nổi rồi đi,", "Vui buồn đến đó, việc chi giữ hoài."], "de": 1, "goc": "pc170", "id": "lb170", "g": "Phỏng ý kệ 170, Kinh Pháp Cú"},
+{"cd": ["si"], "h": ["Ngoài thì chải chuốt gọn gàng,", "Trong lòng rác rưởi ngổn ngang chưa dời.", "Soi gương sửa tóc lâu rồi,", "Hôm nay soi thử cái người bên trong."], "de": 1, "goc": "pc394", "id": "lb394", "g": "Phỏng ý kệ 394, Kinh Pháp Cú"},
+{"cd": ["tham"], "h": ["Hay gì lừa đảo kiếm lời,", "Cả nhà ăn uống, tội trời riêng mang."], "de": 1, "id": "lg0492", "g": "Ca dao"},
+{"cd": ["lanh"], "h": ["Mẹ cha cho gạo cho tiền,", "Chẳng cho được tấm lòng hiền, con ơi.", "Phần con tự giữ lấy thôi,", "Ấy là vốn liếng theo đời con đi."], "de": 1, "goc": "pc43", "id": "lb43", "g": "Phỏng ý kệ 43, Kinh Pháp Cú"},
+{"cd": ["san"], "h": ["Xe đang lao dốc ầm ầm,", "Ghì cho đứng lại, tay cầm mới hay.", "Giận mà ghìm lại được ngay,", "Mới là tay lái xưa nay mấy người."], "de": 1, "goc": "pc222", "id": "lb222", "g": "Phỏng ý kệ 222, Kinh Pháp Cú"},
+{"cd": ["si"], "h": ["Có tài mà cậy chi tài,", "Chữ tài liền với chữ tai một vần."], "de": 1, "id": "kieu-tai", "g": "Nguyễn Du, Truyện Kiều"},
+{"cd": ["an"], "h": ["Lòng yên thì tiếng nói yên,", "Tay chân làm việc cũng hiền, cũng êm.", "Người yên ngồi ở bên thềm,", "Ai đi qua đó cũng mềm lòng theo."], "de": 1, "goc": "pc96", "id": "lb96", "g": "Phỏng ý kệ 96, Kinh Pháp Cú"},
+{"cd": ["san", "an"], "h": ["Quanh ta lắm kẻ giận hờn,", "Ta không giận lại, vui hơn cả ngày.", "Tiếng chua theo gió mà bay,", "Lòng ta giữ lấy bát đầy nước trong."], "de": 1, "goc": "pc197", "id": "lb197", "g": "Phỏng ý kệ 197, Kinh Pháp Cú"},
+{"cd": ["si"], "h": ["Mật ngọt càng tổ chết ruồi,", "Những lời cay đắng là nơi thật thà."], "de": 1, "id": "lg0599", "g": "Ca dao"},
+{"cd": ["an", "si"], "h": ["Bồ đề vốn chẳng là cây,", "Gương trong cũng chẳng dựng đây bao giờ.", "Xưa nay vắng lặng như tờ,", "Bụi đâu mà bám, mà mờ, mà lau."], "de": 1, "goc": "th7", "id": "lbth7", "g": "Phỏng ý bài kệ của Lục tổ Huệ Năng"},
+{"cd": ["niem"], "h": ["Sống mà cứ sống lơ mơ,", "Ngày qua như nước, bao giờ mới hay.", "Để tâm từng phút từng giây,", "Một ngày tỉnh táo cũng đầy trăm năm."], "de": 1, "goc": "pc21", "id": "lb21", "g": "Phỏng ý kệ 21, Kinh Pháp Cú"},
+{"cd": ["lanh"], "h": ["Làm lành muốn chúng biết danh,", "Ấy là làm tiếng, phải lành ở mô!"], "de": 1, "n": "Làm việc tốt mà cốt cho mọi người khen thì là mua tiếng, đâu phải làm lành.", "id": "vp0212", "g": "Ca dao"},
+{"cd": ["si"], "h": ["Muôi nằm trong nước canh ngon,", "Cả đời chẳng biết vị còn hay không.", "Lưỡi vừa chạm giọt canh trong,", "Ngọt bùi đã rõ, nằm lòng từ đây."], "de": 1, "n": "Ở gần người hiểu biết mà không để tâm thì như cái muôi. Chịu để tâm thì nghe một câu cũng thấm.", "goc": "pc64", "id": "lb64", "g": "Phỏng ý kệ 64, Kinh Pháp Cú"},
+{"cd": ["lanh"], "h": ["Tay không một vết xước da,", "Cầm nhầm thuốc độc cũng là chẳng sao.", "Lòng ngay chẳng hại ai nào,", "Người ta nói xấu, ngấm vào được đâu."], "de": 1, "goc": "pc124", "id": "lb124", "g": "Phỏng ý kệ 124, Kinh Pháp Cú"},
+{"cd": ["si"], "h": ["Cười người, chớ khá cười lâu,", "Cười người hôm trước, hôm sau người cười."], "de": 1, "id": "vp0177", "g": "Ca dao"},
+{"cd": ["vothuong", "lanh"], "h": ["Xe vua sơn thếp cũng phai,", "Thân ta ngày tháng tóc mai bạc dần.", "Chỉ còn một tấm lòng nhân,", "Trao qua tay khác, mười phần vẫn tươi."], "de": 1, "goc": "pc151", "id": "lb151", "g": "Phỏng ý kệ 151, Kinh Pháp Cú"},
+{"cd": ["si"], "h": ["Chuyện người làm đúng làm sai,", "Để tâm soi mói, đêm dài thêm thôi.", "Soi mình một chút, người ơi,", "Hôm nay giữ được mấy lời mình khuyên."], "de": 1, "goc": "pc50", "id": "lb50", "g": "Phỏng ý kệ 50, Kinh Pháp Cú"},
+{"cd": ["tham"], "h": ["Tham vàng bỏ đống gạch đầy,", "Vàng thì ăn hết, gạch xây nên thành."], "de": 1, "id": "vp0346", "g": "Ca dao"},
+{"cd": ["an", "tham"], "h": ["Xuân hoa, thu có trăng ngà,", "Hè qua gió mát, đông già tuyết rơi.", "Lòng không vướng chuyện lôi thôi,", "Mùa nào cũng đẹp, người ơi, cũng lành."], "de": 1, "goc": "th11", "id": "lbth11", "g": "Phỏng ý một bài thơ của thiền sư Vô Môn"},
+{"cd": ["san", "an"], "h": ["Voi ra trận, hứng trăm tên,", "Vẫn đi từng bước, vững trên đường dài.", "Ta nghe dăm tiếng trêu ngoài,", "Cũng như voi ấy, bước hoài, kệ thôi."], "de": 1, "goc": "pc320", "id": "lb320", "g": "Phỏng ý kệ 320, Kinh Pháp Cú"},
+{"cd": ["si", "san"], "h": ["Trách người một, trách ta mười,", "Bởi ta bạc trước cho người tệ sau."], "de": 1, "id": "lg0857", "g": "Ca dao"},
+{"cd": ["tham", "niem"], "h": ["Nói vừa, đừng nhiếc, đừng chê,", "Ăn vừa, no bụng, đừng mê của người.", "Tìm nơi yên ắng mà ngồi,", "Việc lành có sẵn đó rồi, tìm đâu."], "de": 1, "goc": "pc185", "id": "lb185", "g": "Phỏng ý kệ 185, Kinh Pháp Cú"},
+{"cd": ["si"], "h": ["Trâu kia lớn xác lớn sừng,", "Ruộng cày hết vụ, cũng chừng ấy thôi.", "Người mà lười học, lười soi,", "Tuổi cao thêm thịt, khôn thời chẳng thêm."], "de": 1, "goc": "pc152", "id": "lb152", "g": "Phỏng ý kệ 152, Kinh Pháp Cú"},
+{"cd": ["an"], "h": ["Ta dại, ta tìm nơi vắng vẻ,", "Người khôn, người đến chốn lao xao.", "Thu ăn măng trúc, đông ăn giá,", "Xuân tắm hồ sen, hạ tắm ao."], "de": 1, "id": "nbk-nhan", "g": "Nguyễn Bỉnh Khiêm, bài Cảnh nhàn"},
+{"cd": ["niem"], "h": ["Người đào mương nắn dòng trôi,", "Thợ cưa uốn gỗ, thợ ngồi vót tên.", "Ta thì uốn nết cho hiền,", "Mỗi ngày một chút, đừng quên một ngày."], "de": 1, "goc": "pc80", "id": "lb80", "g": "Phỏng ý kệ 80, Kinh Pháp Cú"},
+{"cd": ["an", "niem"], "h": ["Nắng mưa nương tựa vào ai,", "Nương cây cây đổ, nương vai vai rời.", "Tập nương vào chính mình thôi,", "Lòng mình vững được thì trời cứ mưa."], "de": 1, "goc": "pc160", "id": "lb160", "g": "Phỏng ý kệ 160, Kinh Pháp Cú"},
+{"t": "Nhịn một câu", "g": "Tục ngữ", "cd": ["san"], "h": ["Một câu nhịn,", "chín câu lành."], "id": "th18", "de": 1},
+{"cd": ["lanh", "san"], "h": ["Nói sao cho thật, cho hiền,", "Cho người nghe được, khỏi phiền lòng nhau.", "Một câu nhẹ đỡ cơn đau,", "Bằng manh áo ấm, bữa rau lúc nghèo."], "de": 1, "goc": "pc408", "id": "lb408", "g": "Phỏng ý kệ 408, Kinh Pháp Cú"},
+{"cd": ["niem"], "h": ["Mắt nhìn vừa đủ mà thôi,", "Tai nghe vừa đủ, những lời nên nghe.", "Miệng thì nói ít, đừng khoe,", "Bốn bên khép cửa, ai đe được mình."], "de": 1, "goc": "pc360", "id": "lb360", "g": "Phỏng ý kệ 360, Kinh Pháp Cú"},
+{"t": "Phù đồ", "g": "Ca dao", "cd": ["lanh"], "h": ["Dù xây chín bậc phù đồ,", "Không bằng làm phúc cứu cho một người."], "id": "th17", "de": 1},
+{"cd": ["si", "niem"], "h": ["Thức hoài mới thấy đêm thâu,", "Mỏi chân mới thấy nhịp cầu còn xa.", "Sống mà chẳng hiểu chính ta,", "Đường đi còn mệt gấp ba gấp mười."], "de": 1, "goc": "pc60", "id": "lb60", "g": "Phỏng ý kệ 60, Kinh Pháp Cú"},
+{"cd": ["an", "san"], "h": ["Đá to gió thổi chẳng lay,", "Khen chê cũng vậy, mây bay ngang trời.", "Được khen chớ vội tươi cười,", "Bị chê chớ vội rối bời ruột gan."], "de": 1, "goc": "pc81", "id": "lb81", "g": "Phỏng ý kệ 81, Kinh Pháp Cú"},
+{"cd": ["san"], "h": ["Hơi đâu mà giận người dưng,", "Bắt sao được cái chim rừng nó bay."], "de": 1, "id": "vp0273", "g": "Ca dao"},
+{"cd": ["tham", "an"], "h": ["Khỏe là vốn liếng to rồi,", "Biết vừa biết đủ là ngồi trên kho.", "Tin nhau, một tiếng nhỏ to,", "Thân như ruột thịt, chẳng lo thiếu gì."], "de": 1, "goc": "pc204", "id": "lb204", "g": "Phỏng ý kệ 204, Kinh Pháp Cú"},
+{"cd": ["lanh"], "h": ["Hôm qua lầm lỡ, thôi thì", "Hôm nay sửa lại, còn gì đẹp hơn.", "Như trăng ra khỏi mây vờn,", "Sáng từ mặt nước tới sườn đồi xa."], "de": 1, "goc": "pc173", "id": "lb173", "g": "Phỏng ý kệ 173, Kinh Pháp Cú"},
+{"cd": ["san"], "h": ["Chim khôn kêu tiếng rảnh rang,", "Người khôn nói tiếng dịu dàng dễ nghe."], "de": 1, "id": "vp0321", "g": "Ca dao"},
+{"cd": ["tham", "si"], "h": ["Chặt cây mà để gốc nguyên,", "Mưa xuân một trận, lại liền đâm xanh.", "Tật hư cắt lá, cắt cành,", "Muốn chừa, đào gốc mới đành là xong."], "de": 1, "goc": "pc338", "id": "lb338", "g": "Phỏng ý kệ 338, Kinh Pháp Cú"},
+{"cd": ["an", "niem"], "h": ["Nhạn bay ngang khoảng trời trong,", "Bóng rơi đáy nước, nước không giữ gì.", "Nhạn đâu để dấu làm chi,", "Nước đâu giữ bóng, qua thì cứ qua."], "de": 1, "goc": "th8", "id": "lbth8", "g": "Phỏng ý bài kệ của thiền sư Hương Hải"},
+{"cd": ["lanh"], "h": ["Cây xanh thì lá cũng xanh,", "Cha mẹ hiền lành để đức cho con."], "de": 1, "id": "lg0200", "g": "Ca dao"},
+{"cd": ["san"], "h": ["Đất kia ai giẫm cũng nằm,", "Ai đem đổ rác, âm thầm nhận thôi.", "Rồi từ đất ấy đâm chồi,", "Lòng mà được vậy, còn ngồi giận ai."], "de": 1, "goc": "pc95", "id": "lb95", "g": "Phỏng ý kệ 95, Kinh Pháp Cú"},
+{"cd": ["an", "niem"], "h": ["Chăm tay đắp một cồn cao,", "Lụt về mấy trận, nước nào ngập lên.", "Lòng mình cũng đắp cho bền,", "Khen chê sóng vỗ, đứng trên mà nhìn."], "de": 1, "goc": "pc25", "id": "lb25", "g": "Phỏng ý kệ 25, Kinh Pháp Cú"},
+{"cd": ["lanh", "vothuong"], "h": ["Con người có cố có ông,", "Như cây có cội, như sông có nguồn."], "de": 1, "id": "lg0178", "g": "Ca dao"},
+{"cd": ["si"], "h": ["Đừng khinh lỗi nhỏ cỏn con,", "Nước rơi từng giọt cũng mòn đá xanh.", "Hôm nay nói dối loanh quanh,", "Mai kia quen miệng, hóa thành thói hư."], "de": 1, "goc": "pc121", "id": "lb121", "g": "Phỏng ý kệ 121, Kinh Pháp Cú"},
+{"cd": ["lanh", "san"], "h": ["Ai mà chẳng sợ roi đau,", "Ai mà chẳng quý mái đầu còn xanh.", "Đem thân mình ướm thân anh,", "Thì tay đang giận cũng đành buông roi."], "de": 1, "goc": "pc130", "id": "lb130", "g": "Phỏng ý kệ 130, Kinh Pháp Cú"},
+{"cd": ["an", "niem"], "h": ["Ai ơi, giữ chí cho bền,", "Dù ai xoay hướng đổi nền mặc ai."], "de": 1, "id": "vp0277", "g": "Ca dao"},
+{"cd": ["tham"], "h": ["Bớt đi một chút vui con,", "Để dành chỗ trống, vui tròn lớn thêm.", "Bớt chơi một chút mỗi đêm,", "Sáng ra người khỏe, nhà êm, việc nhàn."], "de": 1, "goc": "pc290", "id": "lb290", "g": "Phỏng ý kệ 290, Kinh Pháp Cú"},
+{"cd": ["an", "niem"], "h": ["Một mình mà chẳng lẻ loi,", "Có hơi thở nhẹ, có trời, có mây.", "Ngồi yên nghe gió qua cây,", "Thân ta bỗng thấy đủ đầy biết bao."], "de": 1, "goc": "pc305", "id": "lb305", "g": "Phỏng ý kệ 305, Kinh Pháp Cú"},
+{"cd": ["lanh"], "h": ["Đói lòng ăn hạt chà là,", "Để cơm nuôi mẹ, mẹ già yếu răng."], "de": 1, "id": "lg0401", "g": "Ca dao"},
+{"cd": ["niem"], "h": ["Lòng như cá quẫy trên bờ,", "Nhảy đông nhảy bắc, chẳng giờ nào yên.", "Thợ còn nắn thẳng mũi tên,", "Người khôn nắn lại cho hiền lòng ta."], "de": 1, "goc": "pc34", "id": "lb34", "g": "Phỏng ý kệ 34, Kinh Pháp Cú"},
+{"cd": ["vothuong", "tham"], "h": ["Con ta, ruộng đất của ta,", "Lo từ tóc mượt tới da đồi mồi.", "Thân này còn mượn mà thôi,", "Nói chi nhà đất, người ơi, của mình."], "de": 1, "goc": "pc62", "id": "lb62", "g": "Phỏng ý kệ 62, Kinh Pháp Cú"},
+{"cd": ["tham", "an"], "h": ["Công danh đeo đuổi mà chi,", "Sao bằng chăm chỉ giữ nghề canh nông.", "Sớm khuya có vợ có chồng,", "Cày sâu bừa kỹ mà mong được mùa."], "de": 1, "id": "vp0554", "g": "Ca dao"},
+{"cd": ["niem"], "h": ["Người thương chỉ giúp con đường,", "Còn chân phải bước, đừng nhường cho ai.", "Đường xa chớ ngại là dài,", "Mỗi ngày một quãng, sớm mai tới gần."], "de": 1, "goc": "pc276", "id": "lb276", "g": "Phỏng ý kệ 276, Kinh Pháp Cú"},
+{"cd": ["si", "an"], "h": ["Nói nhiều chưa chắc đã hay,", "Khe nông ồn ã suốt ngày đó thôi.", "Giếng sâu nước lặng như ngồi,", "Ai qua ghé uống, ngọt môi mát lòng."], "de": 1, "goc": "pc258", "id": "lb258", "g": "Phỏng ý kệ 258, Kinh Pháp Cú"},
+{"cd": ["lanh"], "h": ["Người trồng cây hạnh người chơi,", "Ta trồng cây đức để đời về sau."], "de": 1, "id": "vp0153", "g": "Ca dao"},
+{"cd": ["niem"], "h": ["Hôm qua lòng chạy lung tung,", "Thích đâu chạy đó, khắp vùng khắp nơi.", "Hôm nay nắm lại dây rồi,", "Voi ngoan theo chủ, thảnh thơi đường về."], "de": 1, "goc": "pc326", "id": "lb326", "g": "Phỏng ý kệ 326, Kinh Pháp Cú"},
+{"cd": ["san"], "h": ["Lời cay ném tới người ta,", "Như hô vào núi, vọng ra tức thì.", "Nín đi một chút mất chi,", "Người hô mỏi miệng, có khi lại cười."], "de": 1, "goc": "pc133", "id": "lb133", "g": "Phỏng ý kệ 133, Kinh Pháp Cú"},
+{"cd": ["si"], "h": ["Cậy tài, cậy khéo, khoe khôn,", "Đừng cậy có của đa ngôn quá nhời.", "Của thì mặc của, em ơi,", "Đừng cậy có của, coi người mà khinh."], "de": 1, "n": "Đa ngôn quá nhời là nói nhiều, nói quá lời.", "id": "vp0348", "g": "Ca dao"},
+{"cd": ["niem"], "h": ["Sống lười dẫu có trăm năm,", "Không bằng một bữa sớm chăm luống hành.", "Nắng lên gánh nước tưới quanh,", "Tối về ngủ giấc yên lành là vui."], "de": 1, "goc": "pc112", "id": "lb112", "g": "Phỏng ý kệ 112, Kinh Pháp Cú"},
+{"cd": ["vothuong", "an"], "h": ["Xuân đi trăm đóa hoa rơi,", "Xuân về trăm đóa lại cười trên cây.", "Việc đời trước mắt qua ngay,", "Tuổi già theo mái tóc này tới nơi.", "Đừng rằng xuân hết hoa rồi,", "Đêm qua, mai vẫn nở tươi một cành."], "de": 1, "goc": "th2", "id": "lbth2", "g": "Phỏng ý bài Cáo tật thị chúng của thiền sư Mãn Giác"},
+{"cd": ["lanh"], "h": ["Nhiễu điều phủ lấy giá gương,", "Người trong một nước phải thương nhau cùng."], "de": 1, "n": "Tấm nhiễu đỏ phủ giá gương cho khỏi bụi. Người cùng một nước cũng nên che chở nhau như vậy.", "id": "vp0308", "g": "Ca dao"},
+{"cd": ["niem", "san"], "h": ["Thắng người trăm trận nghìn quân,", "Không bằng thắng nổi một lần giận lên.", "Giặc trong nằm sát ngay bên,", "Dẹp yên được nó là nên anh hùng."], "de": 1, "goc": "pc103", "id": "lb103", "g": "Phỏng ý kệ 103, Kinh Pháp Cú"},
+{"cd": ["an"], "h": ["Chọn nơi đất tốt dựng nhà,", "Tình quê vui suốt ngày qua chẳng màng.", "Có khi lên đỉnh núi hoang,", "Kêu dài một tiếng lạnh ngang bầu trời."], "de": 1, "goc": "th5", "id": "lbth5", "g": "Phỏng ý bài Ngôn hoài của thiền sư Không Lộ"},
+{"cd": ["vothuong", "lanh"], "h": ["Trăm năm bia đá thì mòn,", "Ngàn năm bia miệng hãy còn trơ trơ."], "de": 1, "id": "vp0209", "g": "Ca dao"},
+{"cd": ["si"], "h": ["Biết mình còn dại là khôn,", "Dại mà vênh váo thì còn dại thêm.", "Nhận sai một tiếng là êm,", "Còn hơn cãi cố suốt đêm, mệt người."], "de": 1, "goc": "pc63", "id": "lb63", "g": "Phỏng ý kệ 63, Kinh Pháp Cú"},
+{"cd": ["san", "an"], "h": ["Giữa người nóng, giữ mình êm,", "Giữa người cầm gậy, tay mềm tay không.", "Nước mềm chảy mãi thành sông,", "Đá ngăn cũng chẳng cản dòng nước đi."], "de": 1, "goc": "pc406", "id": "lb406", "g": "Phỏng ý kệ 406, Kinh Pháp Cú"},
+{"cd": ["an"], "h": ["Trong đầm gì đẹp bằng sen,", "Lá xanh bông trắng lại chen nhị vàng.", "Nhị vàng bông trắng lá xanh,", "Gần bùn mà chẳng hôi tanh mùi bùn."], "de": 1, "id": "lg0748", "g": "Ca dao"},
+{"cd": ["vothuong", "niem"], "h": ["Mải lo tính chuyện ngày mai,", "Quên hôm nay nắng đẹp ngoài hiên kia.", "Bữa cơm còn nóng, cùng chia", "Với nhau một miếng, kẻo khuya mất rồi."], "de": 1, "goc": "pc286", "id": "lb286", "g": "Phỏng ý kệ 286, Kinh Pháp Cú"},
+{"cd": ["lanh"], "h": ["Điều sai dễ tựa trôi sông,", "Điều hay khó tựa ngược dòng chèo lên.", "Chèo lâu tay cứng, tay quen,", "Qua rồi nhìn lại, mới nên con người."], "de": 1, "goc": "pc163", "id": "lb163", "g": "Phỏng ý kệ 163, Kinh Pháp Cú"},
+{"cd": ["an"], "h": ["Khen thì nên tốt, chê nên dại,", "Mất cũng chẳng âu, được chẳng mừng."], "de": 1, "n": "Âu là lo. Ai khen ai chê mặc họ, mất không lo, được cũng không mừng quá.", "id": "nbk-khen", "g": "Nguyễn Bỉnh Khiêm, bài Lòng thư thái"},
+{"cd": ["niem"], "h": ["Tự mình nhắc lấy mình thôi,", "Tự mình hỏi: đã nặng lời với ai?", "Sai thì sửa, chớ trách hoài,", "Sáng ra lại bước đường dài cùng ta."], "de": 1, "goc": "pc379", "id": "lb379", "g": "Phỏng ý kệ 379, Kinh Pháp Cú"},
+{"cd": ["san"], "h": ["Bốc tro ném ngược gió trời,", "Tro bay trở lại mắt người ném tro.", "Muốn làm người khổ, hãy lo,", "Người hiền chưa vướng, mình no bụi rồi."], "de": 1, "goc": "pc125", "id": "lb125", "g": "Phỏng ý kệ 125, Kinh Pháp Cú"},
+{"cd": ["tham", "san"], "h": ["Ở đời muôn sự của chung,", "Hơn nhau một tiếng anh hùng mà thôi."], "de": 1, "id": "vd08171", "g": "Ca dao"},
+{"cd": ["lanh"], "h": ["Người hiền như ngọn núi cao,", "Xa trăm dặm vẫn trông vào thấy ngay.", "Kẻ gian như mũi tên bay", "Giữa đêm tối mịt, sát tay chẳng ngờ."], "de": 1, "goc": "pc304", "id": "lb304", "g": "Phỏng ý kệ 304, Kinh Pháp Cú"},
+{"cd": ["san"], "h": ["Nhớ hoài câu mắng hôm xưa,", "Giận kia âm ỉ sớm trưa chẳng rời.", "Buông đi, khẽ mỉm miệng cười,", "Bao nhiêu hờn oán thành lời gió bay."], "de": 1, "goc": "pc3", "id": "lb3", "g": "Phỏng ý kệ 3, Kinh Pháp Cú"},
+{"cd": ["lanh", "san"], "h": ["Bầu ơi, thương lấy bí cùng,", "Tuy rằng khác giống nhưng chung một giàn."], "de": 1, "id": "vp0313", "g": "Ca dao"},
+{"cd": ["vothuong"], "h": ["Thân này được mấy mươi năm,", "Rồi như khúc gỗ lặng nằm cỏ xanh.", "Còn đây, còn chị còn anh,", "Thì xin ăn ở cho lành với nhau."], "de": 1, "goc": "pc41", "id": "lb41", "g": "Phỏng ý kệ 41, Kinh Pháp Cú"},
+{"cd": ["tham"], "h": ["Trời mưa vàng bạc đầy sân,", "Lòng tham vẫn cứ mười phần kêu vơi.", "Ngọt chừng đầu lưỡi một hơi,", "Đắng cay ở lại, nhớ đời hay chưa."], "de": 1, "goc": "pc186", "id": "lb186", "g": "Phỏng ý kệ 186, Kinh Pháp Cú"},
+{"cd": ["san", "an"], "h": ["Hễ kẻ trêu ngươi ắt phải lo,", "Chẳng bằng vô sự ngáy pho pho."], "de": 1, "n": "Đi chọc người ta thì phải lo. Sao bằng không gây chuyện với ai, ngủ một giấc ngon.", "id": "nbk-treu", "g": "Nguyễn Bỉnh Khiêm, bài Vô sự là hơn"},
+{"cd": ["tham", "san", "si"], "h": ["Bao điều lỡ dại xưa nay,", "Đều do tham, giận, mê say mà thành.", "Tay làm, miệng nói, ý sanh,", "Nay con xin sửa, làm lành từ đây."], "de": 1, "goc": "th12", "id": "lbth12", "g": "Phỏng ý bài Kệ sám hối"},
+{"cd": ["si", "tham"], "h": ["Thế gian lắm kẻ mơ màng,", "Thấy hòn son thắm ngỡ vàng trời cho."], "de": 1, "id": "vp0169", "g": "Ca dao"},
+{"cd": ["an"], "h": ["Chớ thấy sóng cả mà lo,", "Sóng cả mặc sóng, chèo cho có chừng."], "de": 1, "n": "Sóng cả là sóng lớn. Sóng lớn thì mặc sóng, mình cứ chèo đều tay.", "id": "vp0292", "g": "Ca dao"},
+{"cd": ["tham", "vothuong"], "h": ["Mải mê hái hết hoa này,", "Lại mơ hoa khác, tối ngày chưa yên.", "Nước về cuốn cả làng bên,", "Tay còn ôm giỏ, đã quên đường về."], "de": 1, "goc": "pc47", "id": "lb47", "g": "Phỏng ý kệ 47, Kinh Pháp Cú"},
+{"cd": ["si", "san"], "h": ["Ai ơi, chớ vội cười nhau,", "Ngẫm mình cho tỏ trước sau hãy cười."], "de": 1, "id": "vp0174", "g": "Ca dao"},
+{"cd": ["tham"], "h": ["Đủ no hay vậy, xin thong thả,", "Sạo sục làm chi, luống nhọc nhằn."], "de": 1, "n": "No đủ vậy rồi thì thong thả thôi, lục lọi kiếm thêm chỉ tổ nhọc thân.", "id": "nbk-du", "g": "Nguyễn Bỉnh Khiêm, bài Giới tham"},
+{"cd": ["si"], "h": ["Chơi cùng đứa dại nên bầy dại,", "Kết mấy người khôn học nết khôn.", "Ở đấng thấp thì nên đấng thấp,", "Đen gần mực, đỏ gần son."], "de": 1, "id": "nt-ban", "g": "Nguyễn Trãi, Bảo kính cảnh giới, bài 21"},
+{"cd": ["an"], "h": ["Dù ai nói ngả nói nghiêng,", "Lòng ta vẫn vững như kiềng ba chân."], "de": 1, "id": "lg0369", "g": "Ca dao"},
+{"cd": ["tham", "lanh"], "h": ["Nhân nghĩa là chúa muôn đời,", "Bạc tiền là khách qua chơi bây giờ."], "de": 1, "n": "Cái tình cái nghĩa mới ở lại lâu dài, còn tiền bạc đến rồi đi như khách ghé chơi.", "id": "lg0676", "g": "Ca dao"},
+{"cd": ["lanh"], "h": ["Công cha như núi Thái Sơn,", "Nghĩa mẹ như nước trong nguồn chảy ra.", "Một lòng thờ mẹ kính cha,", "Cho tròn chữ hiếu mới là đạo con."], "de": 1, "id": "lg0163", "g": "Ca dao"},
+{"cd": ["tham", "san"], "h": ["Chị em thì thật là hiền,", "Chỉ vì đồng tiền mà mất lòng nhau."], "de": 1, "id": "vp0340", "g": "Ca dao"},
 {"id": "pc1", "g": "Kinh Pháp Cú, kệ 1, phẩm Song Yếu", "cd": ["niem"], "h": ["Ý dẫn đầu các pháp,", "Ý làm chủ, ý tạo;", "Nếu với ý ô nhiễm,", "Nói lên hay hành động,", "Khổ não bước theo sau,", "Như xe, chân vật kéo."]},
-{"id": "pc113", "g": "Kinh Pháp Cú, kệ 113, phẩm Ngàn", "cd": ["si", "vothuong"], "h": ["Ai sống một trăm năm,", "Không thấy pháp sinh diệt,", "Tốt hơn sống một ngày,", "Thấy được pháp sinh diệt."]},
-{"id": "pc364", "g": "Kinh Pháp Cú, kệ 364, phẩm Tỳ-kheo", "cd": ["lanh"], "h": ["Vị tỳ-kheo thích Pháp,", "Mến pháp, suy tư Pháp.", "Tâm tư niệm chánh Pháp,", "Không rời bỏ chánh Pháp."]},
-{"id": "pc160", "g": "Kinh Pháp Cú, kệ 160, phẩm Tự Ngã", "cd": ["niem"], "h": ["Tự mình y chỉ mình,", "Nào có y chỉ khác.", "Nhờ khéo điều phục mình,", "Được y chỉ khó được."]},
-{"id": "pc58", "g": "Kinh Pháp Cú, kệ 58, phẩm Hoa", "cd": ["lanh"], "h": ["Như giữa đống rác nhớp,", "Quăng bỏ trên đường lớn,", "Chỗ ấy hoa sen nở,", "Thơm sạch, đẹp ý người."]},
-{"id": "pc130", "g": "Kinh Pháp Cú, kệ 130, phẩm Hình Phạt", "cd": ["san"], "h": ["Mọi người sợ hình phạt,", "Mọi người thương sống còn;", "Lấy mình làm ví dụ,", "Không giết, không bảo giết."]},
-{"id": "pc119", "g": "Kinh Pháp Cú, kệ 119, phẩm Ác", "cd": ["lanh"], "h": ["Người ác thấy là hiền.", "Khi ác chưa chín muồi,", "Khi ác nghiệp chín muồi,", "Người ác mới thấy ác."]},
-{"id": "pc340", "g": "Kinh Pháp Cú, kệ 340, phẩm Tham Ái", "cd": ["tham"], "h": ["Dòng ái dục chảy khắp,", "Như giây leo mọc tràn,", "Thấy giây leo vừa sanh,", "Với tuệ, hãy đoạn gốc."]},
-{"id": "pc193", "g": "Kinh Pháp Cú, kệ 193, phẩm Phật-đà", "cd": ["lanh"], "h": ["Khó gặp bậc thánh nhân,", "Không phải đâu cũng có.", "Chỗ nào bậc trí sanh,", "Gia đình tất an lạc."]},
-{"id": "pc360", "g": "Kinh Pháp Cú, kệ 360, phẩm Tỳ-kheo", "cd": ["tham"], "h": ["Lành thay, phòng hộ mắt!", "Lành thay, phòng hộ tai!", "Lành thay, phòng hộ mũi!", "Lành thay, phòng hộ lưỡi."]},
-{"id": "pc81", "g": "Kinh Pháp Cú, kệ 81, phẩm Hiền Trí", "cd": ["san"], "h": ["Như đá tảng kiên cố,", "Không gió nào giao động,", "Cũng vậy, giữa khen chê,", "Người trí không giao động."]},
-{"id": "pc185", "g": "Kinh Pháp Cú, kệ 185, phẩm Phật-đà", "cd": ["lanh"], "h": ["Không phỉ báng, phá hoại,", "Hộ trì giới căn bản,", "Ăn uống có tiết độ,", "Sàng tọa chỗ nhàn tịnh", "Chuyên chú tăng thượng tâm,", "Chính lời chư Phật dạy."]},
-{"id": "pc134", "g": "Kinh Pháp Cú, kệ 134, phẩm Hình Phạt", "cd": ["san", "an"], "h": ["Nếu tự mình yên lặng,", "Như chiếc chuông bị bể.", "Người đã chứng Niết-bàn", "Người không còn phẫn nộ."]},
-{"t": "Cư trần lạc đạo", "g": "Phật hoàng Trần Nhân Tông", "cd": ["an", "niem", "tham"], "h": ["Cư trần lạc đạo thả tùy duyên,", "Cơ tắc xan hề khốn tắc miên.", "Gia trung hữu bảo hưu tầm mịch,", "Đối cảnh vô tâm mạc vấn thiền."], "n": "Sống giữa đời mà vui với đạo thì hãy tùy duyên: đói thì ăn, mệt thì ngủ. Trong nhà sẵn có của báu, thôi đừng tìm kiếm đâu xa. Trước mọi cảnh mà lòng không dính mắc thì chẳng cần hỏi thiền là gì.", "id": "th3", "tho": 1},
-{"id": "pc110", "g": "Kinh Pháp Cú, kệ 110, phẩm Ngàn", "cd": ["si"], "h": ["Dầu sống một trăm năm,", "Ác giới, không thiền định,", "Tốt hơn sống một ngày,", "Trì giới, tu thiền định."]},
-{"id": "pc248", "g": "Kinh Pháp Cú, kệ 248, phẩm Cấu Uế", "cd": ["lanh"], "h": ["Vậy người, hãy nên biết,", "Không chế ngự là ác,", "Chớ để tham phi pháp,", "Làm người đau khổ dài."]},
-{"id": "pc21", "g": "Kinh Pháp Cú, kệ 21, phẩm Không Phóng Dật", "cd": ["niem"], "h": ["Không phóng dật, đường sống,", "Phóng dật là đường chết.", "Không phóng dật, không chết,", "Phóng dật như chết rồi."]},
-{"id": "pc335", "g": "Kinh Pháp Cú, kệ 335, phẩm Tham Ái", "cd": ["tham"], "h": ["Ai sống trong đời này,", "Bị ái dục buộc ràng", "Sầu khổ sẽ tăng trưởng,", "Như cỏ bi gặp mưa."]},
-{"id": "pc357", "g": "Kinh Pháp Cú, kệ 357, phẩm Tham Ái", "cd": ["san"], "h": ["Cỏ làm hại ruộng vườn,", "Sân làm hại người đời.", "Bố thí người ly sân,", "Do vậy được quả lớn."]},
-{"id": "pc157", "g": "Kinh Pháp Cú, kệ 157, phẩm Tự Ngã", "cd": ["niem"], "h": ["Nếu biết yêu tự ngã,", "Phải khéo bảo vệ mình,", "Người trí trong ba canh,", "Phải luôn tỉnh thức."]},
-{"id": "pc216", "g": "Kinh Pháp Cú, kệ 216, phẩm Hỷ Ái", "cd": ["tham"], "h": ["Tham ái sinh sầu ưu,", "Tham ái sinh sợ hãi.", "Ai giải thoát tham ái,", "Không sầu, đâu sợ hãi?"]},
-{"id": "pc16", "g": "Kinh Pháp Cú, kệ 16, phẩm Song Yếu", "cd": ["lanh"], "h": ["Nay vui, đời sau vui,", "Làm phước, hai đời vui,", "Nó vui, nó an vui,", "Thấy nghiệp tịnh mình làm."]},
-{"id": "pc226", "g": "Kinh Pháp Cú, kệ 226, phẩm Phẫn Nộ", "cd": ["niem"], "h": ["Những người thường giác tỉnh,", "Ngày đêm siêng tu học,", "Chuyên tâm hướng Niết bàn,", "Mọi lậu hoặc được tiêu."]},
-{"id": "pc67", "g": "Kinh Pháp Cú, kệ 67, phẩm Ngu", "cd": ["lanh"], "h": ["Nghiệp làm không chánh thiện,", "Làm rồi sanh ăn năn,", "Mặt nhuốm lệ, khóc than,", "Lãnh chịu quả dị thục."]},
-{"id": "pc202", "g": "Kinh Pháp Cú, kệ 202, phẩm An Lạc", "cd": ["tham", "san"], "h": ["Lửa nào sánh lửa tham?", "Ác nào bằng sân hận?", "Khổ nào sánh khổ uẩn,", "Lạc nào bằng tịnh lạc."]},
-{"id": "pc19", "g": "Kinh Pháp Cú, kệ 19, phẩm Song Yếu", "cd": ["lanh"], "h": ["Nếu người nói nhiều kinh,", "Không hành trì, phóng dật;", "Như kẻ chăn bò người,", "Không phần Sa môn hạnh."]},
-{"id": "pc231", "g": "Kinh Pháp Cú, kệ 231, phẩm Phẫn Nộ", "cd": ["san"], "h": ["Giữ thân đừng phẫn nộ,", "Phòng thân khéo bảo vệ,", "Từ bỏ thân làm ác,", "Với thân làm hạnh lành."]},
-{"id": "pc304", "g": "Kinh Pháp Cú, kệ 304, phẩm Tạp Lục", "cd": ["lanh"], "h": ["Người lành dầu ở xa", "Sáng tỏ như núi tuyết,", "Người ác dầu ở gần", "Như tên bắn đêm đen."]},
-{"id": "pc262", "g": "Kinh Pháp Cú, kệ 262, phẩm Pháp Trụ", "cd": ["si"], "h": ["Không phải nói lưu loát,", "Không phải sắc mặt đẹp,", "Thành được người lương thiện,", "Nếu ganh, tham, dối trá."]},
-{"t": "Kệ của Lục tổ Huệ Năng", "g": "Kinh Pháp Bảo Đàn", "cd": ["si", "an"], "h": ["Bồ đề bổn vô thụ,", "Minh kính diệc phi đài.", "Bổn lai vô nhất vật,", "Hà xứ nhạ trần ai."], "n": "Bồ đề vốn không phải cây, gương sáng cũng chẳng phải đài. Xưa nay vốn không một vật, bụi trần bám vào đâu?", "id": "th7", "tho": 1},
-{"id": "pc125", "g": "Kinh Pháp Cú, kệ 125, phẩm Ác", "cd": ["lanh"], "h": ["Hại người không ác tâm,", "Người thanh tịnh, không uế,", "Tội ác đến kẻ ngu,", "Như ngược gió tung bụi."]},
-{"id": "pc37", "g": "Kinh Pháp Cú, kệ 37, phẩm Tâm", "cd": ["niem"], "h": ["Chạy xa, sống một mình,", "Không thân, ẩn hang sâu,", "Ai điều phục được tâm,", "Thoát khỏi Ma trói buộc."]},
-{"id": "pc391", "g": "Kinh Pháp Cú, kệ 391, phẩm Bà-la-môn", "cd": ["lanh"], "h": ["Với người thân miệng ý,", "Không làm các ác hạnh", "Ba nghiệp được phòng hộ,", "Ta gọi Bà-la-môn."]},
-{"id": "pc228", "g": "Kinh Pháp Cú, kệ 228, phẩm Phẫn Nộ", "cd": ["san"], "h": ["Xưa, vị lai, và nay,", "Đâu có sự kiện này,", "Người hoàn toàn bị chê,", "Người trọn vẹn được khen."]},
-{"id": "pc65", "g": "Kinh Pháp Cú, kệ 65, phẩm Ngu", "cd": ["si"], "h": ["Người trí, dù một khắc,", "Thân cận người có trí,", "Biết ngay chân diệu pháp,", "Như lưỡi với vị canh."]},
-{"id": "pc147", "g": "Kinh Pháp Cú, kệ 147, phẩm Già", "cd": ["vothuong"], "h": ["Hãy xem bong bóng đẹp,", "Chỗ chất chứa vết thương,", "Bệnh hoạn nhiều suy tư,", "Thật không gì trường cửu."]},
-{"id": "pc338", "g": "Kinh Pháp Cú, kệ 338, phẩm Tham Ái", "cd": ["tham"], "h": ["Như cây bị chặt đốn,", "Gốc chưa hại vẫn bền", "Ái tùy miên chưa nhổ,", "Khổ này vẫn sanh hoài."]},
-{"id": "pc6", "g": "Kinh Pháp Cú, kệ 6, phẩm Song Yếu", "cd": ["san"], "h": ["Và người khác không biết,", "Chúng ta đây bị hại.", "Chỗ ấy, ai hiểu được", "Tranh luận được lắng êm."]},
-{"id": "pc152", "g": "Kinh Pháp Cú, kệ 152, phẩm Già", "cd": ["si"], "h": ["Người ít nghe kém học,", "Lớn già như trâu đực.", "Thịt nó tuy lớn lên,", "Nhưng tuệ không tăng trưởng."]},
-{"id": "pc377", "g": "Kinh Pháp Cú, kệ 377, phẩm Tỳ-kheo", "cd": ["san"], "h": ["Như hoa Vassika,", "Quăng bỏ cánh úa tàn,", "Cũng vậy vị Tỳ-kheo,", "Hãy giải thoát tham sân."]},
-{"id": "pc20", "g": "Kinh Pháp Cú, kệ 20, phẩm Song Yếu", "cd": ["lanh"], "h": ["Dầu nói ít kinh điển,", "Nhưng hành pháp, tùy pháp,", "Từ bỏ tham, sân, si,", "Tĩnh giác, tâm giải thoát,", "Không chấp thủ hai đời,", "Dự phần Sa môn hạnh."]},
-{"id": "pc38", "g": "Kinh Pháp Cú, kệ 38, phẩm Tâm", "cd": ["niem"], "h": ["Ai tâm không an trú,", "Không biết chân diệu pháp,", "Tịnh tín bị rúng động,", "Trí tuệ không viên thành."]},
-{"id": "pc165", "g": "Kinh Pháp Cú, kệ 165, phẩm Tự Ngã", "cd": ["lanh"], "h": ["Tự mình, điều ác làm", "Tự mình làm nhiễm ô,", "Tự mình, ác không làm,", "Tự mình làm thanh tịnh.", "Tịnh, không tịnh tự mình,", "Không ai thanh tịnh ai!"]},
-{"id": "pc22", "g": "Kinh Pháp Cú, kệ 22, phẩm Không Phóng Dật", "cd": ["niem"], "h": ["Biết rõ sai biệt ấy,", "Người trí không phóng dật,", "Hoan hỷ, không phóng dật,", "An vui hạnh bậc Thánh."]},
-{"id": "pc123", "g": "Kinh Pháp Cú, kệ 123, phẩm Ác", "cd": ["lanh"], "h": ["Ít bạn đường, nhiều tiền,", "Người buôn tránh đường hiểm.", "Muốn sống, tránh thuốc độc,", "Hãy tránh ác như vậy."]},
-{"t": "Như mộng, như sương", "g": "Kinh Kim Cang", "cd": ["vothuong", "tham"], "h": ["Nhất thiết hữu vi pháp,", "Như mộng, huyễn, bào, ảnh,", "Như lộ diệc như điện,", "Ưng tác như thị quán."], "n": "Mọi thứ do duyên hợp mà thành đều như mộng, như ảo, như bọt nước, như bóng. Như sương mai, như tia chớp. Nên nhìn mọi việc như thế.", "id": "th13", "tho": 1},
-{"id": "pc118", "g": "Kinh Pháp Cú, kệ 118, phẩm Ác", "cd": ["lanh"], "h": ["Nếu người làm điều thiện,", "Nên tiếp tục làm thêm.", "Hãy ước muốn điều thiện,", "Chứa thiện, được an lạc."]},
-{"id": "pc285", "g": "Kinh Pháp Cú, kệ 285, phẩm Ðạo", "cd": ["tham"], "h": ["Tự cắt dây ái dục,", "Như tay bẻ sen thu,", "Hãy tu đạo tịch tịnh,", "Niết-bàn, Thiện Thệ dạy."]},
-{"id": "pc206", "g": "Kinh Pháp Cú, kệ 206, phẩm An Lạc", "cd": ["lanh"], "h": ["Lành thay, thấy thánh nhân,", "Sống chung thường hưởng lạc.", "Không thấy những người ngu,", "Thường thường được an lạc."]},
-{"id": "pc374", "g": "Kinh Pháp Cú, kệ 374, phẩm Tỳ-kheo", "cd": ["niem"], "h": ["Người luôn luôn chánh niệm,", "Sự sanh diệt các uẩn,", "Được hoan hỷ, hân hoan,", "Chỉ bậc bất tử biết."]},
-{"id": "pc177", "g": "Kinh Pháp Cú, kệ 177, phẩm Thế Gian", "cd": ["lanh"], "h": ["Keo kiết không sanh thiên,", "Kẻ ngu ghét bố thí,", "Người trí thích bố thí,", "Đời sau, được hưởng lạc."]},
-{"id": "pc131", "g": "Kinh Pháp Cú, kệ 131, phẩm Hình Phạt", "cd": ["san"], "h": ["Chúng sanh cầu an lạc,", "Ai dùng trượng hại người,", "Để tìm lạc cho mình,", "Đời sau không được lạc."]},
-{"id": "pc314", "g": "Kinh Pháp Cú, kệ 314, phẩm Ðịa Ngục", "cd": ["lanh"], "h": ["Ác hạnh không nên làm,", "Làm xong, chịu khổ lụy,", "Thiện hạnh, ắt nên làm,", "Làm xong, không ăn năn."]},
-{"id": "pc103", "g": "Kinh Pháp Cú, kệ 103, phẩm Ngàn", "cd": ["niem"], "h": ["Dầu tại bãi chiến trường", "Thắng ngàn ngàn quân địch,", "Tự thắng mình tốt hơn,", "Thật chiến thắng tối thượng."]},
-{"id": "pc190", "g": "Kinh Pháp Cú, kệ 190, phẩm Phật-đà", "cd": ["an"], "h": ["Ai quy y Đức Phật,", "Chánh Pháp và chư Tăng,", "Ai dùng chánh tri kiến,", "Thấy được bốn Thánh đế."]},
-{"id": "pc253", "g": "Kinh Pháp Cú, kệ 253, phẩm Cấu Uế", "cd": ["san"], "h": ["Ai thấy lỗi của người,", "Thường sanh lòng chỉ trích,", "Người ấy lậu hoặc tăng,", "Rất xa lậu hoặc diệt."]},
-{"id": "pc99", "g": "Kinh Pháp Cú, kệ 99, phẩm A-la-hán", "cd": ["an"], "h": ["Khả ái thay núi rừng,", "Chỗ người phàm không ưa,", "Vị ly tham ưa thích,", "Vì không tìm dục lạc."]},
-{"id": "pc42", "g": "Kinh Pháp Cú, kệ 42, phẩm Tâm", "cd": ["niem"], "h": ["Kẻ thù hại kẻ thù,", "Oan gia hại oan gia,", "Không bằng tâm hướng tà,", "Gây ác cho tự thân."]},
-{"id": "pc51", "g": "Kinh Pháp Cú, kệ 51, phẩm Hoa", "cd": ["lanh"], "h": ["Như bông hoa tươi đẹp,", "Có sắc nhưng không hương.", "Cũng vậy, lời khéo nói,", "Không làm, không kết quả."]},
-{"id": "pc36", "g": "Kinh Pháp Cú, kệ 36, phẩm Tâm", "cd": ["niem"], "h": ["Tâm khó thấy, tế nhị,", "Theo các dục quay cuồng.", "Người trí phòng hộ tâm,", "Tâm hộ, an lạc đến."]},
-{"id": "pc100", "g": "Kinh Pháp Cú, kệ 100, phẩm Ngàn", "cd": ["lanh"], "h": ["Dầu nói ngàn ngàn lời,", "Nhưng không gì lợi ích,", "Tốt hơn một câu nghĩa,", "Nghe xong, được tịnh lạc."]},
-{"t": "Lòng tựa trăng thu", "g": "Hàn Sơn, đời Đường", "cd": ["an"], "h": ["Ngô tâm tự thu nguyệt,", "Bích đàm thanh kiểu khiết.", "Vô vật kham tỉ luân,", "Giáo ngã như hà thuyết."], "n": "Lòng ta tựa vầng trăng thu, sáng trong trên đầm biếc. Không vật gì so sánh được, bảo ta biết nói làm sao.", "id": "th10", "tho": 1},
-{"id": "pc64", "g": "Kinh Pháp Cú, kệ 64, phẩm Ngu", "cd": ["si"], "h": ["Người ngu, dầu trọn đời,", "Thân cận người có trí,", "Không biết được Chánh pháp,", "Như muỗng với vị canh."]},
-{"id": "pc378", "g": "Kinh Pháp Cú, kệ 378, phẩm Tỳ-kheo", "cd": ["an"], "h": ["Thân tịnh, lời an tịnh,", "An tịnh, khéo thiền tịnh.", "Tỳ-kheo bỏ thế vật,", "Xứng danh bậc tịch tịnh."]},
-{"id": "pc31", "g": "Kinh Pháp Cú, kệ 31, phẩm Không Phóng Dật", "cd": ["niem"], "h": ["Vui thích không phóng dật,", "Tỳ-kheo sợ phóng dật,", "Bước tới như lửa hừng,", "Thiêu kiết sử lớn nhỏ."]},
-{"id": "pc50", "g": "Kinh Pháp Cú, kệ 50, phẩm Hoa", "cd": ["san", "lanh"], "h": ["Không nên nhìn lỗi người,", "Người làm hay không làm.", "Nên nhìn tự chính mình,", "Có làm hay không làm."]},
-{"id": "pc333", "g": "Kinh Pháp Cú, kệ 333, phẩm Voi", "cd": ["lanh"], "h": ["Vui thay, già có giới!", "Vui thay, tín an trú!", "Vui thay, được trí tuệ,", "Vui thay, ác không làm."]},
-{"id": "pc136", "g": "Kinh Pháp Cú, kệ 136, phẩm Hình Phạt", "cd": ["si"], "h": ["Người ngu làm điều ác,", "Không ý thức việc làm.", "Do tự nghiệp, người ngu", "Bị nung nấu, như lửa."]},
-{"id": "pc205", "g": "Kinh Pháp Cú, kệ 205, phẩm An Lạc", "cd": ["an"], "h": ["Đã nếm vị độc cư,", "Được hưởng vị nhàn tịnh,", "Không sợ hãi, không ác,", "Nếm được vị pháp hỷ."]},
-{"id": "pc356", "g": "Kinh Pháp Cú, kệ 356, phẩm Tham Ái", "cd": ["tham"], "h": ["Cỏ làm hại ruộng vườn,", "Tham làm hại người đời.", "Bố thí người ly tham,", "Do vậy được quả lớn."]},
-{"id": "pc191", "g": "Kinh Pháp Cú, kệ 191, phẩm Phật-đà", "cd": ["an"], "h": ["Thấy khổ và khổ tập,", "Thấy sự khổ vượt qua,", "Thấy đường Thánh tám ngành,", "Đưa đến khổ não tận."]},
-{"id": "pc293", "g": "Kinh Pháp Cú, kệ 293, phẩm Tạp Lục", "cd": ["niem"], "h": ["Người siêng năng cần mẫn,", "Thường thường quán thân niệm,", "Không làm việc không đáng,", "Gắng làm việc đáng làm,", "Người tư niệm giác tỉnh,", "Lậu hoặc được tiêu trừ."]},
-{"id": "pc220", "g": "Kinh Pháp Cú, kệ 220, phẩm Hỷ Ái", "cd": ["lanh"], "h": ["Cũng vậy các phước nghiệp,", "Đón chào người làm lành,", "Đời này đến đời kia.", "Như thân nhân, đón chào."]},
-{"id": "pc224", "g": "Kinh Pháp Cú, kệ 224, phẩm Phẫn Nộ", "cd": ["san"], "h": ["Nói thật, không phẫn nộ,", "Của ít, thí người xin,", "Nhờ ba việc lành này,", "Người đến gần thiên giới."]},
-{"id": "pc151", "g": "Kinh Pháp Cú, kệ 151, phẩm Già", "cd": ["vothuong"], "h": ["Xe vua đẹp cũng già,", "Thân này rồi sẽ già.", "Pháp bậc thiện, không già.", "Như vậy bậc chí thiện", "Nói lên cho bậc thiện."]},
-{"id": "pc198", "g": "Kinh Pháp Cú, kệ 198, phẩm An Lạc", "cd": ["an"], "h": ["Vui thay, chúng ta sống,", "Không bệnh giữa ốm đau!", "Giữa những người bệnh hoạn,", "Ta sống, không ốm đau."]},
-{"id": "pc303", "g": "Kinh Pháp Cú, kệ 303, phẩm Tạp Lục", "cd": ["lanh"], "h": ["Tín tâm, sống giới hạnh", "Đủ danh xưng tài sản,", "Chỗ nào người ấy đến,", "Chỗ ấy được cung kính."]},
-{"t": "Bốn mùa đều đẹp", "g": "Thiền sư Vô Môn Huệ Khai, đời Tống", "cd": ["an", "tham"], "h": ["Xuân hữu bách hoa thu hữu nguyệt,", "Hạ hữu lương phong đông hữu tuyết.", "Nhược vô nhàn sự quải tâm đầu,", "Tiện thị nhân gian hảo thời tiết."], "n": "Xuân có trăm hoa, thu có trăng. Hạ có gió mát, đông có tuyết. Nếu không có chuyện vặt vướng trong lòng thì lúc nào cũng là lúc đẹp ở đời.", "id": "th11", "tho": 1},
-{"id": "pc328", "g": "Kinh Pháp Cú, kệ 328, phẩm Voi", "cd": ["niem"], "h": ["Nếu được bạn hiền trí", "Đáng sống chung, hạnh lành,", "Nhiếp phục mọi hiểm nguy", "Hoan hỷ sống chánh niệm."]},
-{"id": "pc207", "g": "Kinh Pháp Cú, kệ 207, phẩm An Lạc", "cd": ["lanh"], "h": ["Sống chung với người ngu,", "Lâu dài bị lo buồn.", "Khổ thay gần người ngu,", "Như thường sống kẻ thù.", "Vui thay, gần người trí,", "Như chung sống bà con."]},
-{"id": "pc89", "g": "Kinh Pháp Cú, kệ 89, phẩm Hiền Trí", "cd": ["an"], "h": ["Những ai với chánh tâm,", "Khéo tu tập giác chi,", "Từ bỏ mọi ái nhiễm,", "Hoan hỷ không chấp thủ.", "Không lậu hoặc, sáng chói,", "Sống tịch tịnh ở đời."]},
-{"id": "pc215", "g": "Kinh Pháp Cú, kệ 215, phẩm Hỷ Ái", "cd": ["tham"], "h": ["Dục ái sinh sầu ưu,", "Dục ái sinh sợ hãi,", "Ai thoát khỏi dục ái,", "Không sầu, đâu sợ hãi?"]},
-{"id": "pc229", "g": "Kinh Pháp Cú, kệ 229, phẩm Phẫn Nộ", "cd": ["lanh"], "h": ["Sáng sáng, thẩm xét kỹ.", "Bậc có trí tán thán.", "Bậc trí không tỳ vết,", "Đầy đủ giới định tuệ."]},
-{"id": "pc331", "g": "Kinh Pháp Cú, kệ 331, phẩm Voi", "cd": ["tham", "an"], "h": ["Vui thay, bạn lúc cần!", "Vui thay, sống biết đủ,", "Vui thay, chết có đức!", "Vui thay, mọi khổ đoạn."]},
-{"id": "pc319", "g": "Kinh Pháp Cú, kệ 319, phẩm Ðịa Ngục", "cd": ["si"], "h": ["Có lỗi, biết có lỗi,", "Không lỗi, biết là không,", "Do chấp nhận chánh kiến,", "Chúng sanh đi cõi lành."]},
-{"id": "pc301", "g": "Kinh Pháp Cú, kệ 301, phẩm Tạp Lục", "cd": ["niem"], "h": ["Đệ tử Gotama,", "Luôn luôn tự tỉnh giác,", "Vô luận ngày hay đêm,", "Ý vui tu thiền quán."]},
-{"id": "pc279", "g": "Kinh Pháp Cú, kệ 279, phẩm Ðạo", "cd": ["vothuong"], "h": ["Tất cả pháp vô ngã,", "Với Tuệ, quán thấy vậy,", "Đau khổ được nhàm chán:", "Chính con đường thanh tịnh."]},
-{"id": "pc296", "g": "Kinh Pháp Cú, kệ 296, phẩm Tạp Lục", "cd": ["niem"], "h": ["Đệ tử Gotama,", "Luôn luôn tự tỉnh giác", "Vô luận ngày hay đêm,", "Thường tưởng niệm Phật-đà."]},
-{"id": "pc83", "g": "Kinh Pháp Cú, kệ 83, phẩm Hiền Trí", "cd": ["an"], "h": ["Người hiền bỏ tất cả,", "Người lành không bàn dục,", "Dầu cảm thọ lạc khổ,", "Bậc trí không vui buồn."]},
-{"id": "pc46", "g": "Kinh Pháp Cú, kệ 46, phẩm Hoa", "cd": ["vothuong"], "h": ["Biết thân như bọt nước,", "Ngộ thân là như huyễn,", "Bẻ tên hoa của Ma,", "Vượt tầm mắt Thần chết."]},
-{"id": "pc410", "g": "Kinh Pháp Cú, kệ 410, phẩm Bà-la-môn", "cd": ["tham"], "h": ["Người không có hy cầu,", "Đời này và đời sau,", "Không hy cầu, giải thoát,", "Ta gọi Bà-la-môn."]},
-{"id": "pc153", "g": "Kinh Pháp Cú, kệ 153, phẩm Già", "cd": ["vothuong"], "h": ["Lang thang bao kiếp sống", "Ta tìm nhưng chẳng gặp,", "Người xây dựng nhà này,", "Khổ thay, phải tái sanh."]},
-{"id": "pc146", "g": "Kinh Pháp Cú, kệ 146, phẩm Già", "cd": ["si", "vothuong"], "h": ["Cười gì, hân hoan gì,", "Khi đời mãi bị thiêu?", "Bị tối tăm bao trùm,", "Sao không tìm ngọn đèn?"]},
-{"t": "Ngôn hoài", "g": "Thiền sư Không Lộ, đời Lý", "cd": ["an"], "h": ["Trạch đắc long xà địa khả cư,", "Dã tình chung nhật lạc vô dư.", "Hữu thì trực thướng cô phong đỉnh,", "Trường khiếu nhất thanh hàn thái hư."], "n": "Chọn được chốn đất lành để ở, tình quê vui suốt ngày không cùng. Có lúc lên thẳng đỉnh núi trơ trọi, hú một tiếng dài lạnh cả bầu trời.", "id": "th5", "tho": 1},
-{"id": "pc48", "g": "Kinh Pháp Cú, kệ 48, phẩm Hoa", "cd": ["vothuong"], "h": ["Người nhặt các loại hoa,", "Ý đắm say, tham nhiễm,", "Các dục chưa thỏa mãn,", "Đã bị chết chinh phục."]},
-{"id": "pc172", "g": "Kinh Pháp Cú, kệ 172, phẩm Thế Gian", "cd": ["niem"], "h": ["Ai sống trước buông lung,", "Sau sống không phóng dật,", "Chói sáng rực đời này.", "Như trăng thoát mây che."]},
-{"id": "pc234", "g": "Kinh Pháp Cú, kệ 234, phẩm Phẫn Nộ", "cd": ["san"], "h": ["Bậc trí bảo vệ thân,", "Bảo vệ luôn lời nói", "Bảo vệ cả tâm tư,", "Ba nghiệp khéo bảo vệ."]},
-{"id": "pc104", "g": "Kinh Pháp Cú, kệ 104, phẩm Ngàn", "cd": ["niem"], "h": ["Tự thắng, tốt đẹp hơn,", "Hơn chiến thắng người khác.", "Người khéo điều phục mình,", "Thường sống tự chế ngự."]},
-{"id": "pc78", "g": "Kinh Pháp Cú, kệ 78, phẩm Hiền Trí", "cd": ["lanh"], "h": ["Chớ thân với bạn ác,", "Chớ thân kẻ tiểu nhân.", "Hãy thân người bạn lành,", "Hãy thân bậc thượng nhân."]},
-{"id": "pc34", "g": "Kinh Pháp Cú, kệ 34, phẩm Tâm", "cd": ["niem"], "h": ["Như cá quăng lên bờ,", "Vất ra ngoài thủy giới;", "Tâm này vùng vẫy mạnh,", "Hãy đoạn thế lực Ma."]},
-{"id": "pc401", "g": "Kinh Pháp Cú, kệ 401, phẩm Bà-la-môn", "cd": ["tham"], "h": ["Như nước trên lá sen,", "Như hột cải đầu kim,", "Người không nhiễm ái dục,", "Ta gọi Bà-la-môn."]},
-{"id": "pc68", "g": "Kinh Pháp Cú, kệ 68, phẩm Ngu", "cd": ["lanh"], "h": ["Và nghiệp làm chánh thiện,", "Làm rồi không ăn năn,", "Hoan hỷ, ý đẹp lòng,", "Hưởng thọ quả dị thục."]},
-{"id": "pc194", "g": "Kinh Pháp Cú, kệ 194, phẩm Phật-đà", "cd": ["an"], "h": ["Vui thay, Phật ra đời!", "Vui thay, Pháp được giảng!", "Vui thay, Tăng hòa hợp!", "Hòa hợp tu, vui thay!"]},
-{"id": "pc52", "g": "Kinh Pháp Cú, kệ 52, phẩm Hoa", "cd": ["lanh"], "h": ["Như bông hoa tươi đẹp,", "Có sắc lại thêm hương;", "Cũng vậy, lời khéo nói,", "Có làm, có kết quả."]},
-{"id": "pc406", "g": "Kinh Pháp Cú, kệ 406, phẩm Bà-la-môn", "cd": ["san"], "h": ["Thân thiện giữa thù địch", "Ôn hòa giữa hung hăng.", "Không nhiễm, giữa nhiễm trước,", "Ta gọi Bà-la-môn."]},
-{"id": "pc212", "g": "Kinh Pháp Cú, kệ 212, phẩm Hỷ Ái", "cd": ["tham"], "h": ["Do ái sinh sầu ưu,", "Do ái sinh sợ hãi,", "Ai thoát khỏi tham ái,", "Không sầu, đâu sợ hãi?"]},
-{"id": "pc408", "g": "Kinh Pháp Cú, kệ 408, phẩm Bà-la-môn", "cd": ["san"], "h": ["Nói lên lời ôn hòa,", "Lợi ích và chân thật,", "Không mất lòng một ai,", "Ta gọi Bà-la-môn."]},
-{"id": "pc80", "g": "Kinh Pháp Cú, kệ 80, phẩm Hiền Trí", "cd": ["niem"], "h": ["Người trị thủy dẫn nước,", "Kẻ làm tên nắn tên,", "Người thợ mộc uốn gỗ,", "Bậc trí nhiếp tự thân."]},
-{"id": "pc90", "g": "Kinh Pháp Cú, kệ 90, phẩm A-la-hán", "cd": ["an"], "h": ["Đích đã đến, không sầu,", "Giải thoát ngoài tất cả,", "Đoạn trừ mọi buộc ràng,", "Vị ấy không nhiệt não."]},
-{"t": "Nhạn bay qua trời", "g": "Thiền sư Hương Hải, đời Lê", "cd": ["an", "niem"], "h": ["Nhạn quá trường không,", "Ảnh trầm hàn thủy.", "Nhạn vô di tích chi ý,", "Thủy vô lưu ảnh chi tâm."], "n": "Chim nhạn bay qua trời rộng, bóng chìm đáy nước lạnh. Nhạn không có ý để lại dấu, nước cũng không có lòng giữ bóng.", "id": "th8", "tho": 1},
-{"id": "pc167", "g": "Kinh Pháp Cú, kệ 167, phẩm Thế Gian", "cd": ["si"], "h": ["Chớ theo pháp hạ liệt.", "Chớ sống mặc, buông lung;", "Chớ tin theo tà kiến,", "Chớ tăng trưởng tục trần."]},
-{"id": "pc208", "g": "Kinh Pháp Cú, kệ 208, phẩm An Lạc", "cd": ["lanh"], "h": ["Bậc hiền sĩ, trí tuệ", "Bậc nghe nhiều, trì giới,", "Bậc tự chế, Thánh nhân;", "Hãy gần gũi, thân cận", "Thiện nhân, trí giả ấy,", "Như trăng theo đường sao."]},
-{"id": "pc61", "g": "Kinh Pháp Cú, kệ 61, phẩm Ngu", "cd": ["si"], "h": ["Tìm không được bạn đường,", "Hơn mình hay bằng mình,", "Thà quyết sống một mình,", "Không làm bạn kẻ ngu."]},
-{"id": "pc355", "g": "Kinh Pháp Cú, kệ 355, phẩm Tham Ái", "cd": ["tham"], "h": ["Tài sản hại người ngu.", "Không người tìm bờ kia", "Kẻ ngu vì tham giàu,", "Hại mình và hại người."]},
-{"id": "pc66", "g": "Kinh Pháp Cú, kệ 66, phẩm Ngu", "cd": ["si"], "h": ["Người ngu si thiếu trí,", "Tự ngã thành kẻ thù.", "Làm các nghiệp không thiện,", "Phải chịu quả đắng cay."]},
-{"id": "pc161", "g": "Kinh Pháp Cú, kệ 161, phẩm Tự Ngã", "cd": ["lanh"], "h": ["Điều ác mình tự làm,", "Tự mình sanh, mình tạo.", "Nghiền nát kẻ ngu si,", "Như kim cương, ngọc báu."]},
-{"id": "pc327", "g": "Kinh Pháp Cú, kệ 327, phẩm Voi", "cd": ["niem"], "h": ["Hãy vui không phóng dật,", "Khéo phòng hộ tâm ý.", "Kéo mình khỏi ác đạo,", "Như voi bị sa lầy."]},
-{"id": "pc168", "g": "Kinh Pháp Cú, kệ 168, phẩm Thế Gian", "cd": ["lanh"], "h": ["Nỗ lực, chớ phóng dật!", "Hãy sống theo chánh hạnh;", "Người chánh hạnh hưởng lạc,", "Cả đời này, đời sau."]},
-{"id": "pc179", "g": "Kinh Pháp Cú, kệ 179, phẩm Phật-đà", "cd": ["an"], "h": ["Vị chiến thắng không bại,", "Vị bước đi trên đời,", "Không dấu tích chiến thắng,", "Phật giới rộng mênh mông,", "Ai dùng chân theo dõi", "Bậc không để dấu tích?"]},
-{"id": "pc261", "g": "Kinh Pháp Cú, kệ 261, phẩm Pháp Trụ", "cd": ["lanh"], "h": ["Ai chân thật, đúng pháp,", "Không hại, biết chế phục,", "Bậc trí không cấu uế,", "Mới xứng danh “Trưởng Lão”."]},
-{"id": "pc362", "g": "Kinh Pháp Cú, kệ 362, phẩm Tỳ-kheo", "cd": ["niem"], "h": ["Người chế ngự tay chân,", "Chế ngự lời và đầu,", "Vui thích nội thiền định,", "Độc thân, biết vừa đủ,", "Thật xứng gọi tỳ-kheo."]},
-{"id": "pc382", "g": "Kinh Pháp Cú, kệ 382, phẩm Tỳ-kheo", "cd": ["lanh"], "h": ["Tỳ-kheo tuy tuổi nhỏ", "Siêng tu giáo pháp Phật,", "Soi sáng thế gian này,", "Như trăng thoát khỏi mây."]},
-{"id": "pc114", "g": "Kinh Pháp Cú, kệ 114, phẩm Ngàn", "cd": ["si"], "h": ["Ai sống một trăm năm,", "Không thấy câu bất tử,", "Tốt hơn sống một ngày,", "Thấy được câu bất tử."]},
-{"id": "pc230", "g": "Kinh Pháp Cú, kệ 230, phẩm Phẫn Nộ", "cd": ["lanh"], "h": ["Hạnh sáng như vàng ròng,", "Ai dám chê vị ấy?", "Chư thiên phải khen thưởng,", "Phạm Thiên cũng tán dương."]},
 {"id": "pc2", "g": "Kinh Pháp Cú, kệ 2, phẩm Song Yếu", "cd": ["niem"], "h": ["Ý dẫn đầu các pháp,", "Ý làm chủ, ý tạo;", "Nếu với ý thanh tịnh,", "Nói lên hay hành động,", "An lạc bước theo sau,", "Như bóng, không rời hình."]},
-{"t": "Chữ tâm", "g": "Nguyễn Du, Truyện Kiều", "cd": ["lanh"], "h": ["Thiện căn ở tại lòng ta,", "Chữ tâm kia mới bằng ba chữ tài."], "id": "th14", "tho": 1},
-{"id": "pc232", "g": "Kinh Pháp Cú, kệ 232, phẩm Phẫn Nộ", "cd": ["san"], "h": ["Giữ lời đừng phẫn nộ,", "Phòng lời khéo bảo vệ,", "Từ bỏ lời thô ác,", "Với lời, nói điều lành."]},
-{"id": "pc236", "g": "Kinh Pháp Cú, kệ 236, phẩm Cấu Uế", "cd": ["niem"], "h": ["Hãy tự làm hòn đảo,", "Tinh cần gấp, sáng suốt.", "Trừ cấu uế, thanh tịnh,", "Đến Thánh địa chư Thiên."]},
+{"id": "pc3", "g": "Kinh Pháp Cú, kệ 3, phẩm Song Yếu", "cd": ["san"], "h": ["Nó mắng tôi, đánh tôi,", "Nó thắng tôi, cướp tôi", "Ai ôm hiềm hận ấy,", "Hận thù không thể nguôi."]},
 {"id": "pc4", "g": "Kinh Pháp Cú, kệ 4, phẩm Song Yếu", "cd": ["san"], "h": ["Nó mắng tôi, đánh tôi,", "Nó thắng tôi, cướp tôi", "Không ôm hiềm hận ấy,", "Hận thù được tự nguôi."]},
-{"id": "pc158", "g": "Kinh Pháp Cú, kệ 158, phẩm Tự Ngã", "cd": ["lanh"], "h": ["Trước hết tự đặt mình,", "Vào những gì thích đáng.", "Sau mới giáo hóa người,", "Người trí khỏi bị nhiễm."]},
-{"id": "pc43", "g": "Kinh Pháp Cú, kệ 43, phẩm Tâm", "cd": ["niem"], "h": ["Điều mẹ cha bà con,", "Không có thể làm được,", "Tâm hướng chánh làm được", "Làm được tốt đẹp hơn."]},
-{"id": "pc354", "g": "Kinh Pháp Cú, kệ 354, phẩm Tham Ái", "cd": ["lanh"], "h": ["Pháp thí, thắng mọi thí!", "Pháp vị, thắng mọi vị!", "Pháp hỷ, thắng mọi hỷ!", "Ái diệt, thắng mọi khổ!"]},
-{"id": "pc263", "g": "Kinh Pháp Cú, kệ 263, phẩm Pháp Trụ", "cd": ["san"], "h": ["Ai cắt được, phá được", "Tận gốc nhổ tâm ấy", "Người trí ấy diệt sân,", "Được gọi người hiền thiện."]},
-{"id": "pc40", "g": "Kinh Pháp Cú, kệ 40, phẩm Tâm", "cd": ["niem"], "h": ["Biết thân như đồ gốm,", "Trú tâm như thành trì,", "Chống Ma với gươm trí;", "Giữ chiến thắng không tham"]},
-{"id": "pc217", "g": "Kinh Pháp Cú, kệ 217, phẩm Hỷ Ái", "cd": ["lanh"], "h": ["Đủ giới đức, chánh kiến;", "Trú pháp, chứng chân lý,", "Tự làm công việc mình,", "Được quần chúng ái kính."]},
-{"id": "pc203", "g": "Kinh Pháp Cú, kệ 203, phẩm An Lạc", "cd": ["an"], "h": ["Đói ăn, bệnh tối thượng,", "Các hành, khổ tối thượng,", "Hiểu như thực là vậy,", "Niết-bàn, lạc tối thượng."]},
+{"id": "pc5", "g": "Kinh Pháp Cú, kệ 5, phẩm Song Yếu", "cd": ["san"], "h": ["Với hận diệt hận thù,", "Đời này không có được.", "Không hận diệt hận thù,", "Là định luật ngàn thu."]},
+{"id": "pc6", "g": "Kinh Pháp Cú, kệ 6, phẩm Song Yếu", "cd": ["san"], "h": ["Và người khác không biết,", "Chúng ta đây bị hại.", "Chỗ ấy, ai hiểu được", "Tranh luận được lắng êm."]},
+{"id": "pc13", "g": "Kinh Pháp Cú, kệ 13, phẩm Song Yếu", "cd": ["tham"], "h": ["Như mái nhà vụng lợp,", "Mưa liền xâm nhập vào.", "Cũng vậy tâm không tu,", "Tham dục liền xâm nhập."]},
 {"id": "pc14", "g": "Kinh Pháp Cú, kệ 14, phẩm Song Yếu", "cd": ["tham"], "h": ["Như ngôi nhà khéo lợp,", "Mưa không xâm nhập vào.", "Cũng vậy tâm khéo tu,", "Tham dục không xâm nhập."]},
-{"id": "pc33", "g": "Kinh Pháp Cú, kệ 33, phẩm Tâm", "cd": ["niem"], "h": ["Tâm hoảng hốt giao động,", "Khó hộ trì, khó nhiếp,", "Người trí làm tâm thẳng,", "Như thợ tên, làm tên."]},
-{"id": "pc187", "g": "Kinh Pháp Cú, kệ 187, phẩm Phật-đà", "cd": ["tham"], "h": ["Đệ tử bậc chánh giác,", "Không tìm cầu dục lạc,", "Dầu là dục chư thiên,", "Chỉ ưa thích ái diệt."]},
-{"id": "pc376", "g": "Kinh Pháp Cú, kệ 376, phẩm Tỳ-kheo", "cd": ["lanh"], "h": ["Thường gần gũi bạn lành,", "Sống thanh tịnh tinh cần.", "Giao thiệp khéo thân thiện,", "Cử chỉ mực đoan trang.", "Do vậy hưởng vui nhiều,", "Sẽ dứt mọi khổ đau."]},
-{"id": "pc359", "g": "Kinh Pháp Cú, kệ 359, phẩm Tham Ái", "cd": ["tham"], "h": ["Cỏ làm hại ruộng vườn,", "Dục làm hại người đời.", "Bố thí người ly dục,", "Do vậy được quả lớn."]},
-{"t": "Phù đồ", "g": "Ca dao", "cd": ["lanh"], "h": ["Dù xây chín bậc phù đồ,", "Không bằng làm phúc cứu cho một người."], "id": "th17", "tho": 1},
-{"id": "pc291", "g": "Kinh Pháp Cú, kệ 291, phẩm Tạp Lục", "cd": ["san"], "h": ["Gieo khổ đau cho người,", "Mong cầu lạc cho mình,", "Bị hận thù buộc ràng", "Không sao thoát hận thù."]},
-{"id": "pc219", "g": "Kinh Pháp Cú, kệ 219, phẩm Hỷ Ái", "cd": ["lanh"], "h": ["Khách lâu ngày ly hương,", "An toàn từ xa về,", "Bà con cùng thân hữu,", "Hân hoan đón chào mừng."]},
-{"id": "pc373", "g": "Kinh Pháp Cú, kệ 373, phẩm Tỳ-kheo", "cd": ["an"], "h": ["Bước vào ngôi nhà trống,", "Tỳ-kheo tâm an tịnh,", "Thọ hưởng vui siêu nhân,", "Tịnh quán theo chánh pháp."]},
-{"id": "pc39", "g": "Kinh Pháp Cú, kệ 39, phẩm Tâm", "cd": ["niem"], "h": ["Tâm không đầy tràn dục,", "Tâm không (hận) công phá,", "Đoạn tuyệt mọi thiện ác,", "Kẻ tỉnh không sợ hãi."]},
+{"id": "pc16", "g": "Kinh Pháp Cú, kệ 16, phẩm Song Yếu", "cd": ["lanh"], "h": ["Nay vui, đời sau vui,", "Làm phước, hai đời vui,", "Nó vui, nó an vui,", "Thấy nghiệp tịnh mình làm."]},
 {"id": "pc18", "g": "Kinh Pháp Cú, kệ 18, phẩm Song Yếu", "cd": ["lanh"], "h": ["Nay sướng, đời sau sướng,", "Làm phước, hai đời sướng.", "Nó sướng: ‘Ta làm thiện’,", "Sanh cõi lành, sướng hơn."]},
-{"id": "pc413", "g": "Kinh Pháp Cú, kệ 413, phẩm Bà-la-môn", "cd": ["an"], "h": ["Như trăng, sạch không uế", "Sáng trong và tịnh lặng,", "Hữu ái, được đoạn tận,", "Ta gọi Bà-la-môn."]},
-{"id": "pc358", "g": "Kinh Pháp Cú, kệ 358, phẩm Tham Ái", "cd": ["si"], "h": ["Cỏ làm hại ruộng vườn,", "Si làm hại người đời,", "Bố thí người ly si,", "Do vậy được quả lớn."]},
-{"id": "pc170", "g": "Kinh Pháp Cú, kệ 170, phẩm Thế Gian", "cd": ["vothuong"], "h": ["Hãy nhìn như bọt nước,", "Hãy nhìn như cảnh huyển!", "Quán nhìn đời như vậy,", "Thần chết không bắt gặp."]},
-{"id": "pc372", "g": "Kinh Pháp Cú, kệ 372, phẩm Tỳ-kheo", "cd": ["si"], "h": ["Không trí tuệ, không thiền,", "Không thiền, không trí tuệ.", "Người có thiền có tuệ,", "Nhất định gần Niết-bàn."]},
-{"id": "pc144", "g": "Kinh Pháp Cú, kệ 144, phẩm Hình Phạt", "cd": ["niem"], "h": ["Như ngựa hiền chạm roi,", "Hãy nhiệt tâm, hăng hái,", "Với tín, giới, tinh tấn,", "Thiền định cùng trạch pháp.", "Minh hạnh đủ, chánh niệm,", "Đoạn khổ này vô lượng."]},
-{"id": "pc173", "g": "Kinh Pháp Cú, kệ 173, phẩm Thế Gian", "cd": ["lanh"], "h": ["Ai dùng các hạnh lành,", "Làm xóa mờ nghiệp ác,", "Chói sáng rực đời này,", "Như trăng thoát mây che."]},
-{"id": "pc197", "g": "Kinh Pháp Cú, kệ 197, phẩm An Lạc", "cd": ["san", "an"], "h": ["Vui thay, chúng ta sống,", "Không hận, giữa hận thù!", "Giữa những người thù hận,", "Ta sống, không hận thù!"]},
-{"id": "pc379", "g": "Kinh Pháp Cú, kệ 379, phẩm Tỳ-kheo", "cd": ["niem"], "h": ["Tự mình chỉ trích mình,", "Tự mình dò xét mình,", "Tỳ-kheo tự phòng hộ,", "Chánh niệm trú an lạc."]},
-{"id": "pc407", "g": "Kinh Pháp Cú, kệ 407, phẩm Bà-la-môn", "cd": ["san"], "h": ["Người bỏ rơi tham sân,", "Không mạn không ganh tị,", "Như hột cải đầu kim,", "Ta gọi Bà-la-môn."]},
-{"id": "pc29", "g": "Kinh Pháp Cú, kệ 29, phẩm Không Phóng Dật", "cd": ["niem"], "h": ["Tinh cần giữa phóng dật,", "Tỉnh thức giữa quần mê.", "Người trí như ngựa phi,", "Bỏ sau con ngựa hèn."]},
-{"t": "Cáo tật thị chúng", "g": "Thiền sư Mãn Giác, đời Lý", "cd": ["vothuong", "an"], "h": ["Xuân khứ bách hoa lạc,", "Xuân đáo bách hoa khai.", "Sự trục nhãn tiền quá,", "Lão tòng đầu thượng lai.", "Mạc vị xuân tàn hoa lạc tận,", "Đình tiền tạc dạ nhất chi mai."], "n": "Xuân đi trăm hoa rụng, xuân đến trăm hoa nở. Việc đời đuổi nhau qua trước mắt, tuổi già đến từ trên mái đầu. Đừng bảo xuân tàn thì hoa rụng hết: đêm qua, trước sân, còn một cành mai.", "id": "th2", "tho": 1},
-{"id": "pc27", "g": "Kinh Pháp Cú, kệ 27, phẩm Không Phóng Dật", "cd": ["tham", "niem"], "h": ["Chớ sống đời phóng dật,", "Chớ mê say dục lạc.", "Không phóng dật, thiền định,", "Đạt được an lạc lớn."]},
-{"id": "pc91", "g": "Kinh Pháp Cú, kệ 91, phẩm A-la-hán", "cd": ["niem"], "h": ["Tự sách tấn chánh niệm,", "Không thích cư xá nào,", "Như ngỗng trời rời ao,", "Bỏ sau mọi trú ẩn."]},
-{"id": "pc204", "g": "Kinh Pháp Cú, kệ 204, phẩm An Lạc", "cd": ["tham", "an"], "h": ["Không bệnh, lợi tối thượng,", "Biết đủ, tiền tối thượng.", "Thành tín đối với nhau,", "Là bà con tối thượng,", "Niết-bàn, lạc tối thượng."]},
-{"id": "pc59", "g": "Kinh Pháp Cú, kệ 59, phẩm Hoa", "cd": ["lanh"], "h": ["Cũng vậy giữa quần sanh,", "Uế nhiễm, mù, phàm tục,", "Đệ tử bậc Chánh Giác,", "Sáng ngời với Tuệ Tri."]},
-{"id": "pc32", "g": "Kinh Pháp Cú, kệ 32, phẩm Không Phóng Dật", "cd": ["niem"], "h": ["Vui thích không phóng dật,", "Tỳ-kheo sợ phóng dật,", "Không thể bị thối đọa,", "Nhất định gần Niết-bàn."]},
-{"id": "pc270", "g": "Kinh Pháp Cú, kệ 270, phẩm Pháp Trụ", "cd": ["lanh"], "h": ["Còn sát hại sinh linh,", "Đâu được gọi Hiền thánh.", "Không hại mọi hữu tình,", "Mới được gọi Hiền thánh."]},
-{"id": "pc199", "g": "Kinh Pháp Cú, kệ 199, phẩm An Lạc", "cd": ["an"], "h": ["Vui thay, chúng ta sống,", "Không rộn giữa rộn ràng;", "Giữa những người rộn ràng,", "Ta sống, không rộn ràng."]},
-{"id": "pc129", "g": "Kinh Pháp Cú, kệ 129, phẩm Hình Phạt", "cd": ["san"], "h": ["Mọi người sợ hình phạt,", "Mọi người sợ tử vong.", "Lấy mình làm ví dụ", "Không giết, không bảo giết."]},
-{"id": "pc143", "g": "Kinh Pháp Cú, kệ 143, phẩm Hình Phạt", "cd": ["niem"], "h": ["Thật khó tìm ở đời,", "Người biết thẹn, tự chế,", "Biết tránh né chỉ trích", "Như ngựa hiền tránh roi."]},
-{"id": "pc277", "g": "Kinh Pháp Cú, kệ 277, phẩm Ðạo", "cd": ["vothuong"], "h": ["Tất cả hành vô thường", "Với Tuệ, quán thấy vậy", "Đau khổ được nhàm chán:", "Chính con đường thanh tịnh."]},
-{"id": "pc387", "g": "Kinh Pháp Cú, kệ 387, phẩm Bà-la-môn", "cd": ["an"], "h": ["Mặt trời sáng ban ngày,", "Mặt trăng sáng ban đêm.", "Khí giới sáng Sát-lỵ,", "Thiền định sáng Phạm chí.", "Còn hào quang đức Phật,", "Chói sáng cả ngày đêm."]},
-{"id": "pc35", "g": "Kinh Pháp Cú, kệ 35, phẩm Tâm", "cd": ["niem"], "h": ["Khó nắm giữ, khinh động,", "Theo các dục quay cuồng.", "Lành thay, điều phục tâm;", "Tâm điều, an lạc đến."]},
-{"id": "pc183", "g": "Kinh Pháp Cú, kệ 183, phẩm Phật-đà", "cd": ["lanh"], "h": ["Không làm mọi điều ác.", "Thành tựu các hạnh lành,", "Tâm ý giữ trong sạch,", "Chính lời chư Phật dạy."]},
-{"id": "pc88", "g": "Kinh Pháp Cú, kệ 88, phẩm Hiền Trí", "cd": ["tham"], "h": ["Hãy cầu vui Niết-bàn,", "Bỏ dục, không sở hữu,", "Kẻ trí tự rửa sạch,", "Cấu uế từ nội tâm."]},
-{"id": "pc166", "g": "Kinh Pháp Cú, kệ 166, phẩm Tự Ngã", "cd": ["lanh"], "h": ["Dầu lợi người bao nhiêu,", "Chớ quên phần tư lợi,", "Nhờ thắng trí tư lợi.", "Hãy chuyên tâm lợi mình."]},
-{"t": "Xuân vãn", "g": "Phật hoàng Trần Nhân Tông", "cd": ["vothuong", "an"], "h": ["Niên thiếu hà tằng liễu sắc không,", "Nhất xuân tâm tại bách hoa trung.", "Như kim khám phá đông hoàng diện,", "Thiền bản bồ đoàn khán trụy hồng."], "n": "Thuở trẻ nào đã hiểu lẽ sắc không, mỗi độ xuân về lòng gửi cả vào trăm hoa. Nay đã nhìn rõ mặt chúa xuân rồi, ngồi trên bồ đoàn, lặng xem cánh hồng rơi.", "id": "th4", "tho": 1},
-{"id": "pc112", "g": "Kinh Pháp Cú, kệ 112, phẩm Ngàn", "cd": ["si"], "h": ["Ai sống một trăm năm,", "Lười nhác không tin tấn,", "Tốt hơn sống một ngày", "Tinh tấn tận sức mình."]},
+{"id": "pc19", "g": "Kinh Pháp Cú, kệ 19, phẩm Song Yếu", "cd": ["lanh"], "h": ["Nếu người nói nhiều kinh,", "Không hành trì, phóng dật;", "Như kẻ chăn bò người,", "Không phần Sa môn hạnh."]},
+{"id": "pc20", "g": "Kinh Pháp Cú, kệ 20, phẩm Song Yếu", "cd": ["lanh"], "h": ["Dầu nói ít kinh điển,", "Nhưng hành pháp, tùy pháp,", "Từ bỏ tham, sân, si,", "Tĩnh giác, tâm giải thoát,", "Không chấp thủ hai đời,", "Dự phần Sa môn hạnh."]},
+{"id": "pc21", "g": "Kinh Pháp Cú, kệ 21, phẩm Không Phóng Dật", "cd": ["niem"], "h": ["Không phóng dật, đường sống,", "Phóng dật là đường chết.", "Không phóng dật, không chết,", "Phóng dật như chết rồi."]},
+{"id": "pc22", "g": "Kinh Pháp Cú, kệ 22, phẩm Không Phóng Dật", "cd": ["niem"], "h": ["Biết rõ sai biệt ấy,", "Người trí không phóng dật,", "Hoan hỷ, không phóng dật,", "An vui hạnh bậc Thánh."]},
+{"id": "pc23", "g": "Kinh Pháp Cú, kệ 23, phẩm Không Phóng Dật", "cd": ["niem"], "h": ["Người hằng tu thiền định,", "Thường kiên trì tinh tấn.", "Bậc trí hưởng Niết-bàn,", "Đạt an tịnh vô thượng."]},
 {"id": "pc24", "g": "Kinh Pháp Cú, kệ 24, phẩm Không Phóng Dật", "cd": ["niem"], "h": ["Nỗ lực, giữ chánh niệm,", "Tịnh hạnh, hành thận trọng", "Tự điều, sống theo pháp,", "Ai sống không phóng dật,", "Tiếng lành ngày tăng trưởng."]},
-{"id": "pc63", "g": "Kinh Pháp Cú, kệ 63, phẩm Ngu", "cd": ["si"], "h": ["Người ngu nghĩ mình ngu,", "Nhờ vậy thành có trí.", "Người ngu tưởng có trí,", "Thật xứng gọi chí ngu."]},
-{"id": "pc281", "g": "Kinh Pháp Cú, kệ 281, phẩm Ðạo", "cd": ["niem"], "h": ["Lời nói được thận trọng,", "Tâm tư khéo hộ phòng,", "Thân chớ làm điều ác", "Hãy giữ ba nghiệp tịnh,", "Chứng đạo thánh nhân dạy."]},
-{"id": "pc280", "g": "Kinh Pháp Cú, kệ 280, phẩm Ðạo", "cd": ["si"], "h": ["Khi cần, không nỗ lực,", "Tuy trẻ mạnh, nhưng lười", "Chí nhu nhược, biếng nhác.", "Với trí tuệ thụ động,", "Sao tìm được chánh đạo?"]},
-{"id": "pc41", "g": "Kinh Pháp Cú, kệ 41, phẩm Tâm", "cd": ["niem"], "h": ["Không bao lâu thân này,", "Sẽ nằm dài trên đất,", "Bị vất bỏ, vô thức,", "Như khúc cây vô dụng."]},
-{"id": "pc214", "g": "Kinh Pháp Cú, kệ 214, phẩm Hỷ Ái", "cd": ["tham"], "h": ["Hỷ ái sinh sầu ưu,", "Hỷ ái sinh sợ hãi.", "Ai giải thoát hỷ ái,", "Không sầu, đâu sợ hãi?"]},
-{"id": "pc109", "g": "Kinh Pháp Cú, kệ 109, phẩm Ngàn", "cd": ["lanh"], "h": ["Thường tôn trọng, kính lễ", "Bậc kỳ lão trưởng thượng,", "Bốn pháp được tăng trưởng:", "Thọ, sắc, lạc, sức mạnh."]},
-{"id": "pc289", "g": "Kinh Pháp Cú, kệ 289, phẩm Ðạo", "cd": ["vothuong"], "h": ["Biết rõ ý nghĩa này,", "Bậc trí lo trì giới,", "Mau lẹ làm thanh tịnh,", "Con đường đến Niết bàn."]},
-{"id": "pc259", "g": "Kinh Pháp Cú, kệ 259, phẩm Pháp Trụ", "cd": ["si"], "h": ["Không phải vì nói nhiều,", "Mới xứng danh trì pháp,", "Những ai tuy nghe ít,", "Nhưng thân hành đúng pháp,", "Không phóng túng chánh pháp,", "Mới xứng danh trì pháp."]},
-{"id": "pc124", "g": "Kinh Pháp Cú, kệ 124, phẩm Ác", "cd": ["lanh"], "h": ["Bàn tay không thương tích,", "Có thể cầm thuốc độc.", "Không thương tích, tránh độc,", "Không làm, không có ác."]},
-{"id": "pc163", "g": "Kinh Pháp Cú, kệ 163, phẩm Tự Ngã", "cd": ["si"], "h": ["Dễ làm các điều ác,", "Dễ làm tự hại mình.", "Còn việc lành, việc tốt,", "Thật tối thượng khó làm."]},
-{"id": "pc290", "g": "Kinh Pháp Cú, kệ 290, phẩm Tạp Lục", "cd": ["tham"], "h": ["Nhờ từ bỏ lạc nhỏ,", "Thấy được lạc lớn hơn,", "Bậc trí bỏ lạc nhỏ,", "Thấy được lạc lớn hơn."]},
-{"id": "pc332", "g": "Kinh Pháp Cú, kệ 332, phẩm Voi", "cd": ["lanh"], "h": ["Vui thay, hiếu kính mẹ,", "Vui thay, hiếu kính cha,", "Vui thay, kính Sa-môn,", "Vui thay, kính Hiền Thánh."]},
-{"id": "pc127", "g": "Kinh Pháp Cú, kệ 127, phẩm Ác", "cd": ["vothuong"], "h": ["Không trên trời, giữa biển,", "Không lánh vào động núi,", "Không chỗ nào trên đời,", "Trốn được quả ác nghiệp."]},
-{"t": "Nhịn một câu", "g": "Tục ngữ", "cd": ["san"], "h": ["Một câu nhịn,", "chín câu lành."], "id": "th18", "tho": 1},
-{"id": "pc54", "g": "Kinh Pháp Cú, kệ 54, phẩm Hoa", "cd": ["lanh"], "h": ["Hương các loại hoa thơm", "Không ngược bay chiều gió", "Nhưng hương người đức hạnh", "Ngược gió khắp tung bay", "Chỉ có bậc chân nhân", "Toả khắp mọi phương trời."]},
-{"id": "pc132", "g": "Kinh Pháp Cú, kệ 132, phẩm Hình Phạt", "cd": ["san"], "h": ["Chúng sanh cầu an lạc,", "Không dùng trượng hại người,", "Để tìm lạc cho mình,", "Đời sau hưởng được lạc."]},
-{"id": "pc159", "g": "Kinh Pháp Cú, kệ 159, phẩm Tự Ngã", "cd": ["lanh"], "h": ["Hãy tự làm cho mình,", "Như điều mình dạy người.", "Khéo tự điều, điều người,", "Khó thay tự điều phục!"]},
-{"id": "pc71", "g": "Kinh Pháp Cú, kệ 71, phẩm Ngu", "cd": ["si"], "h": ["Nghiệp ác đã được làm,", "Như sữa, không đông ngay,", "Cháy ngầm theo kẻ ngu,", "Như lửa tro che đậy."]},
-{"id": "pc117", "g": "Kinh Pháp Cú, kệ 117, phẩm Ác", "cd": ["lanh"], "h": ["Nếu người làm điều ác,", "Chớ tiếp tục làm thêm.", "Chớ ước muốn điều ác,", "Chứa ác, tất chịu khổ."]},
-{"id": "pc321", "g": "Kinh Pháp Cú, kệ 321, phẩm Voi", "cd": ["san"], "h": ["Voi luyện, đưa dự hội,", "Ngựa luyện, được vua cưỡi,", "Người luyện, bậc tối thượng", "Chịu đựng mọi phỉ báng."]},
-{"id": "pc115", "g": "Kinh Pháp Cú, kệ 115, phẩm Ngàn", "cd": ["si"], "h": ["Ai sống một trăm năm,", "Không thấy Pháp Tối thượng,", "Tốt hơn sống một ngày,", "Thấy được Pháp Tối thượng."]},
-{"id": "pc336", "g": "Kinh Pháp Cú, kệ 336, phẩm Tham Ái", "cd": ["tham"], "h": ["Ai sống trong đời này", "Ái dục được hàng phục", "Sầu rơi khỏi người ấy", "Như giọt nước lá sen."]},
-{"id": "pc258", "g": "Kinh Pháp Cú, kệ 258, phẩm Pháp Trụ", "cd": ["si"], "h": ["Không phải vì nói nhiều,", "Mới xứng danh bậc trí.", "An ổn, không oán sợ.", "Thật đáng gọi bậc Trí."]},
-{"id": "pc409", "g": "Kinh Pháp Cú, kệ 409, phẩm Bà-la-môn", "cd": ["lanh"], "h": ["Ở đời, vật dài, ngắn,", "Nhỏ, lớn, đẹp hay xấu", "Phàm không cho không lấy,", "Ta gọi Bà-la-môn."]},
-{"id": "pc174", "g": "Kinh Pháp Cú, kệ 174, phẩm Thế Gian", "cd": ["si"], "h": ["Đời này thật mù quáng,", "Ít kẻ thấy rõ ràng.", "Như chim thoát khỏi lưới,", "Rất ít đi thiên giới."]},
-{"id": "pc77", "g": "Kinh Pháp Cú, kệ 77, phẩm Hiền Trí", "cd": ["lanh"], "h": ["Những người hay khuyên dạy,", "Ngăn người khác làm ác,", "Được người hiền kính yêu,", "Bị người ác không thích."]},
-{"id": "pc145", "g": "Kinh Pháp Cú, kệ 145, phẩm Hình Phạt", "cd": ["niem"], "h": ["Người trị thủy dẫn nước,", "Kẻ làm tên nắn tên,", "Người thợ mộc uốn ván,", "Bậc tự điều, điều thân."]},
-{"id": "pc369", "g": "Kinh Pháp Cú, kệ 369, phẩm Tỳ-kheo", "cd": ["tham", "san"], "h": ["Tỳ-kheo, tát thuyền này,", "Thuyền không, nhẹ đi mau.", "Trừ tham, diệt sân hận,", "Tất chứng đạt Niết-bàn."]},
-{"id": "pc330", "g": "Kinh Pháp Cú, kệ 330, phẩm Voi", "cd": ["si"], "h": ["Tốt hơn sống một mình,", "Không người ngu kết bạn.", "Độc thân, không ác hạnh", "Sống vô tư vô lự,", "Như voi sống rừng voi."]},
-{"t": "Kệ của ngài Thần Tú", "g": "Kinh Pháp Bảo Đàn", "cd": ["niem"], "h": ["Thân thị bồ đề thụ,", "Tâm như minh kính đài.", "Thời thời cần phất thức,", "Vật sử nhạ trần ai."], "n": "Thân là cây bồ đề, tâm như đài gương sáng. Luôn luôn siêng lau chùi, đừng để bám bụi trần.", "id": "th6", "tho": 1},
-{"id": "pc225", "g": "Kinh Pháp Cú, kệ 225, phẩm Phẫn Nộ", "cd": ["san", "an"], "h": ["Bậc hiền không hại ai,", "Thân thường được chế ngự", "Đạt được cảnh bất tử,", "Đến đây, không ưu sầu."]},
-{"id": "pc363", "g": "Kinh Pháp Cú, kệ 363, phẩm Tỳ-kheo", "cd": ["lanh"], "h": ["Tỳ-kheo chế ngự miệng,", "Vừa lời, không cống cao,", "Khi trình bày pháp nghĩa,", "Lời lẽ dịu ngọt ngào."]},
-{"id": "pc305", "g": "Kinh Pháp Cú, kệ 305, phẩm Tạp Lục", "cd": ["niem"], "h": ["Ai ngồi nằm một mình,", "Độc hành không buồn chán,", "Tự điều phục một mình", "Sống thoải mái rừng sâu."]},
-{"id": "pc265", "g": "Kinh Pháp Cú, kệ 265, phẩm Pháp Trụ", "cd": ["an"], "h": ["Ai lắng dịu hoàn toàn,", "Các điều ác lớn nhỏ,", "Vì lắng dịu ác pháp,", "Được gọi là Sa-môn."]},
-{"id": "pc368", "g": "Kinh Pháp Cú, kệ 368, phẩm Tỳ-kheo", "cd": ["lanh"], "h": ["Tỳ-kheo trú Từ Bi,", "Tín thành giáo Pháp Phật,", "Chứng cảnh giới tịch tỉnh.", "Các hạnh an tịnh lạc."]},
-{"id": "pc85", "g": "Kinh Pháp Cú, kệ 85, phẩm Hiền Trí", "cd": ["vothuong"], "h": ["Ít người giữa nhân loại,", "Đến được bờ bên kia", "Còn số người còn lại,", "Xuôi ngược chạy bờ này."]},
+{"id": "pc25", "g": "Kinh Pháp Cú, kệ 25, phẩm Không Phóng Dật", "cd": ["niem"], "h": ["Nỗ lực, không phóng dật,", "Tự điều, khéo chế ngự.", "Bậc trí xây hòn đảo,", "Nước lụt khó ngập tràn."]},
 {"id": "pc26", "g": "Kinh Pháp Cú, kệ 26, phẩm Không Phóng Dật", "cd": ["niem"], "h": ["Chúng ngu si, thiếu trí,", "Chuyên sống đời phóng dật.", "Người trí, không phóng dật,", "Như giữ tài sản quý."]},
-{"id": "pc102", "g": "Kinh Pháp Cú, kệ 102, phẩm Ngàn", "cd": ["lanh"], "h": ["Dầu nói trăm câu kệ", "Nhưng không gì lợi ích", "Tốt hơn một câu Pháp,", "Nghe xong, được tịnh lạc."]},
-{"id": "pc227", "g": "Kinh Pháp Cú, kệ 227, phẩm Phẫn Nộ", "cd": ["san"], "h": ["A-tu-la, nên biết,", "Xưa vậy, nay cũng vậy,", "Ngồi im, bị người chê,", "Nói nhiều, bị người chê,", "Nói vừa phải, bị chê.", "Làm người không bị chê,", "Thật khó tìm ở đời."]},
-{"id": "pc116", "g": "Kinh Pháp Cú, kệ 116, phẩm Ác", "cd": ["lanh"], "h": ["Hãy gấp làm điều lành,", "Ngăn tâm làm điều ác.", "Ai chậm làm việc lành,", "Ý ưa thích việc ác."]},
-{"id": "pc221", "g": "Kinh Pháp Cú, kệ 221, phẩm Phẫn Nộ", "cd": ["san"], "h": ["Bỏ phẫn nộ, ly mạn,", "Vượt qua mọi kiết sử,", "Không chấp trước danh sắc.", "Khổ không theo vô sản."]},
+{"id": "pc27", "g": "Kinh Pháp Cú, kệ 27, phẩm Không Phóng Dật", "cd": ["tham", "niem"], "h": ["Chớ sống đời phóng dật,", "Chớ mê say dục lạc.", "Không phóng dật, thiền định,", "Đạt được an lạc lớn."]},
 {"id": "pc28", "g": "Kinh Pháp Cú, kệ 28, phẩm Không Phóng Dật", "cd": ["niem"], "h": ["Người trí dẹp phóng dật,", "Với hạnh không phóng dật,", "Leo lầu cao trí tuệ,", "Không sầu, nhìn khổ sầu,", "Bậc trí đứng núi cao,", "Nhìn kẻ ngu, đất bằng."]},
-{"id": "pc213", "g": "Kinh Pháp Cú, kệ 213, phẩm Hỷ Ái", "cd": ["tham"], "h": ["Ái luyến sinh sầu ưu,", "Ái luyến sinh sợ hãi.", "Ai giải thoát ái luyến", "Không sầu, đâu sợ hãi?"]},
-{"id": "pc233", "g": "Kinh Pháp Cú, kệ 233, phẩm Phẫn Nộ", "cd": ["san"], "h": ["Giữ ý đừng phẫn nộ,", "Phòng ý, khéo bảo vệ,", "Từ bỏ ý nghĩ ác,", "Với ý, nghĩ hạnh lành."]},
-{"id": "pc98", "g": "Kinh Pháp Cú, kệ 98, phẩm A-la-hán", "cd": ["an"], "h": ["Làng mạc hay rừng núi", "Thung lũng hay đồi cao,", "La-hán trú chỗ nào,", "Đất ấy thật khả ái."]},
-{"t": "Lửa trong lòng", "g": "Hàn Sơn, đời Đường", "cd": ["san"], "h": ["Sân thị tâm trung hỏa,", "Năng thiêu công đức lâm.", "Dục hành Bồ Tát đạo,", "Nhẫn nhục hộ chân tâm."], "n": "Giận là ngọn lửa trong lòng, đốt cháy được cả rừng công đức. Muốn đi trên đường Bồ Tát, hãy lấy nhẫn nhục mà giữ lòng chân thật.", "id": "th9", "tho": 1},
+{"id": "pc29", "g": "Kinh Pháp Cú, kệ 29, phẩm Không Phóng Dật", "cd": ["niem"], "h": ["Tinh cần giữa phóng dật,", "Tỉnh thức giữa quần mê.", "Người trí như ngựa phi,", "Bỏ sau con ngựa hèn."]},
+{"id": "pc31", "g": "Kinh Pháp Cú, kệ 31, phẩm Không Phóng Dật", "cd": ["niem"], "h": ["Vui thích không phóng dật,", "Tỳ-kheo sợ phóng dật,", "Bước tới như lửa hừng,", "Thiêu kiết sử lớn nhỏ."]},
+{"id": "pc32", "g": "Kinh Pháp Cú, kệ 32, phẩm Không Phóng Dật", "cd": ["niem"], "h": ["Vui thích không phóng dật,", "Tỳ-kheo sợ phóng dật,", "Không thể bị thối đọa,", "Nhất định gần Niết-bàn."]},
+{"id": "pc33", "g": "Kinh Pháp Cú, kệ 33, phẩm Tâm", "cd": ["niem"], "h": ["Tâm hoảng hốt giao động,", "Khó hộ trì, khó nhiếp,", "Người trí làm tâm thẳng,", "Như thợ tên, làm tên."]},
+{"id": "pc34", "g": "Kinh Pháp Cú, kệ 34, phẩm Tâm", "cd": ["niem"], "h": ["Như cá quăng lên bờ,", "Vất ra ngoài thủy giới;", "Tâm này vùng vẫy mạnh,", "Hãy đoạn thế lực Ma."]},
+{"id": "pc35", "g": "Kinh Pháp Cú, kệ 35, phẩm Tâm", "cd": ["niem"], "h": ["Khó nắm giữ, khinh động,", "Theo các dục quay cuồng.", "Lành thay, điều phục tâm;", "Tâm điều, an lạc đến."]},
+{"id": "pc36", "g": "Kinh Pháp Cú, kệ 36, phẩm Tâm", "cd": ["niem"], "h": ["Tâm khó thấy, tế nhị,", "Theo các dục quay cuồng.", "Người trí phòng hộ tâm,", "Tâm hộ, an lạc đến."]},
+{"id": "pc37", "g": "Kinh Pháp Cú, kệ 37, phẩm Tâm", "cd": ["niem"], "h": ["Chạy xa, sống một mình,", "Không thân, ẩn hang sâu,", "Ai điều phục được tâm,", "Thoát khỏi Ma trói buộc."]},
+{"id": "pc38", "g": "Kinh Pháp Cú, kệ 38, phẩm Tâm", "cd": ["niem"], "h": ["Ai tâm không an trú,", "Không biết chân diệu pháp,", "Tịnh tín bị rúng động,", "Trí tuệ không viên thành."]},
+{"id": "pc39", "g": "Kinh Pháp Cú, kệ 39, phẩm Tâm", "cd": ["niem"], "h": ["Tâm không đầy tràn dục,", "Tâm không (hận) công phá,", "Đoạn tuyệt mọi thiện ác,", "Kẻ tỉnh không sợ hãi."]},
+{"id": "pc40", "g": "Kinh Pháp Cú, kệ 40, phẩm Tâm", "cd": ["niem"], "h": ["Biết thân như đồ gốm,", "Trú tâm như thành trì,", "Chống Ma với gươm trí;", "Giữ chiến thắng không tham"]},
+{"id": "pc41", "g": "Kinh Pháp Cú, kệ 41, phẩm Tâm", "cd": ["niem"], "h": ["Không bao lâu thân này,", "Sẽ nằm dài trên đất,", "Bị vất bỏ, vô thức,", "Như khúc cây vô dụng."]},
+{"id": "pc42", "g": "Kinh Pháp Cú, kệ 42, phẩm Tâm", "cd": ["niem"], "h": ["Kẻ thù hại kẻ thù,", "Oan gia hại oan gia,", "Không bằng tâm hướng tà,", "Gây ác cho tự thân."]},
+{"id": "pc43", "g": "Kinh Pháp Cú, kệ 43, phẩm Tâm", "cd": ["niem"], "h": ["Điều mẹ cha bà con,", "Không có thể làm được,", "Tâm hướng chánh làm được", "Làm được tốt đẹp hơn."]},
+{"id": "pc46", "g": "Kinh Pháp Cú, kệ 46, phẩm Hoa", "cd": ["vothuong"], "h": ["Biết thân như bọt nước,", "Ngộ thân là như huyễn,", "Bẻ tên hoa của Ma,", "Vượt tầm mắt Thần chết."]},
+{"id": "pc47", "g": "Kinh Pháp Cú, kệ 47, phẩm Hoa", "cd": ["tham"], "h": ["Người nhặt các loại hoa,", "Ý đắm say, tham nhiễm,", "Bị Thần chết mang đi,", "Như lụt trôi làng ngủ."]},
+{"id": "pc48", "g": "Kinh Pháp Cú, kệ 48, phẩm Hoa", "cd": ["vothuong"], "h": ["Người nhặt các loại hoa,", "Ý đắm say, tham nhiễm,", "Các dục chưa thỏa mãn,", "Đã bị chết chinh phục."]},
+{"id": "pc49", "g": "Kinh Pháp Cú, kệ 49, phẩm Hoa", "cd": ["lanh"], "h": ["Như ong đến với hoa,", "Không hại sắc và hương,", "Che chở hoa, lấy nhụy.", "Bậc Thánh đi vào làng."]},
+{"id": "pc50", "g": "Kinh Pháp Cú, kệ 50, phẩm Hoa", "cd": ["san", "lanh"], "h": ["Không nên nhìn lỗi người,", "Người làm hay không làm.", "Nên nhìn tự chính mình,", "Có làm hay không làm."]},
+{"id": "pc51", "g": "Kinh Pháp Cú, kệ 51, phẩm Hoa", "cd": ["lanh"], "h": ["Như bông hoa tươi đẹp,", "Có sắc nhưng không hương.", "Cũng vậy, lời khéo nói,", "Không làm, không kết quả."]},
+{"id": "pc52", "g": "Kinh Pháp Cú, kệ 52, phẩm Hoa", "cd": ["lanh"], "h": ["Như bông hoa tươi đẹp,", "Có sắc lại thêm hương;", "Cũng vậy, lời khéo nói,", "Có làm, có kết quả."]},
+{"id": "pc53", "g": "Kinh Pháp Cú, kệ 53, phẩm Hoa", "cd": ["lanh"], "h": ["Như từ một đống hoa,", "Nhiều tràng hoa được kết.", "Cũng vậy, thân sanh tử,", "Làm được nhiều thiện sự."]},
+{"id": "pc54", "g": "Kinh Pháp Cú, kệ 54, phẩm Hoa", "cd": ["lanh"], "h": ["Hương các loại hoa thơm", "Không ngược bay chiều gió", "Nhưng hương người đức hạnh", "Ngược gió khắp tung bay", "Chỉ có bậc chân nhân", "Toả khắp mọi phương trời."]},
+{"id": "pc55", "g": "Kinh Pháp Cú, kệ 55, phẩm Hoa", "cd": ["lanh"], "h": ["Hoa chiên đàn, già la,", "Hoa sen, hoa vũ quý.", "Giữa những hương hoa ấy,", "Giới hương là vô thượng."]},
+{"id": "pc56", "g": "Kinh Pháp Cú, kệ 56, phẩm Hoa", "cd": ["lanh"], "h": ["Ít giá trị hương này,", "Hương già la, chiên đàn;", "Chỉ hương người đức hạnh,", "Tối thượng tỏa Thiên giới."]},
+{"id": "pc58", "g": "Kinh Pháp Cú, kệ 58, phẩm Hoa", "cd": ["lanh"], "h": ["Như giữa đống rác nhớp,", "Quăng bỏ trên đường lớn,", "Chỗ ấy hoa sen nở,", "Thơm sạch, đẹp ý người."]},
+{"id": "pc59", "g": "Kinh Pháp Cú, kệ 59, phẩm Hoa", "cd": ["lanh"], "h": ["Cũng vậy giữa quần sanh,", "Uế nhiễm, mù, phàm tục,", "Đệ tử bậc Chánh Giác,", "Sáng ngời với Tuệ Tri."]},
+{"id": "pc60", "g": "Kinh Pháp Cú, kệ 60, phẩm Ngu", "cd": ["si"], "h": ["Đêm dài cho kẻ thức,", "Đường dài cho kẻ mệt,", "Luân hồi dài, kẻ ngu,", "Không biết chơn diệu pháp."]},
+{"id": "pc61", "g": "Kinh Pháp Cú, kệ 61, phẩm Ngu", "cd": ["si"], "h": ["Tìm không được bạn đường,", "Hơn mình hay bằng mình,", "Thà quyết sống một mình,", "Không làm bạn kẻ ngu."]},
+{"id": "pc62", "g": "Kinh Pháp Cú, kệ 62, phẩm Ngu", "cd": ["tham", "vothuong"], "h": ["“Con tôi, tài sản tôi”,", "Người ngu sanh ưu não,", "Tự ta, ta không có,", "Con đâu, tài sản đâu?"]},
+{"id": "pc63", "g": "Kinh Pháp Cú, kệ 63, phẩm Ngu", "cd": ["si"], "h": ["Người ngu nghĩ mình ngu,", "Nhờ vậy thành có trí.", "Người ngu tưởng có trí,", "Thật xứng gọi chí ngu."]},
+{"id": "pc64", "g": "Kinh Pháp Cú, kệ 64, phẩm Ngu", "cd": ["si"], "h": ["Người ngu, dầu trọn đời,", "Thân cận người có trí,", "Không biết được Chánh pháp,", "Như muỗng với vị canh."]},
+{"id": "pc65", "g": "Kinh Pháp Cú, kệ 65, phẩm Ngu", "cd": ["si"], "h": ["Người trí, dù một khắc,", "Thân cận người có trí,", "Biết ngay chân diệu pháp,", "Như lưỡi với vị canh."]},
+{"id": "pc66", "g": "Kinh Pháp Cú, kệ 66, phẩm Ngu", "cd": ["si"], "h": ["Người ngu si thiếu trí,", "Tự ngã thành kẻ thù.", "Làm các nghiệp không thiện,", "Phải chịu quả đắng cay."]},
+{"id": "pc67", "g": "Kinh Pháp Cú, kệ 67, phẩm Ngu", "cd": ["lanh"], "h": ["Nghiệp làm không chánh thiện,", "Làm rồi sanh ăn năn,", "Mặt nhuốm lệ, khóc than,", "Lãnh chịu quả dị thục."]},
+{"id": "pc68", "g": "Kinh Pháp Cú, kệ 68, phẩm Ngu", "cd": ["lanh"], "h": ["Và nghiệp làm chánh thiện,", "Làm rồi không ăn năn,", "Hoan hỷ, ý đẹp lòng,", "Hưởng thọ quả dị thục."]},
+{"id": "pc69", "g": "Kinh Pháp Cú, kệ 69, phẩm Ngu", "cd": ["si"], "h": ["Người ngu nghĩ là ngọt,", "Khi ác chưa chín muồi;", "Ác nghiệp chín muồi rồi,", "Người ngu chịu khổ đau."]},
+{"id": "pc71", "g": "Kinh Pháp Cú, kệ 71, phẩm Ngu", "cd": ["si"], "h": ["Nghiệp ác đã được làm,", "Như sữa, không đông ngay,", "Cháy ngầm theo kẻ ngu,", "Như lửa tro che đậy."]},
+{"id": "pc76", "g": "Kinh Pháp Cú, kệ 76, phẩm Hiền Trí", "cd": ["lanh"], "h": ["Nếu thấy bậc hiền trí,", "Chỉ lỗi và khiển trách,", "Như chỉ chỗ chôn vàng", "Hãy thân cận người trí!", "Thân cận người như vậy,", "Chỉ tốt hơn, không xấu."]},
+{"id": "pc77", "g": "Kinh Pháp Cú, kệ 77, phẩm Hiền Trí", "cd": ["lanh"], "h": ["Những người hay khuyên dạy,", "Ngăn người khác làm ác,", "Được người hiền kính yêu,", "Bị người ác không thích."]},
+{"id": "pc78", "g": "Kinh Pháp Cú, kệ 78, phẩm Hiền Trí", "cd": ["lanh"], "h": ["Chớ thân với bạn ác,", "Chớ thân kẻ tiểu nhân.", "Hãy thân người bạn lành,", "Hãy thân bậc thượng nhân."]},
+{"id": "pc79", "g": "Kinh Pháp Cú, kệ 79, phẩm Hiền Trí", "cd": ["lanh"], "h": ["Pháp hỷ đem an lạc,", "Với tâm tư thuần tịnh;", "Người trí thường hoan hỷ,", "Với pháp bậc Thánh thuyết."]},
+{"id": "pc80", "g": "Kinh Pháp Cú, kệ 80, phẩm Hiền Trí", "cd": ["niem"], "h": ["Người trị thủy dẫn nước,", "Kẻ làm tên nắn tên,", "Người thợ mộc uốn gỗ,", "Bậc trí nhiếp tự thân."]},
+{"id": "pc81", "g": "Kinh Pháp Cú, kệ 81, phẩm Hiền Trí", "cd": ["san"], "h": ["Như đá tảng kiên cố,", "Không gió nào giao động,", "Cũng vậy, giữa khen chê,", "Người trí không giao động."]},
+{"id": "pc82", "g": "Kinh Pháp Cú, kệ 82, phẩm Hiền Trí", "cd": ["an"], "h": ["Như hồ nước sâu thẳm,", "Trong sáng, không khuấy đục,", "Cũng vậy, nghe chánh pháp,", "Người trí hưởng tịnh lạc."]},
+{"id": "pc83", "g": "Kinh Pháp Cú, kệ 83, phẩm Hiền Trí", "cd": ["an"], "h": ["Người hiền bỏ tất cả,", "Người lành không bàn dục,", "Dầu cảm thọ lạc khổ,", "Bậc trí không vui buồn."]},
+{"id": "pc85", "g": "Kinh Pháp Cú, kệ 85, phẩm Hiền Trí", "cd": ["vothuong"], "h": ["Ít người giữa nhân loại,", "Đến được bờ bên kia", "Còn số người còn lại,", "Xuôi ngược chạy bờ này."]},
+{"id": "pc88", "g": "Kinh Pháp Cú, kệ 88, phẩm Hiền Trí", "cd": ["tham"], "h": ["Hãy cầu vui Niết-bàn,", "Bỏ dục, không sở hữu,", "Kẻ trí tự rửa sạch,", "Cấu uế từ nội tâm."]},
+{"id": "pc89", "g": "Kinh Pháp Cú, kệ 89, phẩm Hiền Trí", "cd": ["an"], "h": ["Những ai với chánh tâm,", "Khéo tu tập giác chi,", "Từ bỏ mọi ái nhiễm,", "Hoan hỷ không chấp thủ.", "Không lậu hoặc, sáng chói,", "Sống tịch tịnh ở đời."]},
+{"id": "pc90", "g": "Kinh Pháp Cú, kệ 90, phẩm A-la-hán", "cd": ["an"], "h": ["Đích đã đến, không sầu,", "Giải thoát ngoài tất cả,", "Đoạn trừ mọi buộc ràng,", "Vị ấy không nhiệt não."]},
+{"id": "pc91", "g": "Kinh Pháp Cú, kệ 91, phẩm A-la-hán", "cd": ["niem"], "h": ["Tự sách tấn chánh niệm,", "Không thích cư xá nào,", "Như ngỗng trời rời ao,", "Bỏ sau mọi trú ẩn."]},
 {"id": "pc94", "g": "Kinh Pháp Cú, kệ 94, phẩm A-la-hán", "cd": ["an"], "h": ["Ai nhiếp phục các căn,", "Như đánh xe điều ngự,", "Mạn trừ, lậu hoặc dứt,", "Người vậy, Chư Thiên mến."]},
+{"id": "pc95", "g": "Kinh Pháp Cú, kệ 95, phẩm A-la-hán", "cd": ["san"], "h": ["Như đất không hiềm hận,", "Như cột trụ kiên trì,", "Như hồ, không bùn nhơ,", "Không luân hồi, vị ấy."]},
+{"id": "pc96", "g": "Kinh Pháp Cú, kệ 96, phẩm A-la-hán", "cd": ["an"], "h": ["Người tâm ý an tịnh,", "Lời an, nghiệp cũng an,", "Chánh trí, chơn giải thoát,", "Tịnh lạc là vị ấy."]},
+{"id": "pc98", "g": "Kinh Pháp Cú, kệ 98, phẩm A-la-hán", "cd": ["an"], "h": ["Làng mạc hay rừng núi", "Thung lũng hay đồi cao,", "La-hán trú chỗ nào,", "Đất ấy thật khả ái."]},
+{"id": "pc99", "g": "Kinh Pháp Cú, kệ 99, phẩm A-la-hán", "cd": ["an"], "h": ["Khả ái thay núi rừng,", "Chỗ người phàm không ưa,", "Vị ly tham ưa thích,", "Vì không tìm dục lạc."]},
+{"id": "pc100", "g": "Kinh Pháp Cú, kệ 100, phẩm Ngàn", "cd": ["lanh"], "h": ["Dầu nói ngàn ngàn lời,", "Nhưng không gì lợi ích,", "Tốt hơn một câu nghĩa,", "Nghe xong, được tịnh lạc."]},
+{"id": "pc101", "g": "Kinh Pháp Cú, kệ 101, phẩm Ngàn", "cd": ["si"], "h": ["Dầu nói ngàn câu kệ", "Nhưng không gì lợi ích,", "Tốt hơn nói một câu,", "Nghe xong, được tịnh lạc."]},
+{"id": "pc102", "g": "Kinh Pháp Cú, kệ 102, phẩm Ngàn", "cd": ["lanh"], "h": ["Dầu nói trăm câu kệ", "Nhưng không gì lợi ích", "Tốt hơn một câu Pháp,", "Nghe xong, được tịnh lạc."]},
+{"id": "pc103", "g": "Kinh Pháp Cú, kệ 103, phẩm Ngàn", "cd": ["niem"], "h": ["Dầu tại bãi chiến trường", "Thắng ngàn ngàn quân địch,", "Tự thắng mình tốt hơn,", "Thật chiến thắng tối thượng."]},
+{"id": "pc104", "g": "Kinh Pháp Cú, kệ 104, phẩm Ngàn", "cd": ["niem"], "h": ["Tự thắng, tốt đẹp hơn,", "Hơn chiến thắng người khác.", "Người khéo điều phục mình,", "Thường sống tự chế ngự."]},
+{"id": "pc109", "g": "Kinh Pháp Cú, kệ 109, phẩm Ngàn", "cd": ["lanh"], "h": ["Thường tôn trọng, kính lễ", "Bậc kỳ lão trưởng thượng,", "Bốn pháp được tăng trưởng:", "Thọ, sắc, lạc, sức mạnh."]},
+{"id": "pc110", "g": "Kinh Pháp Cú, kệ 110, phẩm Ngàn", "cd": ["si"], "h": ["Dầu sống một trăm năm,", "Ác giới, không thiền định,", "Tốt hơn sống một ngày,", "Trì giới, tu thiền định."]},
+{"id": "pc111", "g": "Kinh Pháp Cú, kệ 111, phẩm Ngàn", "cd": ["si"], "h": ["Ai sống một trăm năm,", "Ác tuệ, không thiền định.", "Tốt hơn sống một ngày,", "Có tuệ, tu thiền định."]},
+{"id": "pc112", "g": "Kinh Pháp Cú, kệ 112, phẩm Ngàn", "cd": ["si"], "h": ["Ai sống một trăm năm,", "Lười nhác không tin tấn,", "Tốt hơn sống một ngày", "Tinh tấn tận sức mình."]},
+{"id": "pc113", "g": "Kinh Pháp Cú, kệ 113, phẩm Ngàn", "cd": ["si", "vothuong"], "h": ["Ai sống một trăm năm,", "Không thấy pháp sinh diệt,", "Tốt hơn sống một ngày,", "Thấy được pháp sinh diệt."]},
+{"id": "pc114", "g": "Kinh Pháp Cú, kệ 114, phẩm Ngàn", "cd": ["si"], "h": ["Ai sống một trăm năm,", "Không thấy câu bất tử,", "Tốt hơn sống một ngày,", "Thấy được câu bất tử."]},
+{"id": "pc115", "g": "Kinh Pháp Cú, kệ 115, phẩm Ngàn", "cd": ["si"], "h": ["Ai sống một trăm năm,", "Không thấy Pháp Tối thượng,", "Tốt hơn sống một ngày,", "Thấy được Pháp Tối thượng."]},
+{"id": "pc116", "g": "Kinh Pháp Cú, kệ 116, phẩm Ác", "cd": ["lanh"], "h": ["Hãy gấp làm điều lành,", "Ngăn tâm làm điều ác.", "Ai chậm làm việc lành,", "Ý ưa thích việc ác."]},
+{"id": "pc117", "g": "Kinh Pháp Cú, kệ 117, phẩm Ác", "cd": ["lanh"], "h": ["Nếu người làm điều ác,", "Chớ tiếp tục làm thêm.", "Chớ ước muốn điều ác,", "Chứa ác, tất chịu khổ."]},
+{"id": "pc118", "g": "Kinh Pháp Cú, kệ 118, phẩm Ác", "cd": ["lanh"], "h": ["Nếu người làm điều thiện,", "Nên tiếp tục làm thêm.", "Hãy ước muốn điều thiện,", "Chứa thiện, được an lạc."]},
+{"id": "pc119", "g": "Kinh Pháp Cú, kệ 119, phẩm Ác", "cd": ["lanh"], "h": ["Người ác thấy là hiền.", "Khi ác chưa chín muồi,", "Khi ác nghiệp chín muồi,", "Người ác mới thấy ác."]},
 {"id": "pc120", "g": "Kinh Pháp Cú, kệ 120, phẩm Ác", "cd": ["lanh"], "h": ["Người hiền thấy là ác,", "Khi thiện chưa chín muồi,", "Khi thiện nghiệp chín muồi,", "Người hiền thấy là thiện."]},
 {"id": "pc121", "g": "Kinh Pháp Cú, kệ 121, phẩm Ác", "cd": ["si"], "h": ["Chớ chê khinh điều ác,", "Cho rằng “chưa đến mình”,", "Như nước nhỏ từng giọt,", "Rồi bình cũng đầy tràn.", "Người ngu chứa đầy ác", "Do chất chứa dần dần."]},
-{"id": "pc238", "g": "Kinh Pháp Cú, kệ 238, phẩm Cấu Uế", "cd": ["lanh"], "h": ["Hãy tự làm hòn đảo,", "Tinh cần gấp, sáng suốt.", "Trừ cấu uế, thanh tịnh,", "Chẳng trở lại sanh già."]},
-{"id": "pc292", "g": "Kinh Pháp Cú, kệ 292, phẩm Tạp Lục", "cd": ["si"], "h": ["Việc đáng làm, không làm,", "Không đáng làm, lại làm,", "Người ngạo mạn, phóng dật,", "Lậu hoặc ắt tăng trưởng."]},
 {"id": "pc122", "g": "Kinh Pháp Cú, kệ 122, phẩm Ác", "cd": ["lanh"], "h": ["Chớ chê khinh điều thiện", "Cho rằng “chưa đến mình”,", "Như nước nhỏ từng giọt,", "Rồi bình cũng đầy tràn.", "Người trí chứa đầy thiện,", "Do chất chứa dần dần."]},
+{"id": "pc123", "g": "Kinh Pháp Cú, kệ 123, phẩm Ác", "cd": ["lanh"], "h": ["Ít bạn đường, nhiều tiền,", "Người buôn tránh đường hiểm.", "Muốn sống, tránh thuốc độc,", "Hãy tránh ác như vậy."]},
+{"id": "pc124", "g": "Kinh Pháp Cú, kệ 124, phẩm Ác", "cd": ["lanh"], "h": ["Bàn tay không thương tích,", "Có thể cầm thuốc độc.", "Không thương tích, tránh độc,", "Không làm, không có ác."]},
+{"id": "pc125", "g": "Kinh Pháp Cú, kệ 125, phẩm Ác", "cd": ["lanh"], "h": ["Hại người không ác tâm,", "Người thanh tịnh, không uế,", "Tội ác đến kẻ ngu,", "Như ngược gió tung bụi."]},
+{"id": "pc127", "g": "Kinh Pháp Cú, kệ 127, phẩm Ác", "cd": ["vothuong"], "h": ["Không trên trời, giữa biển,", "Không lánh vào động núi,", "Không chỗ nào trên đời,", "Trốn được quả ác nghiệp."]},
+{"id": "pc129", "g": "Kinh Pháp Cú, kệ 129, phẩm Hình Phạt", "cd": ["san"], "h": ["Mọi người sợ hình phạt,", "Mọi người sợ tử vong.", "Lấy mình làm ví dụ", "Không giết, không bảo giết."]},
+{"id": "pc130", "g": "Kinh Pháp Cú, kệ 130, phẩm Hình Phạt", "cd": ["san"], "h": ["Mọi người sợ hình phạt,", "Mọi người thương sống còn;", "Lấy mình làm ví dụ,", "Không giết, không bảo giết."]},
+{"id": "pc131", "g": "Kinh Pháp Cú, kệ 131, phẩm Hình Phạt", "cd": ["san"], "h": ["Chúng sanh cầu an lạc,", "Ai dùng trượng hại người,", "Để tìm lạc cho mình,", "Đời sau không được lạc."]},
+{"id": "pc132", "g": "Kinh Pháp Cú, kệ 132, phẩm Hình Phạt", "cd": ["san"], "h": ["Chúng sanh cầu an lạc,", "Không dùng trượng hại người,", "Để tìm lạc cho mình,", "Đời sau hưởng được lạc."]},
+{"id": "pc133", "g": "Kinh Pháp Cú, kệ 133, phẩm Hình Phạt", "cd": ["san"], "h": ["Chớ nói lời ác độc,", "Nói ác, bị nói lại,", "Khổ thay lời phẫn nộ,", "Đao trượng phản chạm người."]},
+{"id": "pc134", "g": "Kinh Pháp Cú, kệ 134, phẩm Hình Phạt", "cd": ["san", "an"], "h": ["Nếu tự mình yên lặng,", "Như chiếc chuông bị bể.", "Người đã chứng Niết-bàn", "Người không còn phẫn nộ."]},
+{"id": "pc135", "g": "Kinh Pháp Cú, kệ 135, phẩm Hình Phạt", "cd": ["vothuong"], "h": ["Với gậy người chăn bò,", "Lùa bò ra bãi cỏ;", "Cũng vậy, già và chết,", "Lùa người đến mạng chung."]},
+{"id": "pc136", "g": "Kinh Pháp Cú, kệ 136, phẩm Hình Phạt", "cd": ["si"], "h": ["Người ngu làm điều ác,", "Không ý thức việc làm.", "Do tự nghiệp, người ngu", "Bị nung nấu, như lửa."]},
+{"id": "pc142", "g": "Kinh Pháp Cú, kệ 142, phẩm Hình Phạt", "cd": ["lanh"], "h": ["Ai sống tự trang sức,", "Nhưng an tịnh, nhiếp phục,", "Sống kiên trì, phạm hạnh,", "Không hại mọi sinh linh.", "Vị ấy là phạm chí,", "Hay sa môn, khất sĩ."]},
+{"id": "pc143", "g": "Kinh Pháp Cú, kệ 143, phẩm Hình Phạt", "cd": ["niem"], "h": ["Thật khó tìm ở đời,", "Người biết thẹn, tự chế,", "Biết tránh né chỉ trích", "Như ngựa hiền tránh roi."]},
+{"id": "pc144", "g": "Kinh Pháp Cú, kệ 144, phẩm Hình Phạt", "cd": ["niem"], "h": ["Như ngựa hiền chạm roi,", "Hãy nhiệt tâm, hăng hái,", "Với tín, giới, tinh tấn,", "Thiền định cùng trạch pháp.", "Minh hạnh đủ, chánh niệm,", "Đoạn khổ này vô lượng."]},
+{"id": "pc145", "g": "Kinh Pháp Cú, kệ 145, phẩm Hình Phạt", "cd": ["niem"], "h": ["Người trị thủy dẫn nước,", "Kẻ làm tên nắn tên,", "Người thợ mộc uốn ván,", "Bậc tự điều, điều thân."]},
+{"id": "pc146", "g": "Kinh Pháp Cú, kệ 146, phẩm Già", "cd": ["si", "vothuong"], "h": ["Cười gì, hân hoan gì,", "Khi đời mãi bị thiêu?", "Bị tối tăm bao trùm,", "Sao không tìm ngọn đèn?"]},
+{"id": "pc147", "g": "Kinh Pháp Cú, kệ 147, phẩm Già", "cd": ["vothuong"], "h": ["Hãy xem bong bóng đẹp,", "Chỗ chất chứa vết thương,", "Bệnh hoạn nhiều suy tư,", "Thật không gì trường cửu."]},
+{"id": "pc151", "g": "Kinh Pháp Cú, kệ 151, phẩm Già", "cd": ["vothuong"], "h": ["Xe vua đẹp cũng già,", "Thân này rồi sẽ già.", "Pháp bậc thiện, không già.", "Như vậy bậc chí thiện", "Nói lên cho bậc thiện."]},
+{"id": "pc152", "g": "Kinh Pháp Cú, kệ 152, phẩm Già", "cd": ["si"], "h": ["Người ít nghe kém học,", "Lớn già như trâu đực.", "Thịt nó tuy lớn lên,", "Nhưng tuệ không tăng trưởng."]},
+{"id": "pc153", "g": "Kinh Pháp Cú, kệ 153, phẩm Già", "cd": ["vothuong"], "h": ["Lang thang bao kiếp sống", "Ta tìm nhưng chẳng gặp,", "Người xây dựng nhà này,", "Khổ thay, phải tái sanh."]},
+{"id": "pc157", "g": "Kinh Pháp Cú, kệ 157, phẩm Tự Ngã", "cd": ["niem"], "h": ["Nếu biết yêu tự ngã,", "Phải khéo bảo vệ mình,", "Người trí trong ba canh,", "Phải luôn tỉnh thức."]},
+{"id": "pc158", "g": "Kinh Pháp Cú, kệ 158, phẩm Tự Ngã", "cd": ["lanh"], "h": ["Trước hết tự đặt mình,", "Vào những gì thích đáng.", "Sau mới giáo hóa người,", "Người trí khỏi bị nhiễm."]},
+{"id": "pc159", "g": "Kinh Pháp Cú, kệ 159, phẩm Tự Ngã", "cd": ["lanh"], "h": ["Hãy tự làm cho mình,", "Như điều mình dạy người.", "Khéo tự điều, điều người,", "Khó thay tự điều phục!"]},
+{"id": "pc160", "g": "Kinh Pháp Cú, kệ 160, phẩm Tự Ngã", "cd": ["niem"], "h": ["Tự mình y chỉ mình,", "Nào có y chỉ khác.", "Nhờ khéo điều phục mình,", "Được y chỉ khó được."]},
+{"id": "pc161", "g": "Kinh Pháp Cú, kệ 161, phẩm Tự Ngã", "cd": ["lanh"], "h": ["Điều ác mình tự làm,", "Tự mình sanh, mình tạo.", "Nghiền nát kẻ ngu si,", "Như kim cương, ngọc báu."]},
+{"id": "pc163", "g": "Kinh Pháp Cú, kệ 163, phẩm Tự Ngã", "cd": ["si"], "h": ["Dễ làm các điều ác,", "Dễ làm tự hại mình.", "Còn việc lành, việc tốt,", "Thật tối thượng khó làm."]},
+{"id": "pc165", "g": "Kinh Pháp Cú, kệ 165, phẩm Tự Ngã", "cd": ["lanh"], "h": ["Tự mình, điều ác làm", "Tự mình làm nhiễm ô,", "Tự mình, ác không làm,", "Tự mình làm thanh tịnh.", "Tịnh, không tịnh tự mình,", "Không ai thanh tịnh ai!"]},
+{"id": "pc166", "g": "Kinh Pháp Cú, kệ 166, phẩm Tự Ngã", "cd": ["lanh"], "h": ["Dầu lợi người bao nhiêu,", "Chớ quên phần tư lợi,", "Nhờ thắng trí tư lợi.", "Hãy chuyên tâm lợi mình."]},
+{"id": "pc167", "g": "Kinh Pháp Cú, kệ 167, phẩm Thế Gian", "cd": ["si"], "h": ["Chớ theo pháp hạ liệt.", "Chớ sống mặc, buông lung;", "Chớ tin theo tà kiến,", "Chớ tăng trưởng tục trần."]},
+{"id": "pc168", "g": "Kinh Pháp Cú, kệ 168, phẩm Thế Gian", "cd": ["lanh"], "h": ["Nỗ lực, chớ phóng dật!", "Hãy sống theo chánh hạnh;", "Người chánh hạnh hưởng lạc,", "Cả đời này, đời sau."]},
+{"id": "pc169", "g": "Kinh Pháp Cú, kệ 169, phẩm Thế Gian", "cd": ["lanh"], "h": ["Hãy khéo sống chánh hạnh,", "Chớ sống theo tà hạnh!", "Người chánh hạnh hưởng lạc,", "Cả đời này, đời sau."]},
+{"id": "pc170", "g": "Kinh Pháp Cú, kệ 170, phẩm Thế Gian", "cd": ["vothuong"], "h": ["Hãy nhìn như bọt nước,", "Hãy nhìn như cảnh huyển!", "Quán nhìn đời như vậy,", "Thần chết không bắt gặp."]},
+{"id": "pc171", "g": "Kinh Pháp Cú, kệ 171, phẩm Thế Gian", "cd": ["si", "vothuong"], "h": ["Hãy đến nhìn đời này,", "Như xe vua lộng lẫy,", "Người ngu mới tham đắm,", "Kẻ trí nào đắm say."]},
+{"id": "pc172", "g": "Kinh Pháp Cú, kệ 172, phẩm Thế Gian", "cd": ["niem"], "h": ["Ai sống trước buông lung,", "Sau sống không phóng dật,", "Chói sáng rực đời này.", "Như trăng thoát mây che."]},
+{"id": "pc173", "g": "Kinh Pháp Cú, kệ 173, phẩm Thế Gian", "cd": ["lanh"], "h": ["Ai dùng các hạnh lành,", "Làm xóa mờ nghiệp ác,", "Chói sáng rực đời này,", "Như trăng thoát mây che."]},
+{"id": "pc174", "g": "Kinh Pháp Cú, kệ 174, phẩm Thế Gian", "cd": ["si"], "h": ["Đời này thật mù quáng,", "Ít kẻ thấy rõ ràng.", "Như chim thoát khỏi lưới,", "Rất ít đi thiên giới."]},
+{"id": "pc177", "g": "Kinh Pháp Cú, kệ 177, phẩm Thế Gian", "cd": ["lanh"], "h": ["Keo kiết không sanh thiên,", "Kẻ ngu ghét bố thí,", "Người trí thích bố thí,", "Đời sau, được hưởng lạc."]},
+{"id": "pc179", "g": "Kinh Pháp Cú, kệ 179, phẩm Phật-đà", "cd": ["an"], "h": ["Vị chiến thắng không bại,", "Vị bước đi trên đời,", "Không dấu tích chiến thắng,", "Phật giới rộng mênh mông,", "Ai dùng chân theo dõi", "Bậc không để dấu tích?"]},
+{"id": "pc181", "g": "Kinh Pháp Cú, kệ 181, phẩm Phật-đà", "cd": ["niem"], "h": ["Người trí chuyên thiền định,", "Thích an tịnh viễn ly,", "Chư thiên đều ái kính,", "Bậc chánh giác, chánh niệm."]},
+{"id": "pc182", "g": "Kinh Pháp Cú, kệ 182, phẩm Phật-đà", "cd": ["vothuong"], "h": ["Khó thay, được làm người,", "Khó thay, được sống còn,", "Khó thay, nghe Diệu Pháp,", "Khó thay, Phật ra đời!"]},
+{"id": "pc183", "g": "Kinh Pháp Cú, kệ 183, phẩm Phật-đà", "cd": ["lanh"], "h": ["Không làm mọi điều ác.", "Thành tựu các hạnh lành,", "Tâm ý giữ trong sạch,", "Chính lời chư Phật dạy."]},
+{"id": "pc184", "g": "Kinh Pháp Cú, kệ 184, phẩm Phật-đà", "cd": ["san"], "h": ["Chư Phật thường giảng dạy;", "Nhẫn, khổ hạnh tối thượng;", "Niết-bàn quả tối thượng;", "Xuất gia không phá người;", "Sa môn không hại người."]},
+{"id": "pc185", "g": "Kinh Pháp Cú, kệ 185, phẩm Phật-đà", "cd": ["lanh"], "h": ["Không phỉ báng, phá hoại,", "Hộ trì giới căn bản,", "Ăn uống có tiết độ,", "Sàng tọa chỗ nhàn tịnh", "Chuyên chú tăng thượng tâm,", "Chính lời chư Phật dạy."]},
+{"id": "pc186", "g": "Kinh Pháp Cú, kệ 186, phẩm Phật-đà", "cd": ["tham"], "h": ["Dầu mưa bằng tiền vàng,", "Các dục khó thỏa mãn.", "Dục đắng nhiều ngọt ít,", "Biết vậy là bậc trí."]},
+{"id": "pc187", "g": "Kinh Pháp Cú, kệ 187, phẩm Phật-đà", "cd": ["tham"], "h": ["Đệ tử bậc chánh giác,", "Không tìm cầu dục lạc,", "Dầu là dục chư thiên,", "Chỉ ưa thích ái diệt."]},
+{"id": "pc190", "g": "Kinh Pháp Cú, kệ 190, phẩm Phật-đà", "cd": ["an"], "h": ["Ai quy y Đức Phật,", "Chánh Pháp và chư Tăng,", "Ai dùng chánh tri kiến,", "Thấy được bốn Thánh đế."]},
+{"id": "pc191", "g": "Kinh Pháp Cú, kệ 191, phẩm Phật-đà", "cd": ["an"], "h": ["Thấy khổ và khổ tập,", "Thấy sự khổ vượt qua,", "Thấy đường Thánh tám ngành,", "Đưa đến khổ não tận."]},
+{"id": "pc192", "g": "Kinh Pháp Cú, kệ 192, phẩm Phật-đà", "cd": ["an"], "h": ["Thật quy y an ổn,", "Thật quy y tối thượng,", "Có quy y như vậy,", "Mới thoát mọi khổ đau."]},
+{"id": "pc193", "g": "Kinh Pháp Cú, kệ 193, phẩm Phật-đà", "cd": ["lanh"], "h": ["Khó gặp bậc thánh nhân,", "Không phải đâu cũng có.", "Chỗ nào bậc trí sanh,", "Gia đình tất an lạc."]},
+{"id": "pc194", "g": "Kinh Pháp Cú, kệ 194, phẩm Phật-đà", "cd": ["an"], "h": ["Vui thay, Phật ra đời!", "Vui thay, Pháp được giảng!", "Vui thay, Tăng hòa hợp!", "Hòa hợp tu, vui thay!"]},
+{"id": "pc197", "g": "Kinh Pháp Cú, kệ 197, phẩm An Lạc", "cd": ["san", "an"], "h": ["Vui thay, chúng ta sống,", "Không hận, giữa hận thù!", "Giữa những người thù hận,", "Ta sống, không hận thù!"]},
+{"id": "pc198", "g": "Kinh Pháp Cú, kệ 198, phẩm An Lạc", "cd": ["an"], "h": ["Vui thay, chúng ta sống,", "Không bệnh giữa ốm đau!", "Giữa những người bệnh hoạn,", "Ta sống, không ốm đau."]},
+{"id": "pc199", "g": "Kinh Pháp Cú, kệ 199, phẩm An Lạc", "cd": ["an"], "h": ["Vui thay, chúng ta sống,", "Không rộn giữa rộn ràng;", "Giữa những người rộn ràng,", "Ta sống, không rộn ràng."]},
+{"id": "pc200", "g": "Kinh Pháp Cú, kệ 200, phẩm An Lạc", "cd": ["tham", "an"], "h": ["Vui thay chúng ta sống,", "Không gì, gọi của ta.", "Ta sẻ hưởng hỷ lạc,", "Như chư thiên Quang Âm."]},
+{"id": "pc201", "g": "Kinh Pháp Cú, kệ 201, phẩm An Lạc", "cd": ["san", "an"], "h": ["Chiến thắng sinh thù oán,", "Thất bại chịu khổ đau,", "Sống tịch tịnh an lạc.", "Bỏ sau mọi thắng bại."]},
+{"id": "pc202", "g": "Kinh Pháp Cú, kệ 202, phẩm An Lạc", "cd": ["tham", "san"], "h": ["Lửa nào sánh lửa tham?", "Ác nào bằng sân hận?", "Khổ nào sánh khổ uẩn,", "Lạc nào bằng tịnh lạc."]},
+{"id": "pc203", "g": "Kinh Pháp Cú, kệ 203, phẩm An Lạc", "cd": ["an"], "h": ["Đói ăn, bệnh tối thượng,", "Các hành, khổ tối thượng,", "Hiểu như thực là vậy,", "Niết-bàn, lạc tối thượng."]},
+{"id": "pc204", "g": "Kinh Pháp Cú, kệ 204, phẩm An Lạc", "cd": ["tham", "an"], "h": ["Không bệnh, lợi tối thượng,", "Biết đủ, tiền tối thượng.", "Thành tín đối với nhau,", "Là bà con tối thượng,", "Niết-bàn, lạc tối thượng."]},
+{"id": "pc205", "g": "Kinh Pháp Cú, kệ 205, phẩm An Lạc", "cd": ["an"], "h": ["Đã nếm vị độc cư,", "Được hưởng vị nhàn tịnh,", "Không sợ hãi, không ác,", "Nếm được vị pháp hỷ."]},
+{"id": "pc206", "g": "Kinh Pháp Cú, kệ 206, phẩm An Lạc", "cd": ["lanh"], "h": ["Lành thay, thấy thánh nhân,", "Sống chung thường hưởng lạc.", "Không thấy những người ngu,", "Thường thường được an lạc."]},
+{"id": "pc207", "g": "Kinh Pháp Cú, kệ 207, phẩm An Lạc", "cd": ["lanh"], "h": ["Sống chung với người ngu,", "Lâu dài bị lo buồn.", "Khổ thay gần người ngu,", "Như thường sống kẻ thù.", "Vui thay, gần người trí,", "Như chung sống bà con."]},
+{"id": "pc208", "g": "Kinh Pháp Cú, kệ 208, phẩm An Lạc", "cd": ["lanh"], "h": ["Bậc hiền sĩ, trí tuệ", "Bậc nghe nhiều, trì giới,", "Bậc tự chế, Thánh nhân;", "Hãy gần gũi, thân cận", "Thiện nhân, trí giả ấy,", "Như trăng theo đường sao."]},
+{"id": "pc212", "g": "Kinh Pháp Cú, kệ 212, phẩm Hỷ Ái", "cd": ["tham"], "h": ["Do ái sinh sầu ưu,", "Do ái sinh sợ hãi,", "Ai thoát khỏi tham ái,", "Không sầu, đâu sợ hãi?"]},
+{"id": "pc213", "g": "Kinh Pháp Cú, kệ 213, phẩm Hỷ Ái", "cd": ["tham"], "h": ["Ái luyến sinh sầu ưu,", "Ái luyến sinh sợ hãi.", "Ai giải thoát ái luyến", "Không sầu, đâu sợ hãi?"]},
+{"id": "pc214", "g": "Kinh Pháp Cú, kệ 214, phẩm Hỷ Ái", "cd": ["tham"], "h": ["Hỷ ái sinh sầu ưu,", "Hỷ ái sinh sợ hãi.", "Ai giải thoát hỷ ái,", "Không sầu, đâu sợ hãi?"]},
+{"id": "pc215", "g": "Kinh Pháp Cú, kệ 215, phẩm Hỷ Ái", "cd": ["tham"], "h": ["Dục ái sinh sầu ưu,", "Dục ái sinh sợ hãi,", "Ai thoát khỏi dục ái,", "Không sầu, đâu sợ hãi?"]},
+{"id": "pc216", "g": "Kinh Pháp Cú, kệ 216, phẩm Hỷ Ái", "cd": ["tham"], "h": ["Tham ái sinh sầu ưu,", "Tham ái sinh sợ hãi.", "Ai giải thoát tham ái,", "Không sầu, đâu sợ hãi?"]},
+{"id": "pc217", "g": "Kinh Pháp Cú, kệ 217, phẩm Hỷ Ái", "cd": ["lanh"], "h": ["Đủ giới đức, chánh kiến;", "Trú pháp, chứng chân lý,", "Tự làm công việc mình,", "Được quần chúng ái kính."]},
+{"id": "pc219", "g": "Kinh Pháp Cú, kệ 219, phẩm Hỷ Ái", "cd": ["lanh"], "h": ["Khách lâu ngày ly hương,", "An toàn từ xa về,", "Bà con cùng thân hữu,", "Hân hoan đón chào mừng."]},
+{"id": "pc220", "g": "Kinh Pháp Cú, kệ 220, phẩm Hỷ Ái", "cd": ["lanh"], "h": ["Cũng vậy các phước nghiệp,", "Đón chào người làm lành,", "Đời này đến đời kia.", "Như thân nhân, đón chào."]},
+{"id": "pc221", "g": "Kinh Pháp Cú, kệ 221, phẩm Phẫn Nộ", "cd": ["san"], "h": ["Bỏ phẫn nộ, ly mạn,", "Vượt qua mọi kiết sử,", "Không chấp trước danh sắc.", "Khổ không theo vô sản."]},
+{"id": "pc222", "g": "Kinh Pháp Cú, kệ 222, phẩm Phẫn Nộ", "cd": ["san"], "h": ["Ai chận được phẫn nộ,", "Như dừng xe đang lăn,", "Ta gọi người đánh xe,", "Kẻ khác, cầm cương hờ."]},
+{"id": "pc223", "g": "Kinh Pháp Cú, kệ 223, phẩm Phẫn Nộ", "cd": ["san"], "h": ["Lấy không giận thắng giận,", "Lấy thiện thắng không thiện,", "Lấy thí thắng xan tham,", "Lấy chơn thắng hư ngụy."]},
+{"id": "pc224", "g": "Kinh Pháp Cú, kệ 224, phẩm Phẫn Nộ", "cd": ["san"], "h": ["Nói thật, không phẫn nộ,", "Của ít, thí người xin,", "Nhờ ba việc lành này,", "Người đến gần thiên giới."]},
+{"id": "pc225", "g": "Kinh Pháp Cú, kệ 225, phẩm Phẫn Nộ", "cd": ["san", "an"], "h": ["Bậc hiền không hại ai,", "Thân thường được chế ngự", "Đạt được cảnh bất tử,", "Đến đây, không ưu sầu."]},
+{"id": "pc226", "g": "Kinh Pháp Cú, kệ 226, phẩm Phẫn Nộ", "cd": ["niem"], "h": ["Những người thường giác tỉnh,", "Ngày đêm siêng tu học,", "Chuyên tâm hướng Niết bàn,", "Mọi lậu hoặc được tiêu."]},
+{"id": "pc227", "g": "Kinh Pháp Cú, kệ 227, phẩm Phẫn Nộ", "cd": ["san"], "h": ["A-tu-la, nên biết,", "Xưa vậy, nay cũng vậy,", "Ngồi im, bị người chê,", "Nói nhiều, bị người chê,", "Nói vừa phải, bị chê.", "Làm người không bị chê,", "Thật khó tìm ở đời."]},
+{"id": "pc228", "g": "Kinh Pháp Cú, kệ 228, phẩm Phẫn Nộ", "cd": ["san"], "h": ["Xưa, vị lai, và nay,", "Đâu có sự kiện này,", "Người hoàn toàn bị chê,", "Người trọn vẹn được khen."]},
+{"id": "pc229", "g": "Kinh Pháp Cú, kệ 229, phẩm Phẫn Nộ", "cd": ["lanh"], "h": ["Sáng sáng, thẩm xét kỹ.", "Bậc có trí tán thán.", "Bậc trí không tỳ vết,", "Đầy đủ giới định tuệ."]},
+{"id": "pc230", "g": "Kinh Pháp Cú, kệ 230, phẩm Phẫn Nộ", "cd": ["lanh"], "h": ["Hạnh sáng như vàng ròng,", "Ai dám chê vị ấy?", "Chư thiên phải khen thưởng,", "Phạm Thiên cũng tán dương."]},
+{"id": "pc231", "g": "Kinh Pháp Cú, kệ 231, phẩm Phẫn Nộ", "cd": ["san"], "h": ["Giữ thân đừng phẫn nộ,", "Phòng thân khéo bảo vệ,", "Từ bỏ thân làm ác,", "Với thân làm hạnh lành."]},
+{"id": "pc232", "g": "Kinh Pháp Cú, kệ 232, phẩm Phẫn Nộ", "cd": ["san"], "h": ["Giữ lời đừng phẫn nộ,", "Phòng lời khéo bảo vệ,", "Từ bỏ lời thô ác,", "Với lời, nói điều lành."]},
+{"id": "pc233", "g": "Kinh Pháp Cú, kệ 233, phẩm Phẫn Nộ", "cd": ["san"], "h": ["Giữ ý đừng phẫn nộ,", "Phòng ý, khéo bảo vệ,", "Từ bỏ ý nghĩ ác,", "Với ý, nghĩ hạnh lành."]},
+{"id": "pc234", "g": "Kinh Pháp Cú, kệ 234, phẩm Phẫn Nộ", "cd": ["san"], "h": ["Bậc trí bảo vệ thân,", "Bảo vệ luôn lời nói", "Bảo vệ cả tâm tư,", "Ba nghiệp khéo bảo vệ."]},
+{"id": "pc235", "g": "Kinh Pháp Cú, kệ 235, phẩm Cấu Uế", "cd": ["vothuong"], "h": ["Ngươi nay giống lá héo,", "Diêm sứ đang chờ ngươi,", "Ngươi đứng trước cửa chết,", "Đường trường thiếu tư lương."]},
+{"id": "pc236", "g": "Kinh Pháp Cú, kệ 236, phẩm Cấu Uế", "cd": ["niem"], "h": ["Hãy tự làm hòn đảo,", "Tinh cần gấp, sáng suốt.", "Trừ cấu uế, thanh tịnh,", "Đến Thánh địa chư Thiên."]},
+{"id": "pc238", "g": "Kinh Pháp Cú, kệ 238, phẩm Cấu Uế", "cd": ["lanh"], "h": ["Hãy tự làm hòn đảo,", "Tinh cần gấp, sáng suốt.", "Trừ cấu uế, thanh tịnh,", "Chẳng trở lại sanh già."]},
+{"id": "pc239", "g": "Kinh Pháp Cú, kệ 239, phẩm Cấu Uế", "cd": ["niem"], "h": ["Bậc trí theo tuần tự.", "Từng sát na trừ dần", "Như thợ vàng lọc bụi", "Trừ cấu uế nơi mình."]},
+{"id": "pc240", "g": "Kinh Pháp Cú, kệ 240, phẩm Cấu Uế", "cd": ["san"], "h": ["Như sét từ sắt sinh,", "Sắt sanh lại ăn sắt,", "Cũng vậy, quá lợi dưỡng", "Tự nghiệp dẫn cõi ác."]},
+{"id": "pc241", "g": "Kinh Pháp Cú, kệ 241, phẩm Cấu Uế", "cd": ["niem"], "h": ["Không tụng làm nhớp kinh,", "Không đứng dậy, bẩn nhà,", "Biếng nhác làm nhơ sắc,", "Phóng dật uế người canh."]},
+{"id": "pc243", "g": "Kinh Pháp Cú, kệ 243, phẩm Cấu Uế", "cd": ["si"], "h": ["Trong hàng cầu uế ấy,", "Vô minh, nhơ tối thượng,", "Đoạn nhơ ấy, tỳ-kheo,", "Thành bậc không uế nhiễm."]},
+{"id": "pc245", "g": "Kinh Pháp Cú, kệ 245, phẩm Cấu Uế", "cd": ["lanh"], "h": ["Khó thay, sống xấu hổ,", "Thường thường cầu thanh tịnh.", "Sống vô tư, khiêm tốn,", "Trong sạch và sáng suốt."]},
+{"id": "pc247", "g": "Kinh Pháp Cú, kệ 247, phẩm Cấu Uế", "cd": ["lanh"], "h": ["Uống rượu men, rượu nấu,", "Người sống đam mê vậy,", "Chính ngay tại đời này,", "Tự đào bới gốc mình."]},
+{"id": "pc248", "g": "Kinh Pháp Cú, kệ 248, phẩm Cấu Uế", "cd": ["lanh"], "h": ["Vậy người, hãy nên biết,", "Không chế ngự là ác,", "Chớ để tham phi pháp,", "Làm người đau khổ dài."]},
+{"id": "pc251", "g": "Kinh Pháp Cú, kệ 251, phẩm Cấu Uế", "cd": ["tham", "san", "si"], "h": ["Lửa nào bằng lửa tham!", "Chấp nào bằng sân hận!", "Lưới nào bằng lưới si!", "Sông nào bằng sông ái!"]},
+{"id": "pc252", "g": "Kinh Pháp Cú, kệ 252, phẩm Cấu Uế", "cd": ["si"], "h": ["Dễ thay thấy lỗi người,", "Lỗi mình thấy mới khó.", "Lỗi người ta phanh tìm,", "Như sàng trấu trong gạo.", "Còn lỗi mình, che đậy,", "Như kẻ gian dấu bài."]},
+{"id": "pc253", "g": "Kinh Pháp Cú, kệ 253, phẩm Cấu Uế", "cd": ["san"], "h": ["Ai thấy lỗi của người,", "Thường sanh lòng chỉ trích,", "Người ấy lậu hoặc tăng,", "Rất xa lậu hoặc diệt."]},
+{"id": "pc258", "g": "Kinh Pháp Cú, kệ 258, phẩm Pháp Trụ", "cd": ["si"], "h": ["Không phải vì nói nhiều,", "Mới xứng danh bậc trí.", "An ổn, không oán sợ.", "Thật đáng gọi bậc Trí."]},
+{"id": "pc259", "g": "Kinh Pháp Cú, kệ 259, phẩm Pháp Trụ", "cd": ["si"], "h": ["Không phải vì nói nhiều,", "Mới xứng danh trì pháp,", "Những ai tuy nghe ít,", "Nhưng thân hành đúng pháp,", "Không phóng túng chánh pháp,", "Mới xứng danh trì pháp."]},
+{"id": "pc261", "g": "Kinh Pháp Cú, kệ 261, phẩm Pháp Trụ", "cd": ["lanh"], "h": ["Ai chân thật, đúng pháp,", "Không hại, biết chế phục,", "Bậc trí không cấu uế,", "Mới xứng danh “Trưởng Lão”."]},
+{"id": "pc262", "g": "Kinh Pháp Cú, kệ 262, phẩm Pháp Trụ", "cd": ["si"], "h": ["Không phải nói lưu loát,", "Không phải sắc mặt đẹp,", "Thành được người lương thiện,", "Nếu ganh, tham, dối trá."]},
+{"id": "pc263", "g": "Kinh Pháp Cú, kệ 263, phẩm Pháp Trụ", "cd": ["san"], "h": ["Ai cắt được, phá được", "Tận gốc nhổ tâm ấy", "Người trí ấy diệt sân,", "Được gọi người hiền thiện."]},
+{"id": "pc265", "g": "Kinh Pháp Cú, kệ 265, phẩm Pháp Trụ", "cd": ["an"], "h": ["Ai lắng dịu hoàn toàn,", "Các điều ác lớn nhỏ,", "Vì lắng dịu ác pháp,", "Được gọi là Sa-môn."]},
+{"id": "pc269", "g": "Kinh Pháp Cú, kệ 269, phẩm Pháp Trụ", "cd": ["lanh"], "h": ["Từ bỏ các ác pháp,", "Mới thật là ẩn sĩ.", "Ai thật hiểu hai đời", "Mới được gọi ẩn sĩ."]},
+{"id": "pc270", "g": "Kinh Pháp Cú, kệ 270, phẩm Pháp Trụ", "cd": ["lanh"], "h": ["Còn sát hại sinh linh,", "Đâu được gọi Hiền thánh.", "Không hại mọi hữu tình,", "Mới được gọi Hiền thánh."]},
+{"id": "pc276", "g": "Kinh Pháp Cú, kệ 276, phẩm Ðạo", "cd": ["niem"], "h": ["Ngươi hãy nhiệt tình làm,", "Như Lai chỉ thuyết dạy.", "Người hành trì thiền địn", "Thoát trói buộc ác Ma."]},
+{"id": "pc277", "g": "Kinh Pháp Cú, kệ 277, phẩm Ðạo", "cd": ["vothuong"], "h": ["Tất cả hành vô thường", "Với Tuệ, quán thấy vậy", "Đau khổ được nhàm chán:", "Chính con đường thanh tịnh."]},
+{"id": "pc279", "g": "Kinh Pháp Cú, kệ 279, phẩm Ðạo", "cd": ["vothuong"], "h": ["Tất cả pháp vô ngã,", "Với Tuệ, quán thấy vậy,", "Đau khổ được nhàm chán:", "Chính con đường thanh tịnh."]},
+{"id": "pc280", "g": "Kinh Pháp Cú, kệ 280, phẩm Ðạo", "cd": ["si"], "h": ["Khi cần, không nỗ lực,", "Tuy trẻ mạnh, nhưng lười", "Chí nhu nhược, biếng nhác.", "Với trí tuệ thụ động,", "Sao tìm được chánh đạo?"]},
+{"id": "pc281", "g": "Kinh Pháp Cú, kệ 281, phẩm Ðạo", "cd": ["niem"], "h": ["Lời nói được thận trọng,", "Tâm tư khéo hộ phòng,", "Thân chớ làm điều ác", "Hãy giữ ba nghiệp tịnh,", "Chứng đạo thánh nhân dạy."]},
+{"id": "pc282", "g": "Kinh Pháp Cú, kệ 282, phẩm Ðạo", "cd": ["si"], "h": ["Tu Thiền, trí tuệ sanh,", "Bỏ Thiền, trí tuệ diệt.", "Biết con đường hai ngả", "Đưa đến hữu, phi hữu,", "Hãy tự mình nỗ lực,", "Khiến trí tuệ tăng trưởng."]},
+{"id": "pc285", "g": "Kinh Pháp Cú, kệ 285, phẩm Ðạo", "cd": ["tham"], "h": ["Tự cắt dây ái dục,", "Như tay bẻ sen thu,", "Hãy tu đạo tịch tịnh,", "Niết-bàn, Thiện Thệ dạy."]},
+{"id": "pc286", "g": "Kinh Pháp Cú, kệ 286, phẩm Ðạo", "cd": ["vothuong"], "h": ["Mùa mưa ta ở đây", "Đông, hạ cũng ở đây,", "Người ngu tâm tưởng vậy,", "Không tự giác hiểm nguy."]},
+{"id": "pc289", "g": "Kinh Pháp Cú, kệ 289, phẩm Ðạo", "cd": ["vothuong"], "h": ["Biết rõ ý nghĩa này,", "Bậc trí lo trì giới,", "Mau lẹ làm thanh tịnh,", "Con đường đến Niết bàn."]},
+{"id": "pc290", "g": "Kinh Pháp Cú, kệ 290, phẩm Tạp Lục", "cd": ["tham"], "h": ["Nhờ từ bỏ lạc nhỏ,", "Thấy được lạc lớn hơn,", "Bậc trí bỏ lạc nhỏ,", "Thấy được lạc lớn hơn."]},
+{"id": "pc291", "g": "Kinh Pháp Cú, kệ 291, phẩm Tạp Lục", "cd": ["san"], "h": ["Gieo khổ đau cho người,", "Mong cầu lạc cho mình,", "Bị hận thù buộc ràng", "Không sao thoát hận thù."]},
+{"id": "pc292", "g": "Kinh Pháp Cú, kệ 292, phẩm Tạp Lục", "cd": ["si"], "h": ["Việc đáng làm, không làm,", "Không đáng làm, lại làm,", "Người ngạo mạn, phóng dật,", "Lậu hoặc ắt tăng trưởng."]},
+{"id": "pc293", "g": "Kinh Pháp Cú, kệ 293, phẩm Tạp Lục", "cd": ["niem"], "h": ["Người siêng năng cần mẫn,", "Thường thường quán thân niệm,", "Không làm việc không đáng,", "Gắng làm việc đáng làm,", "Người tư niệm giác tỉnh,", "Lậu hoặc được tiêu trừ."]},
+{"id": "pc296", "g": "Kinh Pháp Cú, kệ 296, phẩm Tạp Lục", "cd": ["niem"], "h": ["Đệ tử Gotama,", "Luôn luôn tự tỉnh giác", "Vô luận ngày hay đêm,", "Thường tưởng niệm Phật-đà."]},
 {"id": "pc300", "g": "Kinh Pháp Cú, kệ 300, phẩm Tạp Lục", "cd": ["san", "niem"], "h": ["Đệ tử Gotama,", "Luôn luôn tự tỉnh giác,", "Vô luận ngày hay đêm,", "Ý vui niềm bất hại."]},
-{"id": "pc13", "g": "Kinh Pháp Cú, kệ 13, phẩm Song Yếu", "cd": ["tham"], "h": ["Như mái nhà vụng lợp,", "Mưa liền xâm nhập vào.", "Cũng vậy tâm không tu,", "Tham dục liền xâm nhập."]},
-{"id": "pc53", "g": "Kinh Pháp Cú, kệ 53, phẩm Hoa", "cd": ["lanh"], "h": ["Như từ một đống hoa,", "Nhiều tràng hoa được kết.", "Cũng vậy, thân sanh tử,", "Làm được nhiều thiện sự."]},
+{"id": "pc301", "g": "Kinh Pháp Cú, kệ 301, phẩm Tạp Lục", "cd": ["niem"], "h": ["Đệ tử Gotama,", "Luôn luôn tự tỉnh giác,", "Vô luận ngày hay đêm,", "Ý vui tu thiền quán."]},
+{"id": "pc303", "g": "Kinh Pháp Cú, kệ 303, phẩm Tạp Lục", "cd": ["lanh"], "h": ["Tín tâm, sống giới hạnh", "Đủ danh xưng tài sản,", "Chỗ nào người ấy đến,", "Chỗ ấy được cung kính."]},
+{"id": "pc304", "g": "Kinh Pháp Cú, kệ 304, phẩm Tạp Lục", "cd": ["lanh"], "h": ["Người lành dầu ở xa", "Sáng tỏ như núi tuyết,", "Người ác dầu ở gần", "Như tên bắn đêm đen."]},
+{"id": "pc305", "g": "Kinh Pháp Cú, kệ 305, phẩm Tạp Lục", "cd": ["niem"], "h": ["Ai ngồi nằm một mình,", "Độc hành không buồn chán,", "Tự điều phục một mình", "Sống thoải mái rừng sâu."]},
+{"id": "pc311", "g": "Kinh Pháp Cú, kệ 311, phẩm Ðịa Ngục", "cd": ["niem"], "h": ["Như cỏ sa vụng nắm,", "Tất bị họa đứt tay.", "Hạnh sa môn tà vạy,", "Tất bị đọa địa ngục."]},
+{"id": "pc314", "g": "Kinh Pháp Cú, kệ 314, phẩm Ðịa Ngục", "cd": ["lanh"], "h": ["Ác hạnh không nên làm,", "Làm xong, chịu khổ lụy,", "Thiện hạnh, ắt nên làm,", "Làm xong, không ăn năn."]},
+{"id": "pc319", "g": "Kinh Pháp Cú, kệ 319, phẩm Ðịa Ngục", "cd": ["si"], "h": ["Có lỗi, biết có lỗi,", "Không lỗi, biết là không,", "Do chấp nhận chánh kiến,", "Chúng sanh đi cõi lành."]},
+{"id": "pc320", "g": "Kinh Pháp Cú, kệ 320, phẩm Voi", "cd": ["san"], "h": ["Ta như voi giữa trận", "Hứng chịu cung tên rơi,", "Chịu đựng mọi phỉ báng.", "Ác giới rất nhiều người."]},
+{"id": "pc321", "g": "Kinh Pháp Cú, kệ 321, phẩm Voi", "cd": ["san"], "h": ["Voi luyện, đưa dự hội,", "Ngựa luyện, được vua cưỡi,", "Người luyện, bậc tối thượng", "Chịu đựng mọi phỉ báng."]},
+{"id": "pc326", "g": "Kinh Pháp Cú, kệ 326, phẩm Voi", "cd": ["niem"], "h": ["Trước tâm này buông lung,", "Chạy theo ái, dục, lạc.", "Nay Ta chánh chế ngự,", "Như cầm móc điều voi."]},
+{"id": "pc327", "g": "Kinh Pháp Cú, kệ 327, phẩm Voi", "cd": ["niem"], "h": ["Hãy vui không phóng dật,", "Khéo phòng hộ tâm ý.", "Kéo mình khỏi ác đạo,", "Như voi bị sa lầy."]},
+{"id": "pc328", "g": "Kinh Pháp Cú, kệ 328, phẩm Voi", "cd": ["niem"], "h": ["Nếu được bạn hiền trí", "Đáng sống chung, hạnh lành,", "Nhiếp phục mọi hiểm nguy", "Hoan hỷ sống chánh niệm."]},
+{"id": "pc330", "g": "Kinh Pháp Cú, kệ 330, phẩm Voi", "cd": ["si"], "h": ["Tốt hơn sống một mình,", "Không người ngu kết bạn.", "Độc thân, không ác hạnh", "Sống vô tư vô lự,", "Như voi sống rừng voi."]},
+{"id": "pc331", "g": "Kinh Pháp Cú, kệ 331, phẩm Voi", "cd": ["tham", "an"], "h": ["Vui thay, bạn lúc cần!", "Vui thay, sống biết đủ,", "Vui thay, chết có đức!", "Vui thay, mọi khổ đoạn."]},
+{"id": "pc332", "g": "Kinh Pháp Cú, kệ 332, phẩm Voi", "cd": ["lanh"], "h": ["Vui thay, hiếu kính mẹ,", "Vui thay, hiếu kính cha,", "Vui thay, kính Sa-môn,", "Vui thay, kính Hiền Thánh."]},
+{"id": "pc333", "g": "Kinh Pháp Cú, kệ 333, phẩm Voi", "cd": ["lanh"], "h": ["Vui thay, già có giới!", "Vui thay, tín an trú!", "Vui thay, được trí tuệ,", "Vui thay, ác không làm."]},
+{"id": "pc335", "g": "Kinh Pháp Cú, kệ 335, phẩm Tham Ái", "cd": ["tham"], "h": ["Ai sống trong đời này,", "Bị ái dục buộc ràng", "Sầu khổ sẽ tăng trưởng,", "Như cỏ bi gặp mưa."]},
+{"id": "pc336", "g": "Kinh Pháp Cú, kệ 336, phẩm Tham Ái", "cd": ["tham"], "h": ["Ai sống trong đời này", "Ái dục được hàng phục", "Sầu rơi khỏi người ấy", "Như giọt nước lá sen."]},
+{"id": "pc338", "g": "Kinh Pháp Cú, kệ 338, phẩm Tham Ái", "cd": ["tham"], "h": ["Như cây bị chặt đốn,", "Gốc chưa hại vẫn bền", "Ái tùy miên chưa nhổ,", "Khổ này vẫn sanh hoài."]},
+{"id": "pc340", "g": "Kinh Pháp Cú, kệ 340, phẩm Tham Ái", "cd": ["tham"], "h": ["Dòng ái dục chảy khắp,", "Như giây leo mọc tràn,", "Thấy giây leo vừa sanh,", "Với tuệ, hãy đoạn gốc."]},
+{"id": "pc346", "g": "Kinh Pháp Cú, kệ 346, phẩm Tham Ái", "cd": ["tham"], "h": ["Người có trí nói rằng:", "Trói buộc này thật bền.", "Trì kéo xuống, lún xuống,", "Nhưng thật sự khó thoát.", "Người trí cắt trừ nó,", "Bỏ dục lạc, không màng."]},
+{"id": "pc347", "g": "Kinh Pháp Cú, kệ 347, phẩm Tham Ái", "cd": ["tham"], "h": ["Người đắm say ái dục", "Tự lao mình xuống dòng", "Như nhện sa lưới dệt.", "Người trí cắt trừ nó,", "Bỏ mọi khổ, không màng."]},
+{"id": "pc348", "g": "Kinh Pháp Cú, kệ 348, phẩm Tham Ái", "cd": ["vothuong"], "h": ["Bỏ quá, hiện, vị lai,", "Đến bờ kia cuộc đời,", "Ý giải thoát tất cả,", "Chớ vướng tại sanh già."]},
+{"id": "pc354", "g": "Kinh Pháp Cú, kệ 354, phẩm Tham Ái", "cd": ["lanh"], "h": ["Pháp thí, thắng mọi thí!", "Pháp vị, thắng mọi vị!", "Pháp hỷ, thắng mọi hỷ!", "Ái diệt, thắng mọi khổ!"]},
+{"id": "pc355", "g": "Kinh Pháp Cú, kệ 355, phẩm Tham Ái", "cd": ["tham"], "h": ["Tài sản hại người ngu.", "Không người tìm bờ kia", "Kẻ ngu vì tham giàu,", "Hại mình và hại người."]},
+{"id": "pc356", "g": "Kinh Pháp Cú, kệ 356, phẩm Tham Ái", "cd": ["tham"], "h": ["Cỏ làm hại ruộng vườn,", "Tham làm hại người đời.", "Bố thí người ly tham,", "Do vậy được quả lớn."]},
+{"id": "pc357", "g": "Kinh Pháp Cú, kệ 357, phẩm Tham Ái", "cd": ["san"], "h": ["Cỏ làm hại ruộng vườn,", "Sân làm hại người đời.", "Bố thí người ly sân,", "Do vậy được quả lớn."]},
+{"id": "pc358", "g": "Kinh Pháp Cú, kệ 358, phẩm Tham Ái", "cd": ["si"], "h": ["Cỏ làm hại ruộng vườn,", "Si làm hại người đời,", "Bố thí người ly si,", "Do vậy được quả lớn."]},
+{"id": "pc359", "g": "Kinh Pháp Cú, kệ 359, phẩm Tham Ái", "cd": ["tham"], "h": ["Cỏ làm hại ruộng vườn,", "Dục làm hại người đời.", "Bố thí người ly dục,", "Do vậy được quả lớn."]},
+{"id": "pc360", "g": "Kinh Pháp Cú, kệ 360, phẩm Tỳ-kheo", "cd": ["tham"], "h": ["Lành thay, phòng hộ mắt!", "Lành thay, phòng hộ tai!", "Lành thay, phòng hộ mũi!", "Lành thay, phòng hộ lưỡi."]},
 {"id": "pc361", "g": "Kinh Pháp Cú, kệ 361, phẩm Tỳ-kheo", "cd": ["tham"], "h": ["Lành thay phòng hộ thân!", "Lành thay, phòng hộ lời,", "Lành thay, phòng hộ ý.", "Lành thay, phòng tất cả.", "Tỳ-kheo phòng tất cả,", "Thoát được mọi khổ đau."]},
-{"id": "pc69", "g": "Kinh Pháp Cú, kệ 69, phẩm Ngu", "cd": ["si"], "h": ["Người ngu nghĩ là ngọt,", "Khi ác chưa chín muồi;", "Ác nghiệp chín muồi rồi,", "Người ngu chịu khổ đau."]},
-{"t": "Kệ sám hối", "g": "Nghi thức sám hối, gốc kinh Hoa Nghiêm", "cd": ["tham", "san", "si"], "h": ["Ngã tích sở tạo chư ác nghiệp,", "Giai do vô thỉ tham sân si,", "Tùng thân ngữ ý chi sở sinh,", "Nhất thiết ngã kim giai sám hối."], "n": "Những điều ác tôi đã làm từ xưa, đều do tham, sân, si từ thuở nào. Từ thân, lời nói và ý nghĩ mà sinh ra. Nay tôi xin sám hối tất cả.", "id": "th12", "tho": 1}
+{"id": "pc362", "g": "Kinh Pháp Cú, kệ 362, phẩm Tỳ-kheo", "cd": ["niem"], "h": ["Người chế ngự tay chân,", "Chế ngự lời và đầu,", "Vui thích nội thiền định,", "Độc thân, biết vừa đủ,", "Thật xứng gọi tỳ-kheo."]},
+{"id": "pc363", "g": "Kinh Pháp Cú, kệ 363, phẩm Tỳ-kheo", "cd": ["lanh"], "h": ["Tỳ-kheo chế ngự miệng,", "Vừa lời, không cống cao,", "Khi trình bày pháp nghĩa,", "Lời lẽ dịu ngọt ngào."]},
+{"id": "pc364", "g": "Kinh Pháp Cú, kệ 364, phẩm Tỳ-kheo", "cd": ["lanh"], "h": ["Vị tỳ-kheo thích Pháp,", "Mến pháp, suy tư Pháp.", "Tâm tư niệm chánh Pháp,", "Không rời bỏ chánh Pháp."]},
+{"id": "pc365", "g": "Kinh Pháp Cú, kệ 365, phẩm Tỳ-kheo", "cd": ["tham"], "h": ["Không khinh điều mình được,", "Không ganh người khác được,", "Tỳ-kheo ganh tỵ người,", "Không sao chứng Thiền định."]},
+{"id": "pc366", "g": "Kinh Pháp Cú, kệ 366, phẩm Tỳ-kheo", "cd": ["tham"], "h": ["Tỳ-kheo dù được ít,", "Không khinh điều mình được,", "Sống thanh tịnh không nhác,", "Chư thiên khen vị này."]},
+{"id": "pc368", "g": "Kinh Pháp Cú, kệ 368, phẩm Tỳ-kheo", "cd": ["lanh"], "h": ["Tỳ-kheo trú Từ Bi,", "Tín thành giáo Pháp Phật,", "Chứng cảnh giới tịch tỉnh.", "Các hạnh an tịnh lạc."]},
+{"id": "pc369", "g": "Kinh Pháp Cú, kệ 369, phẩm Tỳ-kheo", "cd": ["tham", "san"], "h": ["Tỳ-kheo, tát thuyền này,", "Thuyền không, nhẹ đi mau.", "Trừ tham, diệt sân hận,", "Tất chứng đạt Niết-bàn."]},
+{"id": "pc372", "g": "Kinh Pháp Cú, kệ 372, phẩm Tỳ-kheo", "cd": ["si"], "h": ["Không trí tuệ, không thiền,", "Không thiền, không trí tuệ.", "Người có thiền có tuệ,", "Nhất định gần Niết-bàn."]},
+{"id": "pc373", "g": "Kinh Pháp Cú, kệ 373, phẩm Tỳ-kheo", "cd": ["an"], "h": ["Bước vào ngôi nhà trống,", "Tỳ-kheo tâm an tịnh,", "Thọ hưởng vui siêu nhân,", "Tịnh quán theo chánh pháp."]},
+{"id": "pc374", "g": "Kinh Pháp Cú, kệ 374, phẩm Tỳ-kheo", "cd": ["niem"], "h": ["Người luôn luôn chánh niệm,", "Sự sanh diệt các uẩn,", "Được hoan hỷ, hân hoan,", "Chỉ bậc bất tử biết."]},
+{"id": "pc376", "g": "Kinh Pháp Cú, kệ 376, phẩm Tỳ-kheo", "cd": ["lanh"], "h": ["Thường gần gũi bạn lành,", "Sống thanh tịnh tinh cần.", "Giao thiệp khéo thân thiện,", "Cử chỉ mực đoan trang.", "Do vậy hưởng vui nhiều,", "Sẽ dứt mọi khổ đau."]},
+{"id": "pc377", "g": "Kinh Pháp Cú, kệ 377, phẩm Tỳ-kheo", "cd": ["san"], "h": ["Như hoa Vassika,", "Quăng bỏ cánh úa tàn,", "Cũng vậy vị Tỳ-kheo,", "Hãy giải thoát tham sân."]},
+{"id": "pc378", "g": "Kinh Pháp Cú, kệ 378, phẩm Tỳ-kheo", "cd": ["an"], "h": ["Thân tịnh, lời an tịnh,", "An tịnh, khéo thiền tịnh.", "Tỳ-kheo bỏ thế vật,", "Xứng danh bậc tịch tịnh."]},
+{"id": "pc379", "g": "Kinh Pháp Cú, kệ 379, phẩm Tỳ-kheo", "cd": ["niem"], "h": ["Tự mình chỉ trích mình,", "Tự mình dò xét mình,", "Tỳ-kheo tự phòng hộ,", "Chánh niệm trú an lạc."]},
+{"id": "pc381", "g": "Kinh Pháp Cú, kệ 381, phẩm Tỳ-kheo", "cd": ["an"], "h": ["Tỳ-kheo nhiều hân hoan,", "Tịnh tín giáo pháp Phật,", "Chứng cảnh giới tịch tịnh,", "Các hạnh an tịnh lạc."]},
+{"id": "pc382", "g": "Kinh Pháp Cú, kệ 382, phẩm Tỳ-kheo", "cd": ["lanh"], "h": ["Tỳ-kheo tuy tuổi nhỏ", "Siêng tu giáo pháp Phật,", "Soi sáng thế gian này,", "Như trăng thoát khỏi mây."]},
+{"id": "pc387", "g": "Kinh Pháp Cú, kệ 387, phẩm Bà-la-môn", "cd": ["an"], "h": ["Mặt trời sáng ban ngày,", "Mặt trăng sáng ban đêm.", "Khí giới sáng Sát-lỵ,", "Thiền định sáng Phạm chí.", "Còn hào quang đức Phật,", "Chói sáng cả ngày đêm."]},
+{"id": "pc391", "g": "Kinh Pháp Cú, kệ 391, phẩm Bà-la-môn", "cd": ["lanh"], "h": ["Với người thân miệng ý,", "Không làm các ác hạnh", "Ba nghiệp được phòng hộ,", "Ta gọi Bà-la-môn."]},
+{"id": "pc394", "g": "Kinh Pháp Cú, kệ 394, phẩm Bà-la-môn", "cd": ["si"], "h": ["Kẻ ngu, có ích gì", "Bện tóc với da dê,", "Nội tâm toàn phiền não,", "Ngoài mặt đánh bóng suông."]},
+{"id": "pc399", "g": "Kinh Pháp Cú, kệ 399, phẩm Bà-la-môn", "cd": ["san"], "h": ["Không ác ý, nhẫn chịu,", "Phỉ báng, đánh, phạt hình,", "Lấy nhẫn làm quân lực,", "Ta gọi Bà-la-môn."]},
+{"id": "pc401", "g": "Kinh Pháp Cú, kệ 401, phẩm Bà-la-môn", "cd": ["tham"], "h": ["Như nước trên lá sen,", "Như hột cải đầu kim,", "Người không nhiễm ái dục,", "Ta gọi Bà-la-môn."]},
+{"id": "pc402", "g": "Kinh Pháp Cú, kệ 402, phẩm Bà-la-môn", "cd": ["lanh"], "h": ["Ai tự trên đời này,", "Giác khổ, diệt trừ khổ,", "Bỏ gánh nặng, giải thoát,", "Ta gọi Bà-la-môn."]},
+{"id": "pc405", "g": "Kinh Pháp Cú, kệ 405, phẩm Bà-la-môn", "cd": ["san"], "h": ["Bỏ trượng, đối chúng sanh,", "Yếu kém hay kiên cường,", "Không giết, không bảo giết,", "Ta gọi Bà-la-môn."]},
+{"id": "pc406", "g": "Kinh Pháp Cú, kệ 406, phẩm Bà-la-môn", "cd": ["san"], "h": ["Thân thiện giữa thù địch", "Ôn hòa giữa hung hăng.", "Không nhiễm, giữa nhiễm trước,", "Ta gọi Bà-la-môn."]},
+{"id": "pc407", "g": "Kinh Pháp Cú, kệ 407, phẩm Bà-la-môn", "cd": ["san"], "h": ["Người bỏ rơi tham sân,", "Không mạn không ganh tị,", "Như hột cải đầu kim,", "Ta gọi Bà-la-môn."]},
+{"id": "pc408", "g": "Kinh Pháp Cú, kệ 408, phẩm Bà-la-môn", "cd": ["san"], "h": ["Nói lên lời ôn hòa,", "Lợi ích và chân thật,", "Không mất lòng một ai,", "Ta gọi Bà-la-môn."]},
+{"id": "pc409", "g": "Kinh Pháp Cú, kệ 409, phẩm Bà-la-môn", "cd": ["lanh"], "h": ["Ở đời, vật dài, ngắn,", "Nhỏ, lớn, đẹp hay xấu", "Phàm không cho không lấy,", "Ta gọi Bà-la-môn."]},
+{"id": "pc410", "g": "Kinh Pháp Cú, kệ 410, phẩm Bà-la-môn", "cd": ["tham"], "h": ["Người không có hy cầu,", "Đời này và đời sau,", "Không hy cầu, giải thoát,", "Ta gọi Bà-la-môn."]},
+{"id": "pc413", "g": "Kinh Pháp Cú, kệ 413, phẩm Bà-la-môn", "cd": ["an"], "h": ["Như trăng, sạch không uế", "Sáng trong và tịnh lặng,", "Hữu ái, được đoạn tận,", "Ta gọi Bà-la-môn."]},
+{"t": "Thị đệ tử", "g": "Thiền sư Vạn Hạnh, đời Lý", "cd": ["vothuong", "an"], "h": ["Thân như điện ảnh hữu hoàn vô,", "Vạn mộc xuân vinh thu hựu khô.", "Nhậm vận thịnh suy vô bố úy,", "Thịnh suy như lộ thảo đầu phô."], "n": "Thân người như ánh chớp, có rồi lại không. Cây cỏ xuân tươi, thu đến lại héo. Mặc cho lúc thịnh lúc suy, lòng không sợ hãi. Thịnh suy cũng chỉ như giọt sương trên đầu ngọn cỏ.", "id": "th1", "tho": 1},
+{"t": "Cáo tật thị chúng", "g": "Thiền sư Mãn Giác, đời Lý", "cd": ["vothuong", "an"], "h": ["Xuân khứ bách hoa lạc,", "Xuân đáo bách hoa khai.", "Sự trục nhãn tiền quá,", "Lão tòng đầu thượng lai.", "Mạc vị xuân tàn hoa lạc tận,", "Đình tiền tạc dạ nhất chi mai."], "n": "Xuân đi trăm hoa rụng, xuân đến trăm hoa nở. Việc đời đuổi nhau qua trước mắt, tuổi già đến từ trên mái đầu. Đừng bảo xuân tàn thì hoa rụng hết: đêm qua, trước sân, còn một cành mai.", "id": "th2", "tho": 1},
+{"t": "Cư trần lạc đạo", "g": "Phật hoàng Trần Nhân Tông", "cd": ["an", "niem", "tham"], "h": ["Cư trần lạc đạo thả tùy duyên,", "Cơ tắc xan hề khốn tắc miên.", "Gia trung hữu bảo hưu tầm mịch,", "Đối cảnh vô tâm mạc vấn thiền."], "n": "Sống giữa đời mà vui với đạo thì hãy tùy duyên: đói thì ăn, mệt thì ngủ. Trong nhà sẵn có của báu, thôi đừng tìm kiếm đâu xa. Trước mọi cảnh mà lòng không dính mắc thì chẳng cần hỏi thiền là gì.", "id": "th3", "tho": 1},
+{"t": "Xuân vãn", "g": "Phật hoàng Trần Nhân Tông", "cd": ["vothuong", "an"], "h": ["Niên thiếu hà tằng liễu sắc không,", "Nhất xuân tâm tại bách hoa trung.", "Như kim khám phá đông hoàng diện,", "Thiền bản bồ đoàn khán trụy hồng."], "n": "Thuở trẻ nào đã hiểu lẽ sắc không, mỗi độ xuân về lòng gửi cả vào trăm hoa. Nay đã nhìn rõ mặt chúa xuân rồi, ngồi trên bồ đoàn, lặng xem cánh hồng rơi.", "id": "th4", "tho": 1},
+{"t": "Ngôn hoài", "g": "Thiền sư Không Lộ, đời Lý", "cd": ["an"], "h": ["Trạch đắc long xà địa khả cư,", "Dã tình chung nhật lạc vô dư.", "Hữu thì trực thướng cô phong đỉnh,", "Trường khiếu nhất thanh hàn thái hư."], "n": "Chọn được chốn đất lành để ở, tình quê vui suốt ngày không cùng. Có lúc lên thẳng đỉnh núi trơ trọi, hú một tiếng dài lạnh cả bầu trời.", "id": "th5", "tho": 1},
+{"t": "Kệ của ngài Thần Tú", "g": "Kinh Pháp Bảo Đàn", "cd": ["niem"], "h": ["Thân thị bồ đề thụ,", "Tâm như minh kính đài.", "Thời thời cần phất thức,", "Vật sử nhạ trần ai."], "n": "Thân là cây bồ đề, tâm như đài gương sáng. Luôn luôn siêng lau chùi, đừng để bám bụi trần.", "id": "th6", "tho": 1},
+{"t": "Kệ của Lục tổ Huệ Năng", "g": "Kinh Pháp Bảo Đàn", "cd": ["si", "an"], "h": ["Bồ đề bổn vô thụ,", "Minh kính diệc phi đài.", "Bổn lai vô nhất vật,", "Hà xứ nhạ trần ai."], "n": "Bồ đề vốn không phải cây, gương sáng cũng chẳng phải đài. Xưa nay vốn không một vật, bụi trần bám vào đâu?", "id": "th7", "tho": 1},
+{"t": "Nhạn bay qua trời", "g": "Thiền sư Hương Hải, đời Lê", "cd": ["an", "niem"], "h": ["Nhạn quá trường không,", "Ảnh trầm hàn thủy.", "Nhạn vô di tích chi ý,", "Thủy vô lưu ảnh chi tâm."], "n": "Chim nhạn bay qua trời rộng, bóng chìm đáy nước lạnh. Nhạn không có ý để lại dấu, nước cũng không có lòng giữ bóng.", "id": "th8", "tho": 1},
+{"t": "Lửa trong lòng", "g": "Hàn Sơn, đời Đường", "cd": ["san"], "h": ["Sân thị tâm trung hỏa,", "Năng thiêu công đức lâm.", "Dục hành Bồ Tát đạo,", "Nhẫn nhục hộ chân tâm."], "n": "Giận là ngọn lửa trong lòng, đốt cháy được cả rừng công đức. Muốn đi trên đường Bồ Tát, hãy lấy nhẫn nhục mà giữ lòng chân thật.", "id": "th9", "tho": 1},
+{"t": "Lòng tựa trăng thu", "g": "Hàn Sơn, đời Đường", "cd": ["an"], "h": ["Ngô tâm tự thu nguyệt,", "Bích đàm thanh kiểu khiết.", "Vô vật kham tỉ luân,", "Giáo ngã như hà thuyết."], "n": "Lòng ta tựa vầng trăng thu, sáng trong trên đầm biếc. Không vật gì so sánh được, bảo ta biết nói làm sao.", "id": "th10", "tho": 1},
+{"t": "Bốn mùa đều đẹp", "g": "Thiền sư Vô Môn Huệ Khai, đời Tống", "cd": ["an", "tham"], "h": ["Xuân hữu bách hoa thu hữu nguyệt,", "Hạ hữu lương phong đông hữu tuyết.", "Nhược vô nhàn sự quải tâm đầu,", "Tiện thị nhân gian hảo thời tiết."], "n": "Xuân có trăm hoa, thu có trăng. Hạ có gió mát, đông có tuyết. Nếu không có chuyện vặt vướng trong lòng thì lúc nào cũng là lúc đẹp ở đời.", "id": "th11", "tho": 1},
+{"t": "Kệ sám hối", "g": "Nghi thức sám hối, gốc kinh Hoa Nghiêm", "cd": ["tham", "san", "si"], "h": ["Ngã tích sở tạo chư ác nghiệp,", "Giai do vô thỉ tham sân si,", "Tùng thân ngữ ý chi sở sinh,", "Nhất thiết ngã kim giai sám hối."], "n": "Những điều ác tôi đã làm từ xưa, đều do tham, sân, si từ thuở nào. Từ thân, lời nói và ý nghĩ mà sinh ra. Nay tôi xin sám hối tất cả.", "id": "th12", "tho": 1},
+{"t": "Như mộng, như sương", "g": "Kinh Kim Cang", "cd": ["vothuong", "tham"], "h": ["Nhất thiết hữu vi pháp,", "Như mộng, huyễn, bào, ảnh,", "Như lộ diệc như điện,", "Ưng tác như thị quán."], "n": "Mọi thứ do duyên hợp mà thành đều như mộng, như ảo, như bọt nước, như bóng. Như sương mai, như tia chớp. Nên nhìn mọi việc như thế.", "id": "th13", "tho": 1}
 ];
 </script>
 <script>// Lời nhắc và gợi ý do app tự viết (không phải kinh văn), cộng với âm lịch và lịch nhắc.
@@ -580,11 +776,11 @@ const KINH = [
 
 const CHUDE = {tham: 'Tham', san: 'Sân', si: 'Si', niem: 'Chính niệm', vothuong: 'Vô thường', lanh: 'Việc lành', an: 'An lạc'};
 
-// Việc nhỏ trong ngày, chọn theo chủ đề của bài kệ hôm đó
+// Việc nhỏ trong ngày, chọn theo chủ đề của bài thơ hôm đó
 const VIEC = {
   tham: ['Trước khi mua một món, để qua đêm rồi hẵng quyết.', 'Ăn một bữa chậm, dừng khi vừa đủ.', 'Cất điện thoại ba mươi phút, xem lòng có đòi không.', 'Cho đi một món mình còn quý.', 'Viết ra ba điều mình đang có đủ.', 'Thấy người khác được, mừng cho họ một câu thật lòng.'],
   san: ['Nghe lời khó nghe, thở ra một hơi dài rồi mới đáp.', 'Bỏ đi một câu định nói cho hả giận.', 'Hỏi thăm một người mình từng giận.', 'Ra đường, nhường đi trước cho một người.', 'Nói nhỏ hơn thường ngày một chút.', 'Khi bực, gọi thầm tên nó: đây là cơn giận.', 'Hỏi lại cho rõ trước khi trách ai.'],
-  si: ['Làm một việc trong mười phút, không xen việc khác.', 'Nhận một lỗi của mình mà không phân trần.', 'Trước khi quyết việc lớn, hỏi thêm một người hiểu chuyện.', 'Đọc chậm bài kệ hôm nay ba lần.', 'Viết ra một điều mình tưởng là đúng nhưng chưa chắc.', 'Nghe hết câu của người khác rồi mới nói.'],
+  si: ['Làm một việc trong mười phút, không xen việc khác.', 'Nhận một lỗi của mình mà không phân trần.', 'Trước khi quyết việc lớn, hỏi thêm một người hiểu chuyện.', 'Đọc chậm bài thơ hôm nay ba lần.', 'Viết ra một điều mình tưởng là đúng nhưng chưa chắc.', 'Nghe hết câu của người khác rồi mới nói.'],
   niem: ['Mỗi lần mở cửa, biết là mình đang mở cửa.', 'Uống một cốc nước thật chậm, chỉ uống thôi.', 'Đi mười bước, để ý bàn chân chạm đất.', 'Rửa bát thì chỉ rửa bát.', 'Chuông điện thoại reo, thở một hơi rồi mới nghe.', 'Trước khi ngủ, thả lỏng từ trán xuống bàn chân.'],
   vothuong: ['Gọi cho một người thân, hỏi một câu thật lòng.', 'Nhìn một chiếc lá rụng, nhớ rằng thứ gì cũng đổi.', 'Chuyện bực hôm nay, hỏi xem năm năm nữa còn đáng không.', 'Dọn một ngăn tủ, bỏ thứ không dùng nữa.', 'Nói lời cảm ơn mình vẫn định để hôm khác.'],
   lanh: ['Giúp một việc nhỏ mà không kể với ai.', 'Nói thật một chuyện nhỏ mình hay nói tránh.', 'Khen một người vì điều họ làm tốt.', 'Nhặt một mẩu rác không phải của mình.', 'Để dành một ít tiền lẻ cho người cần.', 'Làm ngay một việc tốt mình đang hoãn.', 'Nhịn một lời nói xấu về người vắng mặt.'],
@@ -664,7 +860,7 @@ const khoa = d => d.getFullYear() + '-' + so2(d.getMonth() + 1) + '-' + so2(d.ge
 const themNgay = (d, n) => new Date(d.getFullYear(), d.getMonth(), d.getDate() + n);
 const soNgay = d => Math.round((Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) - Date.UTC(2027, 0, 1)) / 864e5);
 const vong = (n, m) => ((n % m) + m) % m;
-const keNgay = (d, K) => K[vong(soNgay(d), K.length)];
+const keNgay = (d, K) => { const b = K.filter(m => m.de); return b[vong(soNgay(d), b.length)]; }; // mỗi ngày chỉ hiện thơ thuần Việt
 const viecNgay = (d, K) => { const v = VIEC[keNgay(d, K).cd[0]]; return v[vong(soNgay(d), v.length)]; };
 const ngayAm = a => (a.ngay === 15 ? 'rằm' : a.ngay === 1 ? 'mùng một' : a.ngay <= 10 ? 'mùng ' + a.ngay : a.ngay) + ' tháng ' + THANGAM[a.thang] + (a.nhuan ? ' nhuận' : '');
 const leNgay = a => a.nhuan ? '' : LE[a.thang + '-' + a.ngay] || '';
@@ -678,7 +874,7 @@ function lapLich(n, bay, K, ngay = 90) {
   if (!n.bat) return ra;
   for (let i = 0; i < ngay; i++) {
     const d = themNgay(bay, i), k = khoa(d), ds = {}, dat = (g, o) => { if (!ds[g]) ds[g] = o; };
-    if (n.sang) { const m = keNgay(d, K); dat(n.sang, {k: 'sang', d: 'Kệ hôm nay', n: m.h.join('\n') + '\n\n' + m.g, mo: 'hom-nay'}); }
+    if (n.sang) { const m = keNgay(d, K); dat(n.sang, {k: 'sang', d: 'Thơ hôm nay', n: m.h.join('\n') + '\n\n' + m.g, mo: 'hom-nay'}); }
     if (n.toi) dat(n.toi, {k: 'toi', d: 'Soi lại một ngày', n: 'Hôm nay tham, sân, si đã đến mấy lần? Ghi lại một dòng rồi ngủ cho nhẹ.', mo: 'nhin-lai'});
     if (n.ram) { const a = am(themNgay(d, 1)); if (a.ngay === 15 || a.ngay === 1 || leNgay(a)) { const l = leNgay(a); dat(n.ram, {k: 'ram', d: 'Mai là ' + ngayAm(a), n: (l ? l + '. ' : '') + 'Ăn chay, nói lời hiền, làm một việc lành nếu được.', mo: 'hom-nay'}); } }
     if (n.chuong) for (let p = phut(n.tu), j = 0; p <= phut(n.den); p += n.chuong * 60, j++) dat(so2(Math.floor(p / 60)) + ':' + so2(p % 60), {k: 'chuong', d: 'Chuông chính niệm', n: CHUONG[vong(soNgay(d) * 7 + j * 5, CHUONG.length)], mo: 'hom-nay'});
@@ -710,7 +906,7 @@ if (typeof module !== 'undefined') module.exports = {CHUDE, VIEC, CHUONG, LE, am
     : `<button class="nut" data-q="dung">Dùng ngay</button><p class="nho">Mở link này trên điện thoại Android thì cài được app có chuông nhắc.</p>`;
   const MAN = {
     hop: () => `<h1 tabindex="-1">Một món quà dành cho bạn</h1><p>Mở ra khi bạn rảnh một phút.</p><div class="duoi"><button class="nut" data-q="mo">Mở quà</button></div>`,
-    chon: () => `<h1 tabindex="-1">Thức Tỉnh</h1><p>Mỗi ngày một câu kệ, vài hơi thở, bớt đi một chút tham, sân, si.</p><div class="duoi">${chon()}<p class="nho">${RIENG}</p></div>`,
+    chon: () => `<h1 tabindex="-1">Thức Tỉnh</h1><p>Mỗi ngày một bài thơ nhỏ, vài hơi thở, bớt đi một chút tham, sân, si.</p><div class="duoi">${chon()}<p class="nho">${RIENG}</p></div>`,
     apk: () => `<h1 tabindex="-1">App đang tải về</h1>${buoc([
       ['Mở tệp vừa tải', 'Máy hỏi có giữ tệp không thì chọn tải tiếp. App này là quà tặng, không có trên CH Play, nên máy nào cũng hỏi.'],
       ['Bấm Cài đặt', 'Máy hỏi về nguồn lạ thì cho phép trình duyệt này, rồi quay lại bấm Cài đặt.'],
@@ -831,7 +1027,7 @@ function trang(n, x, y, r) {
 }
 const TROI = {sang: ['#2f6f74', '#f2a88f', '#54857f', '#3c6f68'], ngay: ['#1f7480', '#a9d8cb', '#5d9c90', '#3f7f74'], chieu: ['#5a3f63', '#f2955c', '#74536a', '#4b4558'], dem: ['#0a2530', '#1f5660', '#184650', '#123a40']};
 function veCanh(mo) {
-  const h = new Date().getHours(), b = h >= 5 && h < 8 ? 'sang' : h >= 8 && h < 16 ? 'ngay' : h >= 16 && h < 19 ? 'chieu' : 'dem', [t1, t2, n1, n2] = TROI[b], a = am(nay), g = $('canh');
+  const b = buoi(), [t1, t2, n1, n2] = TROI[b], a = am(nay), g = $('canh');
   const sao = b === 'dem' ? [[40, 70], [96, 128], [150, 92], [210, 60], [262, 136], [350, 150], [380, 88], [22, 158], [180, 150]].map(([x, y], i) => `<circle cx="${x}" cy="${y}" r="${1 + i % 3 * .5}" fill="#fff" opacity="${.4 + i % 2 * .3}"/>`).join('') : '';
   const sangTroi = b === 'dem' ? trang(a.ngay, 284, 128, 23) : b === 'ngay' ? '<circle cx="306" cy="122" r="52" fill="#fff" opacity=".14"/><circle cx="306" cy="122" r="24" fill="#fff6dc"/>' : `<circle cx="${b === 'sang' ? 300 : 98}" cy="212" r="74" fill="#ffe2b0" opacity=".22"/><circle cx="${b === 'sang' ? 300 : 98}" cy="212" r="30" fill="#ffe0a3"/>`;
   g.innerHTML = defs('s') + `<defs><linearGradient id="troi" x1="0" y1="0" x2="0" y2="1"><stop stop-color="${t1}"/><stop offset="1" stop-color="${t2}"/></linearGradient><linearGradient id="nuoc" x1="0" y1="0" x2="0" y2="1"><stop stop-color="${n2}"/><stop offset=".75" stop-color="#0f3f39"/></linearGradient></defs>
@@ -849,31 +1045,39 @@ function veCanh(mo) {
 }
 
 /* ---------- Kệ ---------- */
-const keHtml = m => { const d = Math.max(...m.h.map(x => x.length)); return `<p class="ke${d > 25 ? ' dai' : m.h.length > 5 ? ' nhieu' : ''}">${m.h.map(x => `<span>${esc(x)}</span>`).join('')}</p>${m.n ? `<p class="nghia">${esc(m.n)}</p>` : ''}<p class="goc">${m.t ? esc(m.t) + ', ' : ''}${esc(m.g)}</p>`; };
+// Ước bề ngang dòng dài nhất (tính bằng em của phông Alegreya) để chữ to hết cỡ mà câu thơ không bị gãy dòng
+const be = s => [...s.normalize('NFD').replace(/[\u0300-\u036f]/g, '')].reduce((a, c) => a + (/[ilItj ,.:!]/.test(c) ? .26 : /[mwM]/.test(c) ? .78 : /[A-ZĐ]/.test(c) ? .64 : /[rsfc]/.test(c) ? .41 : .5), 0);
+const beNhat = h => Math.max(...h.map(be)).toFixed(1);
+const keHtml = m => `<p class="ke${m.h.length > 5 ? ' nhieu' : ''}" style="--d:${beNhat(m.h)}">${m.h.map(x => `<span>${esc(x)}</span>`).join('')}</p>${m.n ? `<p class="nghia">${esc(m.n)}</p>` : ''}<p class="goc">${m.t ? esc(m.t) + ', ' : ''}${esc(m.g)}</p>`;
 const keChu = m => m.h.join('\n') + (m.n ? '\n\nNghĩa: ' + m.n : '') + '\n\n' + (m.t ? m.t + ', ' : '') + m.g;
+const nutBai = m => { const g = m.goc || KINH.find(x => x.goc === m.id)?.id; return g ? `<button class="lk" data-bai="${g}">${m.goc ? 'Xem nguyên văn' : 'Xem bản thơ dễ hiểu'}</button>` : ''; };
 const daLuu = id => (caiDat().luu || []).includes(id);
 const luu = id => { const l = caiDat().luu || []; sua('cai-dat', {luu: l.includes(id) ? l.filter(x => x !== id) : [id, ...l]}); bao(daLuu(id) ? 'Đã lưu vào Kinh kệ, mục Đã lưu.' : 'Đã bỏ lưu.'); };
 async function chep(t, loi) { let ok = false; if (App) ok = App.chep(t); else try { await navigator.clipboard.writeText(t); ok = true; } catch { /* báo bên dưới */ } bao(ok ? loi : 'Máy không cho chép. Bấm giữ vào chữ để chép.'); }
 let tb; const bao = s => { $('bao').textContent = s; clearTimeout(tb); tb = setTimeout(() => $('bao').textContent = '', 3200); };
 
 /* ---------- Trang Hôm nay ---------- */
-let moTruoc = -1;
+let moTruoc = -1, canhTruoc = '';
+const buoi = (h = new Date().getHours()) => h >= 5 && h < 8 ? 'sang' : h >= 8 && h < 16 ? 'ngay' : h >= 16 && h < 19 ? 'chieu' : 'dem';
+// App mở suốt từ sáng thì trời trong tranh cũng phải sang trưa, sang tối; qua nửa đêm thì sang bài mới
+setInterval(() => { if (!document.hidden && tab() === 'hom-nay' && phu.hidden && !document.querySelector('dialog[open]') && canhTruoc !== khoa(new Date()) + buoi()) khoiNgay(); }, 30000);
 function veHomNay() {
   const l = ngayLog(homNay), a = am(nay), m = keNgay(nay, KINH), n = buoc(l), mo = n / 5, lt = leNgay(a);
   $('duong').textContent = THU[nay.getDay()] + ', ' + nay.getDate() + ' tháng ' + (nay.getMonth() + 1);
   const t = ngayAm(a); $('amlich').textContent = (a.ngay > 10 && a.ngay !== 15 ? t + ' âm' : t[0].toUpperCase() + t.slice(1)) + ', ' + (lt ? lt[0].toLowerCase() + lt.slice(1) : a.canchi);
-  if (moTruoc < 0) veCanh(mo); else if (moTruoc !== mo) noSen($('canh').lastElementChild.previousElementSibling, mo, 1.600), veSauNo(mo); moTruoc = mo;
-  $('kehn').innerHTML = keHtml(m); $('ngam').textContent = l.ke ? 'Đã ngẫm' : 'Tôi đã ngẫm'; $('ngam').className = 'nut' + (l.ke ? ' phu' : '');
+  if (canhTruoc !== homNay + buoi()) { canhTruoc = homNay + buoi(); veCanh(mo); } else if (moTruoc !== mo) noSen($('canh').lastElementChild.previousElementSibling, mo, 1.600), veSauNo(mo); moTruoc = mo;
+  $('kehn').innerHTML = keHtml(m) + nutBai(m); $('ngam').textContent = l.ke ? 'Đã ngẫm' : 'Tôi đã ngẫm'; $('ngam').className = 'nut' + (l.ke ? ' phu' : '');
   $('luuhn').innerHTML = IC.tim; $('luuhn').setAttribute('aria-pressed', daLuu(m.id)); $('chephn').innerHTML = IC.chep;
   $('sentit').textContent = n === 5 ? 'Sen đã nở trọn hôm nay' : n ? `Sen nở ${n} trên 5 lớp` : 'Việc tu hôm nay';
   const hoa = x => `<svg class="${x ? 'xong' : ''}" viewBox="0 0 34 34"><path class="canhhoa" d="M17 29C9 25 9 13 17 5c8 8 8 20 0 24zM17 29C8 30 3 23 3 15c6 1 11 5 14 14zM17 29c9 1 14-6 14-14-6 1-11 5-14 14z"/></svg>`;
-  const ds = [['ke', 'Ngẫm bài kệ', 'Đọc chậm, hỏi xem câu nào nói về mình', l.ke, ''], ['tho', 'Ba hơi thở', 'Chưa đầy một phút, lúc nào cũng làm được', l.tho, l.tho ? l.tho + ' lần' : ''], ['thien', 'Ngồi thiền', 'Ngồi yên với hơi thở', l.thien, l.thien ? l.thien + ' phút' : ''], ['viec', 'Một việc nhỏ', viecNgay(nay, KINH), l.viec, l.viec ? 'Đã làm' : ''], ['soi', 'Soi lại buổi tối', 'Hôm nay tham, sân, si ra sao', l.soi && Object.keys(l.soi).length, '']];
+  const ds = [['ke', 'Ngẫm bài thơ', 'Đọc chậm, hỏi xem câu nào nói về mình', l.ke, ''], ['tho', 'Ba hơi thở', 'Chưa đầy một phút, lúc nào cũng làm được', l.tho, l.tho ? l.tho + ' lần' : ''], ['thien', 'Ngồi thiền', 'Ngồi yên với hơi thở', l.thien, l.thien ? l.thien + ' phút' : ''], ['viec', 'Một việc nhỏ', viecNgay(nay, KINH), l.viec, l.viec ? 'Đã làm' : ''], ['soi', 'Soi lại buổi tối', 'Hôm nay tham, sân, si ra sao', l.soi && Object.keys(l.soi).length, '']];
   $('viec').innerHTML = ds.map(([k, b, s, x, e]) => `<li><button data-v="${k}"${k === 'ke' || k === 'viec' ? ` aria-pressed="${!!x}"` : ''}>${hoa(x)}<span><b>${b}</b><small>${esc(s)}</small></span><em>${e || (x ? 'Xong' : '')}</em></button></li>`).join('');
   veDongNhac();
 }
 const veSauNo = mo => noSen($('bong'), mo, 1.600);
 $('ngam').onclick = () => { sua(kn(), {ke: ngayLog(homNay).ke ? 0 : 1}); veHomNay(); };
-$('luuhn').onclick = () => { luu(keNgay(nay, KINH).id); veHomNay(); }; $('chephn').onclick = () => chep(keChu(keNgay(nay, KINH)), 'Đã chép bài kệ.');
+$('luuhn').onclick = () => { luu(keNgay(nay, KINH).id); veHomNay(); }; $('chephn').onclick = () => chep(keChu(keNgay(nay, KINH)), 'Đã chép bài thơ.');
+$('kehn').onclick = e => { const b = e.target.closest('[data-bai]'); if (b) moKe(b.dataset.bai); };
 $('viec').onclick = e => { const v = e.target.closest('button')?.dataset.v; if (!v) return; if (v === 'ke' || v === 'viec') { sua(kn(), {[v]: ngayLog(homNay)[v] ? 0 : 1}); veHomNay(); $('viec').querySelector(`[data-v=${v}]`).focus({preventScroll: true}); } else if (v === 'tho') tho(null, 3); else { if (v === 'soi') soiK = homNay; location.hash = v === 'thien' ? 'thien' : 'nhin-lai'; } };
 
 /* ---------- Thở và hạ hỏa ---------- */
@@ -891,7 +1095,7 @@ function tho(loai, n) {
   t = setTimeout(vao, 1800); hetTho = () => clearTimeout(t);
 }
 function sauTho(loai) {
-  const ds = KINH.filter(m => m.cd.includes(loai)), m = ds[Math.floor(Math.random() * ds.length)];
+  const ds = KINH.filter(m => m.de && m.cd.includes(loai)), m = ds[Math.floor(Math.random() * ds.length)];
   chuong(); moPhu(loai + ' diu', `<button class="tron" id="dungtho" aria-label="Đóng">${IC.dong}</button>${keHtml(m)}<ul class="hoi">${HOI[loai].map(x => `<li>${x}</li>`).join('')}</ul><textarea id="chuyengi" rows="2" aria-label="Chuyện gì vừa xảy ra" placeholder="Chuyện gì vừa xảy ra? Ghi ngắn cũng được, không ghi cũng được."></textarea><div class="cuoi"><button class="nut" id="diu">Đã dịu</button><button class="nut phu" id="thotiep">Thở thêm một phút</button>${App ? '<button class="nut phu" id="nhac10">Hỏi lại tôi sau 10 phút</button>' : ''}</div>`);
   const ghiLai = () => { const g = $('chuyengi').value.trim(), d = new Date(); sua(kn(), {dung: [...(ngayLog(homNay).dung || []), {l: loai, luc: so2(d.getHours()) + ':' + so2(d.getMinutes()), ...(g && {ghi: g})}]}); };
   $('dungtho').onclick = () => { ghiLai(); dongPhu(); }; $('diu').onclick = () => { ghiLai(); dongPhu(); bao('Nhận ra được là đã tỉnh rồi. Đã ghi vào sổ hôm nay.'); };
@@ -932,20 +1136,20 @@ function nhipThien() {
 let loc = '', hien = 30; const bodau = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd');
 const TIM = KINH.map(m => { const t = [...m.h, m.n || '', m.t || '', m.g].join(' ').toLowerCase().normalize('NFC'); return [t, bodau(t)]; });
 function veKinh() {
-  const c = [['', 'Tất cả'], ['luu', 'Đã lưu'], ['tho', 'Thơ thiền'], ...Object.entries(CHUDE)];
+  const c = [['', 'Tất cả'], ['luu', 'Đã lưu'], ['de', 'Thơ dễ hiểu'], ['pc', 'Kinh Pháp Cú'], ['tho', 'Thơ chữ Hán'], ...Object.entries(CHUDE)];
   $('loc').innerHTML = c.map(([k, t]) => `<button class="chip" data-c="${k}" aria-pressed="${k === loc}">${t}</button>`).join('');
   const q = $('tim').value.trim().toLowerCase().normalize('NFC'), co = q !== bodau(q); // gõ có dấu thì tìm đúng dấu
-  const ds = KINH.filter((m, i) => (!loc || (loc === 'luu' ? daLuu(m.id) : loc === 'tho' ? m.tho : m.cd.includes(loc))) && (!q || TIM[i][co ? 0 : 1].includes(q)));
+  const ds = KINH.filter((m, i) => (!loc || (loc === 'luu' ? daLuu(m.id) : loc === 'de' || loc === 'tho' ? m[loc] : loc === 'pc' ? m.id.startsWith('pc') : m.cd.includes(loc))) && (!q || TIM[i][co ? 0 : 1].includes(q)));
   if (!loc && !q) { const i = ds.indexOf(keNgay(nay, KINH)); ds.unshift(...ds.splice(i)); }
-  $('ds').innerHTML = ds.slice(0, hien).map(m => `<button class="muc" data-id="${m.id}"><p>${esc(m.h[0])}<br>${esc(m.h[1])}</p><small>${m.t ? esc(m.t) + ', ' : ''}${esc(m.g)}</small></button>`).join('') + (ds.length > hien ? '<button class="nut phu" id="them">Xem thêm</button>' : ds.length ? '' : `<p class="mo" style="padding-top:20px">${loc === 'luu' && !q ? 'Chưa lưu bài nào. Chạm vào trái tim dưới bài kệ để giữ lại ở đây.' : 'Không thấy câu nào. Thử một chữ khác, hoặc chọn Tất cả.'}</p>`);
+  $('ds').innerHTML = ds.slice(0, hien).map(m => `<button class="muc" data-id="${m.id}"><p style="--d:${beNhat(m.h.slice(0, 2))}">${esc(m.h[0])}<br>${esc(m.h[1])}</p><small>${m.t ? esc(m.t) + ', ' : ''}${esc(m.g)}</small></button>`).join('') + (ds.length > hien ? '<button class="nut phu" id="them">Xem thêm</button>' : ds.length ? '' : `<p class="mo" style="padding-top:20px">${loc === 'luu' && !q ? 'Chưa lưu bài nào. Chạm vào trái tim dưới bài thơ để giữ lại ở đây.' : 'Không thấy câu nào. Thử một chữ khác, hoặc chọn Tất cả.'}</p>`);
 }
 $('loc').onclick = e => { const b = e.target.closest('button'); if (b) { loc = b.dataset.c; hien = 30; const x = $('loc').scrollLeft; veKinh(); $('loc').scrollLeft = x; $('loc').querySelector('[aria-pressed=true]').focus({preventScroll: true}); } };
 $('tim').oninput = () => { hien = 30; veKinh(); };
 $('ds').onclick = e => { if (e.target.id === 'them') { hien += 30; veKinh(); return; } const id = e.target.closest('.muc')?.dataset.id; if (id) moKe(id); };
 function moKe(id) {
-  const m = KINH.find(x => x.id === id), t = $('bangke').firstElementChild;
-  const ve = () => { t.innerHTML = `<header><button class="tron" aria-label="Đóng">${IC.dong}</button></header>${keHtml(m)}<div class="bai" style="padding-bottom:0"><div class="hang"><button class="nut phu luu" aria-pressed="${daLuu(id)}">${daLuu(id) ? 'Bỏ lưu' : 'Lưu'}</button><button class="nut phu">Chép</button></div></div>`; const b = t.querySelectorAll('button'); b[0].onclick = () => $('bangke').close(); b[1].onclick = () => { luu(id); ve(); t.querySelector('.luu').focus(); veLai(); }; b[2].onclick = () => chep(keChu(m), 'Đã chép bài kệ.'); };
-  ve(); $('bangke').showModal();
+  const m = KINH.find(x => x.id === id), b = $('bangke'), t = b.firstElementChild;
+  const ve = () => { t.innerHTML = `<header><button class="tron" aria-label="Đóng">${IC.dong}</button></header>${keHtml(m)}${nutBai(m)}<div class="bai" style="padding-bottom:0"><div class="hang"><button class="nut phu luu" aria-pressed="${daLuu(id)}">${daLuu(id) ? 'Bỏ lưu' : 'Lưu'}</button><button class="nut phu">Chép</button></div></div>`; const [dong, l, c] = t.querySelectorAll('.tron, .hang .nut'), k = t.querySelector('.lk'); dong.onclick = () => b.close(); l.onclick = () => { luu(id); ve(); t.querySelector('.luu').focus(); veLai(); }; c.onclick = () => chep(keChu(m), 'Đã chép.'); if (k) k.onclick = () => moKe(k.dataset.bai); };
+  ve(); if (!b.open) b.showModal(); b.scrollTop = 0; t.querySelector('.tron').focus({preventScroll: true});
 }
 
 /* ---------- Nhìn lại ---------- */
@@ -988,7 +1192,7 @@ function veNhac() {
   else if (!quyen.pin) { cb.innerHTML = '<div class="canhbao">Máy Samsung hay cho app ngủ để giữ pin, lời nhắc sẽ bị trễ hoặc mất.<button class="nut" id="batp">Cho app chạy ổn định</button></div>'; $('batp').onclick = () => App.xinPin(); } else cb.innerHTML = '';
   const x = $('cacnhac'); x.hidden = !App; if (!App) return;
   const g = (k, m) => `<input class="o gio" type="time" id="g-${k}" value="${m}" aria-label="Giờ">`, gat = (k, v, t) => `<input class="gat" type="checkbox" role="switch" id="b-${k}" aria-label="${t}"${v ? ' checked' : ''}>`, dong = (k, t, s, v) => `<div class="dong"><div><b>${t}</b><small>${s}</small></div><div class="phai">${v ? g(k, v) : ''}${gat(k, v, t)}</div></div>`;
-  x.innerHTML = dong('sang', 'Kệ buổi sáng', 'Hiện trọn bài kệ của ngày', n.sang) +
+  x.innerHTML = dong('sang', 'Thơ buổi sáng', 'Hiện trọn bài thơ của ngày', n.sang) +
     `<div class="dong"><div><b>Chuông chính niệm</b><small>Nhắc dừng lại, thở, bớt tham sân si</small></div><div class="phai">${gat('chuong', n.chuong, 'Chuông chính niệm')}</div>${n.chuong ? `<div class="khoang"><select class="o gio" id="c-chuong" aria-label="Bao lâu một lần">${[1, 2, 3, 4].map(i => `<option value="${i}"${i === n.chuong ? ' selected' : ''}>Mỗi ${i} giờ</option>`).join('')}</select> từ ${g('tu', n.tu)} đến ${g('den', n.den)}</div>` : ''}</div>` +
     dong('toi', 'Soi lại buổi tối', 'Nhắc ghi sổ trước khi ngủ', n.toi) + dong('ram', 'Rằm, mùng một, ngày lễ Phật', 'Nhắc từ tối hôm trước', n.ram) +
     `<div class="dong"><div><b>Có tiếng chuông</b><small>Tắt thì chỉ hiện chữ. Máy để im lặng thì chuông cũng im.</small></div><div class="phai">${gat('tieng', n.tieng, 'Có tiếng chuông')}</div></div><div class="dong"><button class="chip" id="thu">Gửi thử một lời nhắc</button>${n.bat ? '<button class="chip" id="tatn">Tắt hết</button>' : ''}</div>`;
@@ -1018,7 +1222,7 @@ window.thucTinh = {
   back() { if (!phu.hidden) { if (thien) $('thoi').click(); else ($('dungtho') || phu.querySelector('.nut')).click(); return true; } const d = document.querySelector('dialog[open]'); if (d) { d.close(); return true; } if (tab() !== 'hom-nay') { location.hash = 'hom-nay'; return true; } return false; },
   quyen() { quyen = docQuyen(); datLich(); veNhac(); veDongNhac(); if (!quyen.pin && quyen.tb && nhac().bat && !$('bangnhac').open) moNhac(); },
   mo(t) { if (!thien && !phu.hidden) dongPhu(); if (!thien && VE[t]) { document.querySelectorAll('dialog[open]').forEach(d => d.close()); if (t === 'nhin-lai') soiK = homNay; if (tab() === t) veLai(); else location.hash = t; } },
-  tinh: khoiNgay, hoa: {defs, sen, noSen},
+  tinh: khoiNgay, xem: moKe, hoa: {defs, sen, noSen},
   tren(px) { document.documentElement.style.setProperty('--tren', px + 'px'); },
 };
 // Lần trước đang ngồi mà app bị tắt: hết giờ rồi thì vẫn ghi công

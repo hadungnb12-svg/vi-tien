@@ -1,5 +1,5 @@
 // Giữ một bản của app trong máy để mở được khi mất mạng. BAN đổi theo nội dung.
-const BAN = 'thuctinh-5fe285368925', TEP = ["./", "icon-180.png"], GOC = new URL('./', location.href).pathname;
+const BAN = 'thuctinh-ae5b04b9e91c', TEP = ["./", "icon-180.png"], GOC = new URL('./', location.href).pathname;
 self.addEventListener('install', e => e.waitUntil(caches.open(BAN).then(c => c.addAll(TEP.map(u => new Request(u, {cache: 'reload'})))).then(() => self.skipWaiting())));
 // Báo cho trang đang mở. Máy nào đã có app Ví tiền thì lần đầu vào đây hiện trang Ví tiền, vì app đó trả lời thay cho cả thư mục của nó; nghe 'ban-moi' là nó tải lại và ra đúng trang này.
 const bao = c => new Promise(k => {
